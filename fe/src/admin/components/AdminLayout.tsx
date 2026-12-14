@@ -1,7 +1,7 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { SidebarProvider, useSidebar } from '../context/SidebarContext';
-import { ThemeProvider, useTheme } from '../context/ThemeContext';
+import { ThemeProvider } from '../context/ThemeContext';
 import AppSidebar from '../theme-layout/AppSidebar';
 import AppHeader from '../theme-layout/AppHeader';
 import Backdrop from '../theme-layout/Backdrop';
@@ -12,7 +12,6 @@ import { AdminToastManager } from './AdminTopBar';
 
 const LayoutContent: React.FC = () => {
   const { isExpanded, isHovered } = useSidebar();
-  const { theme } = useTheme();
   const isDark = false as boolean;
   const sidebarWidth = isExpanded || isHovered ? '290px' : '90px';
 
@@ -52,7 +51,6 @@ const LayoutContent: React.FC = () => {
 };
 
 const AdminRootWrapper: React.FC = () => {
-  const { theme } = useTheme();
   return (
     <div className="admin-root" style={{ colorScheme: 'light' }}>
       <LayoutContent />
