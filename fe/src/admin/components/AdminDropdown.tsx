@@ -67,7 +67,7 @@ const Trigger = styled.button<{
   color: ${t.colors.textPrimary};
   cursor: ${({ $disabled }) => ($disabled ? "not-allowed" : "pointer")};
   outline: none;
-  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  box-shadow: 0 1px 3px rgba(16,40,31, 0.06);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
@@ -76,14 +76,14 @@ const Trigger = styled.button<{
   opacity: ${({ $disabled }) => ($disabled ? 0.6 : 1)};
 
   &:hover:not(:disabled) {
-    border-color: #c8cdd6;
+    border-color: #c8d6d1;
     background: #fafafa;
   }
 
   html.dark & {
-    background: #1e293b;
-    border-color: #334155;
-    color: #f0f4fa;
+    background: #1e3b30;
+    border-color: #335549;
+    color: #d8ebe4;
   }
 `;
 
@@ -119,12 +119,12 @@ const Menu = styled.div<{ $top: number; $left: number; $width: number }>`
   left: ${({ $left }) => $left}px;
   width: ${({ $width }) => $width}px;
   background: #ffffff;
-  border: 1.5px solid #e4e7ec;
+  border: 1.5px solid #c0dad0;
   border-radius: 14px;
   box-shadow:
-    0 4px 6px -2px rgba(16, 24, 40, 0.04),
-    0 12px 30px -4px rgba(16, 24, 40, 0.12),
-    0 0 0 1px rgba(70, 95, 255, 0.04);
+    0 4px 6px -2px rgba(16,40,31, 0.04),
+    0 12px 30px -4px rgba(16,40,31, 0.12),
+    0 0 0 1px rgba(121,204,174, 0.04);
   z-index: 99999;
   overflow: hidden;
   padding: 6px;
@@ -142,8 +142,8 @@ const Menu = styled.div<{ $top: number; $left: number; $width: number }>`
   }
 
   html.dark & {
-    background: #1e2d3d;
-    border-color: #2a3347;
+    background: #1e3d32;
+    border-color: #264238;
   }
 `;
 
@@ -155,7 +155,7 @@ const OptionItem = styled.button<{ $selected: boolean }>`
   padding: 10px 14px;
   border: none;
   border-radius: 8px;
-  background: ${({ $selected }) => ($selected ? "#f2f4f7" : "transparent")};
+  background: ${({ $selected }) => ($selected ? "#d0e7df" : "transparent")};
   font-family: ${t.fonts.body};
   font-size: 0.875rem;
   font-weight: 500;
@@ -166,14 +166,14 @@ const OptionItem = styled.button<{ $selected: boolean }>`
   letter-spacing: -0.01em;
 
   &:hover {
-    background: #f2f4f7;
+    background: #d0e7df;
   }
 
   html.dark & {
-    color: #e2e8f0;
-    background: ${({ $selected }) => ($selected ? "#252e42" : "transparent")};
+    color: #e2f0eb;
+    background: ${({ $selected }) => ($selected ? "#1c322a" : "transparent")};
     &:hover {
-      background: #252e42;
+      background: #1c322a;
     }
   }
 `;
@@ -317,11 +317,11 @@ export const AdminDropdown: React.FC<AdminDropdownProps> = ({
 // ══════════════════════════════════════════════════════════════
 
 const VARIANT_STYLES: Record<string, { bg: string; color: string }> = {
-  success: { bg: "#ecfdf3", color: "#027a48" },
-  info: { bg: "#eff8ff", color: "#175cd3" },
-  warning: { bg: "#fffaeb", color: "#b54708" },
-  neutral: { bg: "#f2f4f7", color: "#344054" },
-  danger: { bg: "#fef3f2", color: "#b42318" },
+  success: { bg: "#f0f9f6", color: "#225a45" },
+  info: { bg: "#f3fbf8", color: "#40aa83" },
+  warning: { bg: "#faf7ef", color: "#92732b" },
+  neutral: { bg: "#d0e7df", color: "#345448" },
+  danger: { bg: "#fcf5f4", color: "#993d33" },
 };
 
 const StatusTrigger = styled.button<{ $variant: string }>`

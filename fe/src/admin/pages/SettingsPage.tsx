@@ -120,7 +120,7 @@ const Track = styled.div<{ $on: boolean }>`
   width: 42px;
   height: 22px;
   border-radius: 99px;
-  background: ${({ $on }) => ($on ? t.colors.primary : "#d0d5dd")};
+  background: ${({ $on }) => ($on ? t.colors.primary : "#d0ddd8")};
   position: relative;
   cursor: pointer;
   flex-shrink: 0;
@@ -134,7 +134,7 @@ const Track = styled.div<{ $on: boolean }>`
     height: 16px;
     border-radius: 50%;
     background: white;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 3px rgba(0,0,0, 0.2);
     transition: left 0.2s;
   }
 `;
@@ -145,7 +145,7 @@ const OverviewCard = styled.div`
   cursor: pointer;
   transition: box-shadow 0.15s;
   &:hover {
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 12px rgba(0,0,0, 0.08);
   }
 `;
 const SaveRow = styled.div`
@@ -756,8 +756,8 @@ export const SettingsPage: React.FC = () => {
                 style={{
                   marginTop: 12,
                   padding: "12px 16px",
-                  background: "#f9fdf3",
-                  border: "1px solid #d4edbb",
+                  background: "#f5fbf9",
+                  border: "1px solid #c1e7d9",
                   borderRadius: 8,
                   fontSize: "0.8125rem",
                   color: "#555",

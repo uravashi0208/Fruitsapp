@@ -38,7 +38,7 @@ const UserDropdown: React.FC = () => {
           transition: 'background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease',
           fontFamily: 'var(--font-outfit)',
         }}
-        onMouseEnter={e => { Object.assign((e.currentTarget as HTMLButtonElement).style, { background: '#f5f7ff', borderColor: '#e4e7ec', boxShadow: '0 0 0 2px rgba(70,95,255,0.08)' }); }}
+        onMouseEnter={e => { Object.assign((e.currentTarget as HTMLButtonElement).style, { background: '#f8fcfb', borderColor: '#c0dad0', boxShadow: '0 0 0 2px rgba(57,149,115,0.08)' }); }}
         onMouseLeave={e => { Object.assign((e.currentTarget as HTMLButtonElement).style, { background: 'transparent', borderColor: 'transparent', boxShadow: 'none' }); }}
       >
         <span
@@ -46,7 +46,7 @@ const UserDropdown: React.FC = () => {
             width: 40,
             height: 40,
             borderRadius: '50%',
-            background: 'linear-gradient(135deg, #465fff, #3641f5)',
+            background: 'linear-gradient(135deg, #399573, #2d785c)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -94,17 +94,17 @@ const UserDropdown: React.FC = () => {
         <div style={{ padding: 10, minWidth: 230 }}>
           <div style={{
             padding: '8px 12px 12px',
-            borderBottom: '1px solid #f0f2f5',
+            borderBottom: '1px solid #f0f5f3',
             marginBottom: 6,
-            background: 'linear-gradient(135deg, #f5f7ff 0%, #f9fafb 100%)',
+            background: 'linear-gradient(135deg, #f8fcfb 0%, #e2f1ec 100%)',
             borderRadius: '8px 8px 0 0',
             margin: '-10px -10px 6px',
           }}>
-            <div style={{ fontWeight: 700, fontSize: 14, color: '#101828', fontFamily: 'var(--font-outfit)', letterSpacing: '-0.01em' }}>
+            <div style={{ fontWeight: 700, fontSize: 14, color: '#14261f', fontFamily: 'var(--font-outfit)', letterSpacing: '-0.01em' }}>
               {displayName}
             </div>
             {displayEmail && (
-              <div style={{ fontSize: 12, color: '#98a2b3', marginTop: 2, letterSpacing: '-0.01em' }}>
+              <div style={{ fontSize: 12, color: '#98b3a9', marginTop: 2, letterSpacing: '-0.01em' }}>
                 {displayEmail}
               </div>
             )}
@@ -122,10 +122,10 @@ const UserDropdown: React.FC = () => {
             Profile
           </DropdownItem>
 
-          <div style={{ borderTop: '1px solid #f0f2f5', marginTop: 4, paddingTop: 4 }}>
+          <div style={{ borderTop: '1px solid #f0f5f3', marginTop: 4, paddingTop: 4 }}>
             <button
               onClick={handleLogout}
-              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = '#fef3f2'; (e.currentTarget as HTMLButtonElement).style.paddingLeft = '18px'; }}
+              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = '#fcf5f4'; (e.currentTarget as HTMLButtonElement).style.paddingLeft = '18px'; }}
               onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; (e.currentTarget as HTMLButtonElement).style.paddingLeft = '12px'; }}
               style={{
                 display: 'flex',
@@ -137,7 +137,7 @@ const UserDropdown: React.FC = () => {
                 fontWeight: 500,
                 cursor: 'pointer',
                 transition: 'background 0.12s ease, padding-left 0.12s ease, color 0.12s ease',
-                color: '#f04438',
+                color: '#ca695e',
                 width: '100%',
                 border: 'none',
                 background: 'transparent',

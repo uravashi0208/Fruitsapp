@@ -36,7 +36,7 @@ const TitleRow = styled.div`
   gap: 16px;
   padding: 15px 20px 7px;
   flex-wrap: wrap;
-  border-bottom:1px solid #e4e7ec;
+  border-bottom:1px solid #c0dad0;
   margin-bottom:13px;
 `;
 const TitleBlock = styled.div``;
@@ -45,13 +45,13 @@ const TableTitle = styled.div`
   font-size: 1rem;
   color: ${t.colors.textPrimary};
   line-height: 1.3;
-  html.dark & { color: #f0f4fa; }
+  html.dark & { color: #d8ebe4; }
 `;
 const TableSubtitle = styled.div`
   font-size: 0.8rem;
   color: ${t.colors.textMuted};
   margin-top: 3px;
-  html.dark & { color: #6b7a99; }
+  html.dark & { color: #8aa093; }
 `;
 const ActionButtons = styled.div`
   display: flex;
@@ -96,7 +96,7 @@ export const THead = styled.thead`
   background: ${t.colors.surfaceAlt};
   border-top: 1px solid ${t.colors.border};
   border-bottom: 1px solid ${t.colors.border};
-  html.dark & { background: #252e42; border-color: #2a3347; }
+  html.dark & { background: #1c322a; border-color: #264238; }
 `;
 const ThInner = styled.div`
   display: inline-flex;
@@ -117,22 +117,22 @@ export const TH = styled.th`
   color: ${t.colors.textSecondary};
   text-align: left;
   white-space: nowrap;
-  html.dark & { color: #8b9ab5; }
+  html.dark & { color: #a3b5a9; }
 `;
 export const TR = styled.tr`
   border-bottom: 1px solid ${t.colors.border};
   transition: background 0.12s;
   &:last-child { border-bottom: none; }
   &:hover { background: ${t.colors.surfaceAlt}; }
-  html.dark & { border-bottom-color: #2a3347; }
-  html.dark &:hover { background: #252e42; }
+  html.dark & { border-bottom-color: #264238; }
+  html.dark &:hover { background: #1c322a; }
 `;
 export const TD = styled.td`
   padding: 14px 16px;
   font-size: 0.8125rem;
   color: ${t.colors.textSecondary};
   vertical-align: middle;
-  html.dark & { color: #8b9ab5; }
+  html.dark & { color: #a3b5a9; }
 `;
 export const CheckBox = styled.input.attrs({ type: 'checkbox' })`
   width: 16px;
@@ -150,12 +150,12 @@ const PaginationRow = styled.div`
   border-top: 1px solid ${t.colors.border};
   flex-wrap: wrap;
   gap: 8px;
-  html.dark & { border-top-color: #2a3347; }
+  html.dark & { border-top-color: #264238; }
 `;
 const PaginationInfo = styled.span`
   font-size: 0.8125rem;
   color: ${t.colors.textMuted};
-  html.dark & { color: #6b7a99; }
+  html.dark & { color: #8aa093; }
 `;
 
 // ── Types ──────────────────────────────────────────────────────

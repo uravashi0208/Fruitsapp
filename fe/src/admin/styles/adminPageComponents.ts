@@ -238,7 +238,7 @@ export const ModalCloseBtn = styled.button`
 export const ErrorBanner = styled.div`
   color: ${t.colors.danger};
   padding: 1rem 1.25rem;
-  background: #fff5f5;
+  background: #fcf8f8;
   border-radius: 8px;
   border: 1px solid ${t.colors.dangerBg};
   margin-bottom: 16px;

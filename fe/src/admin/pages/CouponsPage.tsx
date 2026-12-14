@@ -89,7 +89,7 @@ const CodeBadge = styled.div`
   cursor: pointer;
   transition: background 0.15s;
   &:hover {
-    background: rgba(70, 95, 255, 0.15);
+    background: rgba(121,204,174, 0.15);
   }
 `;
 
@@ -176,7 +176,7 @@ const SwitchWrap = styled.label`
       top: 3px;
       left: 3px;
       transition: transform 0.2s;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 1px 3px rgba(0,0,0, 0.15);
     }
   }
   input:checked + span.track {

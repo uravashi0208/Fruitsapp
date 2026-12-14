@@ -2,21 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
 import {
-  Bell, Search, ExternalLink, Sun, Moon,
+  Bell, Search, ExternalLink,
   CheckCircle, AlertCircle, AlertTriangle, Info, X,
 } from 'lucide-react';
 import { adminTheme as t } from '../styles/adminTheme';
 import { useAdminDispatch, useAdminSelector, dismissAdminToast } from '../store';
-
-// ── Theme toggle ──────────────────────────────────────────────
-const useTheme = () => {
-  const [dark, setDark] = useState(() => localStorage.getItem('vf_admin_theme') === 'dark');
-  useEffect(() => {
-    document.documentElement.classList.toggle('admin-dark', dark);
-    localStorage.setItem('vf_admin_theme', dark ? 'dark' : 'light');
-  }, [dark]);
-  return { dark, toggle: () => setDark(d => !d) };
-};
 
 // ── Styled ────────────────────────────────────────────────────
 const TopBar = styled.header<{ $ml: string }>`
@@ -80,13 +70,13 @@ const RoundBtn = styled.button`
   position: relative;
   transition: all 0.15s ease;
   box-shadow: ${t.shadows.xs};
-  &:hover { border-color: ${t.colors.primary}; color: ${t.colors.primary}; background: rgba(70,95,255,0.04); }
+  &:hover { border-color: ${t.colors.primary}; color: ${t.colors.primary}; background: rgba(57,149,115,0.04); }
 `;
 
 const NotifDot = styled.span`
   position: absolute; top: -2px; right: -2px;
   width: 10px; height: 10px;
-  background: #fb6514;
+  background: #c9a246;
   border-radius: 50%;
   border: 2px solid white;
   &::after {
@@ -94,7 +84,7 @@ const NotifDot = styled.span`
     position: absolute;
     inset: -2px;
     border-radius: 50%;
-    background: rgba(251,101,20,0.4);
+    background: rgba(201,162,70,0.4);
     animation: adminPing 1.2s ease-in-out infinite;
   }
 `;
@@ -110,7 +100,7 @@ const ViewSiteBtn = styled(Link)`
   text-decoration: none;
   box-shadow: ${t.shadows.xs};
   transition: all 0.15s ease;
-  &:hover { border-color: ${t.colors.primary}; color: ${t.colors.primary}; background: rgba(70,95,255,0.04); }
+  &:hover { border-color: ${t.colors.primary}; color: ${t.colors.primary}; background: rgba(57,149,115,0.04); }
 `;
 
 const TopAvatar = styled.div<{ $name: string }>`
@@ -120,7 +110,7 @@ const TopAvatar = styled.div<{ $name: string }>`
   color: white; font-size: 0.75rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
-  border: 2px solid rgba(70,95,255,0.2);
+  border: 2px solid rgba(57,149,115,0.2);
   box-shadow: ${t.shadows.xs};
 `;
 
@@ -130,7 +120,6 @@ export const AdminTopBar: React.FC<TopBarProps> = ({ title, subtitle }) => {
   const collapsed = useAdminSelector(s => s.adminUI.sidebarCollapsed);
   const user      = useAdminSelector(s => s.adminAuth.user);
   const ml        = collapsed ? t.sidebar.collapsedWidth : t.sidebar.width;
-  const { dark, toggle } = useTheme();
 
   return (
     <TopBar $ml={ml}>
@@ -145,9 +134,6 @@ export const AdminTopBar: React.FC<TopBarProps> = ({ title, subtitle }) => {
       </SearchWrap>
 
       <ActionGroup>
-        <RoundBtn title="Toggle theme" onClick={toggle}>
-          {dark ? <Sun size={16} /> : <Moon size={16} />}
-        </RoundBtn>
 
         <RoundBtn title="Notifications">
           <Bell size={16} />

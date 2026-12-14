@@ -86,7 +86,7 @@ const Layout = styled.div`
 `;
 const FormCard = styled.div`
   background: #fff;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   padding: 30px;
   margin-bottom: 24px;
 `;
@@ -128,7 +128,7 @@ const SInput = styled(Input)`
   padding: 10px 14px;
 `;
 const SelectEl = styled.select`
-  border: 1px solid #dee2e6;
+  border: 1px solid #dee6e3;
   border-radius: 4px;
   padding: 10px 14px;
   font-size: 14px;
@@ -149,8 +149,8 @@ const PayOption = styled.label<{ $active: boolean }>`
   padding: 12px 14px;
   cursor: pointer;
   border: 2px solid
-    ${({ $active }) => ($active ? theme.colors.primary : "#dee2e6")};
-  background: ${({ $active }) => ($active ? "rgba(130,174,70,0.05)" : "#fff")};
+    ${({ $active }) => ($active ? theme.colors.primary : "#dee6e3")};
+  background: ${({ $active }) => ($active ? "rgba(57,149,115,0.05)" : "#fff")};
   transition: ${theme.transitions.base};
   margin-bottom: 6px;
   border-radius: 6px;
@@ -186,7 +186,7 @@ const PayBadge = styled.span`
   font-size: 10px;
   padding: 2px 7px;
   border-radius: 20px;
-  background: rgba(130, 174, 70, 0.13);
+  background: rgba(70,174,136, 0.13);
   color: ${theme.colors.primary};
   font-weight: 700;
 `;
@@ -196,7 +196,7 @@ const InfoBox = styled.div`
   margin-top: 4px;
   margin-bottom: 6px;
   padding: 10px 14px;
-  background: rgba(130, 174, 70, 0.06);
+  background: rgba(70,174,136, 0.06);
   border-radius: 4px;
   line-height: 1.6;
 `;
@@ -208,14 +208,14 @@ const SpinIcon = styled(Loader)`
 const StripeBox = styled.div`
   .StripeElement {
     padding: 12px;
-    border: 1px solid #dee2e6;
+    border: 1px solid #dee6e3;
     border-radius: 4px;
     background: #fff;
     &--focus {
       border-color: ${theme.colors.primary};
     }
     &--invalid {
-      border-color: #e53e3e;
+      border-color: #c8665b;
     }
   }
 `;
@@ -223,7 +223,7 @@ const StripeBox = styled.div`
 // ─── Order summary ─────────────────────────────────────────────────────────────
 const OrderSummary = styled.aside`
   background: #fff;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   padding: 30px;
   position: sticky;
   top: 20px;
@@ -231,14 +231,14 @@ const OrderSummary = styled.aside`
 const OItem = styled(Flex)`
   justify-content: space-between;
   padding: 12px 0;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #c0dad0;
   gap: 12px;
 `;
 const Thumb = styled.img`
   width: 44px;
   height: 44px;
   object-fit: cover;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   flex-shrink: 0;
 `;
 const IName = styled.span`
@@ -266,7 +266,7 @@ const GTotal = styled(TRow)`
   font-size: 18px;
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 2px solid #f0f0f0;
+  border-top: 2px solid #c0dad0;
   span:last-child {
     color: ${theme.colors.primary};
     font-weight: ${theme.fontWeights.bold};
@@ -276,30 +276,30 @@ const SuccessWrap = styled.div`
   text-align: center;
   padding: 80px 20px;
   background: #fff;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
 `;
 
 // ─── Apple Pay test mode banner ───────────────────────────────────────────────
 const TestModeBanner = styled.div`
-  background: #fff8e1;
-  border: 1px solid #ffe082;
+  background: #f8f3e8;
+  border: 1px solid #e3ce9e;
   border-radius: 6px;
   padding: 10px 14px;
   font-size: 12px;
-  color: #795548;
+  color: #794d48;
   margin-bottom: 12px;
   line-height: 1.6;
   strong {
-    color: #5d4037;
+    color: #5d3b37;
   }
 `;
 const ApplePayNote = styled.div`
-  background: #f3e5f5;
-  border: 1px solid #ce93d8;
+  background: #e5f5ef;
+  border: 1px solid #94d7be;
   border-radius: 6px;
   padding: 10px 14px;
   font-size: 12px;
-  color: #4a148c;
+  color: #2c745a;
   margin-top: 8px;
   line-height: 1.6;
 `;
@@ -403,14 +403,14 @@ const BlikDigitInput = styled.input`
   text-align: center;
   font-size: 22px;
   font-weight: 700;
-  border: 2px solid #dee2e6;
+  border: 2px solid #dee6e3;
   border-radius: 8px;
   outline: none;
   color: ${theme.colors.textDark};
   transition: border-color 0.15s;
   &:focus {
     border-color: ${theme.colors.primary};
-    box-shadow: 0 0 0 3px rgba(130, 174, 70, 0.15);
+    box-shadow: 0 0 0 3px rgba(70,174,136, 0.15);
   }
   &::-webkit-inner-spin-button,
   &::-webkit-outer-spin-button {
@@ -421,7 +421,7 @@ const BlikDigitInput = styled.input`
 
 const BlikTimerBar = styled.div<{ $pct: number }>`
   height: 3px;
-  background: #e9ecef;
+  background: #e9efed;
   border-radius: 2px;
   margin-top: 10px;
   overflow: hidden;
@@ -430,7 +430,7 @@ const BlikTimerBar = styled.div<{ $pct: number }>`
     display: block;
     height: 100%;
     width: ${({ $pct }) => $pct}%;
-    background: ${({ $pct }) => ($pct > 30 ? theme.colors.primary : "#e53e3e")};
+    background: ${({ $pct }) => ($pct > 30 ? theme.colors.primary : "#c8665b")};
     transition:
       width 1s linear,
       background 0.3s;
@@ -1076,12 +1076,12 @@ const PayPalSection: React.FC<PayPalSectionProps> = ({
       {!process.env.REACT_APP_PAYPAL_CLIENT_ID && (
         <div
           style={{
-            background: "#fff3cd",
-            border: "1px solid #ffc107",
+            background: "#f4ecd8",
+            border: "1px solid #c79e3f",
             borderRadius: 6,
             padding: "10px 14px",
             fontSize: 12,
-            color: "#856404",
+            color: "#6a541f",
             marginBottom: 12,
           }}
         >
@@ -1302,10 +1302,10 @@ const CheckoutPage: React.FC = () => {
     appearance: {
       theme: "stripe",
       variables: {
-        colorPrimary: "#82ae46",
+        colorPrimary: "#399573",
         colorBackground: "#ffffff",
         colorText: "#000000",
-        colorDanger: "#e53e3e",
+        colorDanger: "#c8665b",
         fontFamily: "Poppins, sans-serif",
         borderRadius: "4px",
       },
@@ -1407,7 +1407,7 @@ const CheckoutPage: React.FC = () => {
                 textAlign: "center",
                 padding: "80px 20px",
                 background: "white",
-                border: "1px solid #f0f0f0",
+                border: "1px solid #c0dad0",
                 maxWidth: 480,
                 margin: "0 auto",
                 borderRadius: 8,
@@ -1447,7 +1447,7 @@ const CheckoutPage: React.FC = () => {
                 style={{
                   marginTop: 20,
                   paddingTop: 20,
-                  borderTop: "1px solid #f0f0f0",
+                  borderTop: "1px solid #c0dad0",
                 }}
               >
                 <p style={{ fontSize: 12, color: "gray" }}>
@@ -1472,7 +1472,7 @@ const CheckoutPage: React.FC = () => {
                 style={{
                   width: 80,
                   height: 80,
-                  background: "rgba(130,174,70,0.1)",
+                  background: "rgba(57,149,115,0.1)",
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
@@ -1668,8 +1668,8 @@ const CheckoutPage: React.FC = () => {
                               {isTestMode && m.id === "apple_pay" && (
                                 <PayBadge
                                   style={{
-                                    background: "rgba(103,58,183,0.12)",
-                                    color: "#673ab7",
+                                    background: "rgba(66,175,135,0.12)",
+                                    color: "#42af87",
                                   }}
                                 >
                                   TEST
@@ -1679,8 +1679,8 @@ const CheckoutPage: React.FC = () => {
                               {m.id === "google_pay" && (
                                 <PayBadge
                                   style={{
-                                    background: "rgba(66,133,244,0.12)",
-                                    color: "#1a73e8",
+                                    background: "rgba(110,200,167,0.12)",
+                                    color: "#48ba90",
                                   }}
                                 >
                                   TEST
@@ -1690,7 +1690,7 @@ const CheckoutPage: React.FC = () => {
                               {m.id === "apple_pay" &&
                                 applePayAvailable === false && (
                                   <span
-                                    style={{ fontSize: 11, color: "#e65100" }}
+                                    style={{ fontSize: 11, color: "#b28c34" }}
                                     title="Apple Pay not available on this browser"
                                   >
                                     ⚠️
@@ -1982,7 +1982,7 @@ const CheckoutPage: React.FC = () => {
                   style={{
                     marginTop: 20,
                     padding: "12px",
-                    background: "rgba(130,174,70,0.05)",
+                    background: "rgba(57,149,115,0.05)",
                     borderRadius: 6,
                     fontSize: 12,
                     color: theme.colors.text,

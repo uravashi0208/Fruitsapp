@@ -7,46 +7,46 @@ export const adminTheme = {
   colors: {
     // ── Sidebar ──────────────────────────────────────────────
     sidebarBg:       '#ffffff',
-    sidebarBgDark:   '#1c2333',
-    sidebarBorder:   '#e4e7ec',
-    sidebarText:     '#475467',
-    sidebarActive:   '#465fff',
-    sidebarActiveBg: '#ecf3ff',
-    sidebarHover:    '#f9fafb',
+    sidebarBgDark:   '#123025',
+    sidebarBorder:   '#c0dad0',
+    sidebarText:     '#47675b',
+    sidebarActive:   '#399573',
+    sidebarActiveBg: '#d0ece2',
+    sidebarHover:    '#e2f1ec',
 
     // ── Main background ───────────────────────────────────────
-    bg:           '#f9fafb',
+    bg:           '#e2f1ec',
     surface:      '#ffffff',
-    surfaceAlt:   '#f9fafb',
-    border:       '#e4e7ec',
+    surfaceAlt:   '#e2f1ec',
+    border:       '#c0dad0',
 
-    // ── Brand (TailAdmin brand-500 = #465fff) ─────────────────
-    primary:      '#465fff',
-    primaryDark:  '#3641f5',
-    primaryLight: '#9cb9ff',
-    primaryGhost: 'rgba(70,95,255,0.08)',
+    // ── Brand (TailAdmin brand-500 = #399573) ─────────────────
+    primary:      '#399573',
+    primaryDark:  '#2d785c',
+    primaryLight: '#6ac7a5',
+    primaryGhost: 'rgba(57,149,115,0.08)',
 
     // ── Status ────────────────────────────────────────────────
-    success:    '#12b76a',
-    successBg:  '#ecfdf3',
-    warning:    '#f79009',
-    warningBg:  '#fffaeb',
-    danger:     '#f04438',
-    dangerBg:   '#fef3f2',
-    info:       '#0ba5ec',
-    infoBg:     '#f0f9ff',
+    success:    '#379271',
+    successBg:  '#f0f9f6',
+    warning:    '#cca750',
+    warningBg:  '#faf7ef',
+    danger:     '#ca695e',
+    dangerBg:   '#fcf5f4',
+    info:       '#44b38a',
+    infoBg:     '#f4fbf8',
 
     // ── Text ──────────────────────────────────────────────────
-    textPrimary:   '#101828',
-    textSecondary: '#475467',
-    textMuted:     '#98a2b3',
+    textPrimary:   '#14261f',
+    textSecondary: '#47675b',
+    textMuted:     '#98b3a9',
     textWhite:     '#ffffff',
 
     // ── Gradient KPI cards ────────────────────────────────────
-    card1: 'linear-gradient(135deg,#465fff 0%,#3641f5 100%)',
-    card2: 'linear-gradient(135deg,#0ba5ec 0%,#026aa2 100%)',
-    card3: 'linear-gradient(135deg,#f79009 0%,#b54708 100%)',
-    card4: 'linear-gradient(135deg,#f04438 0%,#b42318 100%)',
+    card1: 'linear-gradient(135deg,#399573 0%,#2d785c 100%)',
+    card2: 'linear-gradient(135deg,#44b38a 0%,#2d775c 100%)',
+    card3: 'linear-gradient(135deg,#cca750 0%,#92732b 100%)',
+    card4: 'linear-gradient(135deg,#ca695e 0%,#993d33 100%)',
   },
 
   fonts: {
@@ -64,12 +64,12 @@ export const adminTheme = {
   },
 
   shadows: {
-    xs:   '0px 1px 2px 0px rgba(16,24,40,0.05)',
-    sm:   '0px 1px 3px 0px rgba(16,24,40,0.1),0px 1px 2px 0px rgba(16,24,40,0.06)',
-    md:   '0px 4px 8px -2px rgba(16,24,40,0.1),0px 2px 4px -2px rgba(16,24,40,0.06)',
-    lg:   '0px 12px 16px -4px rgba(16,24,40,0.08),0px 4px 6px -2px rgba(16,24,40,0.03)',
-    card: '0px 1px 3px 0px rgba(16,24,40,0.1),0px 1px 2px 0px rgba(16,24,40,0.06)',
-    focus:'0px 0px 0px 4px rgba(70,95,255,0.12)',
+    xs:   '0px 1px 2px 0px rgba(16,40,31,0.05)',
+    sm:   '0px 1px 3px 0px rgba(16,40,31,0.1),0px 1px 2px 0px rgba(16,40,31,0.06)',
+    md:   '0px 4px 8px -2px rgba(16,40,31,0.1),0px 2px 4px -2px rgba(16,40,31,0.06)',
+    lg:   '0px 12px 16px -4px rgba(16,40,31,0.08),0px 4px 6px -2px rgba(16,40,31,0.03)',
+    card: '0px 1px 3px 0px rgba(16,40,31,0.1),0px 1px 2px 0px rgba(16,40,31,0.06)',
+    focus:'0px 0px 0px 4px rgba(57,149,115,0.12)',
   },
 
   spacing: {

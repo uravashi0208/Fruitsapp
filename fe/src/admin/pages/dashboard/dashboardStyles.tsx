@@ -396,13 +396,13 @@ export type BadgeColor =
   | "dark";
 
 export const BADGE_COLORS: Record<BadgeColor, { bg: string; text: string }> = {
-  primary: { bg: "#ecf3ff", text: t.colors.primary },
+  primary: { bg: "#d0ece2", text: t.colors.primary },
   success: { bg: t.colors.successBg, text: t.colors.success },
   error: { bg: t.colors.dangerBg, text: t.colors.danger },
   warning: { bg: t.colors.warningBg, text: t.colors.warning },
   info: { bg: t.colors.infoBg, text: t.colors.info },
   light: { bg: t.colors.surfaceAlt, text: t.colors.textSecondary },
-  dark: { bg: "#667085", text: "#ffffff" },
+  dark: { bg: "#66857a", text: "#ffffff" },
 };
 
 export const DashBadge = styled.span<{ $color: BadgeColor; $sm?: boolean }>`
@@ -426,7 +426,7 @@ export const ErrorState = styled.div`
   text-align: center;
   color: ${t.colors.danger};
   font-size: 0.8125rem;
-  border: 1px solid #fecdca;
+  border: 1px solid #f2d9d6;
   border-radius: ${t.radii.xl};
   background: ${t.colors.surface};
 `;
@@ -500,7 +500,7 @@ export const MoreDotSVG: React.FC = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
     <path
       d="M5 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0zm6 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0zm6 0a1 1 0 1 1 2 0 1 1 0 0 1-2 0z"
-      stroke="#98a2b3"
+      stroke="#98b3a9"
       strokeWidth="2"
       strokeLinecap="round"
     />

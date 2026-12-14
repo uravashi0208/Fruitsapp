@@ -42,7 +42,7 @@ const Layout = styled.div`
 
 const Sidebar = styled.aside`
   background: white;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   overflow: hidden;
   position: sticky;
   top: 20px;
@@ -59,7 +59,7 @@ const Avatar = styled.div`
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255,255,255, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,7 +83,7 @@ const NavItem = styled.li<{ $active?: boolean }>`
     font-size: 14px;
     color: ${({ $active }) =>
       $active ? theme.colors.primary : theme.colors.textDark};
-    background: ${({ $active }) => ($active ? "#f1f8f1" : "transparent")};
+    background: ${({ $active }) => ($active ? "#f7f5ef" : "transparent")};
     font-weight: ${({ $active }) => ($active ? "600" : "400")};
     text-decoration: none;
     cursor: pointer;
@@ -94,7 +94,7 @@ const NavItem = styled.li<{ $active?: boolean }>`
     border-left: 3px solid
       ${({ $active }) => ($active ? theme.colors.primary : "transparent")};
     &:hover {
-      background: #f8f9fa;
+      background: #f7f5ef;
       color: ${theme.colors.primary};
     }
   }
@@ -104,7 +104,7 @@ const Content = styled.div``;
 
 const Card = styled.div`
   background: white;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   padding: 28px;
   margin-bottom: 20px;
 `;
@@ -130,7 +130,7 @@ const OrderRow = styled.div`
   gap: 12px;
   align-items: center;
   padding: 14px 0;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #c0dad0;
   &:last-child {
     border-bottom: none;
   }
@@ -163,15 +163,15 @@ const StatusBadge = styled.span<{ $status: string }>`
   text-transform: capitalize;
   ${({ $status }) => {
     const map: Record<string, string> = {
-      complete: "background:#f0fdf4;color:#16a34a;",
-      delivered: "background:#dcfce7;color:#166534;",
-      shipped: "background:#dbeafe;color:#1e40af;",
-      processing: "background:#fef9c3;color:#854d0e;",
-      confirmed: "background:#e0e7ff;color:#3730a3;",
-      pending: "background:#f3f4f6;color:#6b7280;",
-      cancelled: "background:#fee2e2;color:#991b1b;",
+      complete: "background:#f7f5ef;color:#338668;",
+      delivered: "background:#e3f5ee;color:#225945;",
+      shipped: "background:#e4f5ef;color:#389573;",
+      processing: "background:#f1e7d0;color:#725a21;",
+      confirmed: "background:#f7f5ef;color:#3a9976;",
+      pending: "background:#f7f5ef;color:#6b7280;",
+      cancelled: "background:#f8eae8;color:#87362d;",
     };
-    return map[$status] || "background:#f3f4f6;color:#6b7280;";
+    return map[$status] || "background:#f7f5ef;color:#6b7280;";
   }}
 `;
 
@@ -188,16 +188,16 @@ const statusIcon = (s: string) => {
 
 const CancelBtn = styled.button`
   padding: 5px 12px;
-  border: 1px solid #dc2626;
+  border: 1px solid #c04f42;
   border-radius: 4px;
   background: white;
-  color: #dc2626;
+  color: #c04f42;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   font-family: ${theme.fonts.body};
   &:hover {
-    background: #fee2e2;
+    background: #f8eae8;
   }
   &:disabled {
     opacity: 0.5;
@@ -209,7 +209,7 @@ const PointsBadge = styled.div`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: linear-gradient(135deg, ${theme.colors.primary}, #5cb85c);
+  background: linear-gradient(135deg, ${theme.colors.primary}, #5cb896);
   color: white;
   padding: 6px 16px;
   border-radius: 20px;
@@ -229,11 +229,11 @@ const WishGrid = styled.div`
 
 const WishCard = styled(Link)`
   text-decoration: none;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   overflow: hidden;
   transition: box-shadow 0.2s;
   &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px rgba(0,0,0, 0.08);
   }
   img {
     width: 100%;
@@ -269,7 +269,7 @@ const FormGroup = styled.div`
   }
   input {
     padding: 10px 14px;
-    border: 1px solid #dee2e6;
+    border: 1px solid #dee6e3;
     border-radius: 4px;
     font-family: ${theme.fonts.body};
     font-size: 14px;
@@ -475,7 +475,7 @@ const AccountPage: React.FC = () => {
                     <EmptyMsg>
                       <ShoppingBag
                         size={40}
-                        color="#dee2e6"
+                        color="#dee6e3"
                         style={{ margin: "0 auto 12px" }}
                       />
                       <p>You haven't placed any orders yet.</p>
@@ -557,7 +557,7 @@ const AccountPage: React.FC = () => {
                     <EmptyMsg>
                       <Heart
                         size={40}
-                        color="#dee2e6"
+                        color="#dee6e3"
                         style={{ margin: "0 auto 12px" }}
                       />
                       <p>Your wishlist is empty.</p>
@@ -618,7 +618,7 @@ const AccountPage: React.FC = () => {
                   </p>
                   <div
                     style={{
-                      background: "#f8f9fa",
+                      background: "#f7f5ef",
                       borderRadius: 6,
                       padding: "14px 18px",
                       fontSize: 13,
@@ -729,14 +729,14 @@ const AccountPage: React.FC = () => {
                     style={{
                       marginTop: 20,
                       paddingTop: 20,
-                      borderTop: "1px solid #f0f0f0",
+                      borderTop: "1px solid #c0dad0",
                     }}
                   >
                     <Button
                       $variant="outline"
                       style={{
-                        borderColor: "#dc2626",
-                        color: "#dc2626",
+                        borderColor: "#c04f42",
+                        color: "#c04f42",
                         display: "flex",
                         alignItems: "center",
                         gap: 8,

@@ -37,13 +37,13 @@ const CouponsPage   = lazy(() => import('./pages/CouponsPage').then(m => ({ defa
 const AdminLoader: React.FC = () => (
   <div style={{
     display: 'flex', alignItems: 'center', justifyContent: 'center',
-    minHeight: '40vh', gap: 12, color: '#4CAF50',
+    minHeight: '40vh', gap: 12, color: '#4caf8b',
     fontFamily: 'Inter, sans-serif', fontSize: 14,
   }}>
     <div style={{
       width: 28, height: 28,
-      border: '3px solid #e8f5e9',
-      borderTopColor: '#4CAF50',
+      border: '3px solid #e8f5f0',
+      borderTopColor: '#4caf8b',
       borderRadius: '50%',
       animation: 'adminSpin 0.75s linear infinite',
     }} />
@@ -55,15 +55,15 @@ const AdminLoader: React.FC = () => (
 const RestoreLoader: React.FC = () => (
   <div style={{
     position: 'fixed', inset: 0,
-    background: '#0f1117',
+    background: '#0f1714',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
     flexDirection: 'column', gap: 16,
     zIndex: 9999,
   }}>
     <div style={{
       width: 40, height: 40,
-      border: '3px solid rgba(76,175,80,0.2)',
-      borderTopColor: '#4CAF50',
+      border: '3px solid rgba(76,175,139,0.2)',
+      borderTopColor: '#4caf8b',
       borderRadius: '50%',
       animation: 'adminSpin 0.75s linear infinite',
     }} />

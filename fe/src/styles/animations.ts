@@ -105,8 +105,8 @@ export const countUp = keyframes`
 
 /** Gentle CTA pulse */
 export const gentlePulse = keyframes`
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(130,174,70,0.4); }
-  50%       { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(130,174,70,0); }
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(57,149,115,0.4); }
+  50%       { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(57,149,115,0); }
 `;
 
 /** Toast slide in from right */

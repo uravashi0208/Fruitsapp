@@ -12,7 +12,7 @@ const PageWrap = styled.main`font-family: ${theme.fonts.body};`;
 
 // Trust hero strip
 const TrustStrip = styled.div`
-  background: linear-gradient(135deg, #1a2e0a, #2d4f12);
+  background: linear-gradient(135deg, #0f291f, #1b4636);
   padding: 40px 0; margin-bottom: 0;
 `;
 const TrustGrid = styled.div`
@@ -28,9 +28,9 @@ const TrustItem = styled.div`
 `;
 const TrustIcon = styled.div`
   width: 44px; height: 44px; border-radius: 12px;
-  background: rgba(130,174,70,0.2); border: 1px solid rgba(130,174,70,0.3);
+  background: rgba(57,149,115,0.2); border: 1px solid rgba(57,149,115,0.3);
   display: flex; align-items: center; justify-content: center;
-  svg { color: #a8cc70; }
+  svg { color: #72caaa; }
 `;
 const TrustLabel = styled.div`font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.9); line-height: 1.3;`;
 const TrustSub = styled.div`font-size: 10px; color: rgba(255,255,255,0.45); line-height: 1.4;`;
@@ -98,7 +98,7 @@ const RightsGrid = styled.div`display: grid; grid-template-columns: 1fr 1fr; gap
 const RightCard = styled.div`
   display: flex; gap: 12px; padding: 16px 18px;
   background: #fafafa; border: 1px solid #eee; border-radius: 12px;
-  transition: all 0.2s; &:hover { border-color: rgba(130,174,70,0.3); background: ${theme.colors.primaryGhost}; }
+  transition: all 0.2s; &:hover { border-color: rgba(57,149,115,0.3); background: ${theme.colors.primaryGhost}; }
 `;
 const RightEmoji = styled.span`font-size: 20px; flex-shrink: 0; margin-top: 2px;`;
 const RightTitle = styled.h4`font-size: 13px; font-weight: 700; color: ${theme.colors.textDark}; margin-bottom: 4px;`;
@@ -162,7 +162,7 @@ const PrivacyPage: React.FC = () => {
             </div>
             <h1 style={{ fontSize: 26, fontWeight: 800, color: theme.colors.textDark, margin: 0 }}>Privacy Policy</h1>
           </div>
-          <div style={{ fontSize: 13, color: theme.colors.text, marginBottom: 40, paddingBottom: 20, borderBottom: '1px solid #f0f0f0' }}>
+          <div style={{ fontSize: 13, color: theme.colors.text, marginBottom: 40, paddingBottom: 20, borderBottom: '1px solid #c0dad0' }}>
             Last updated: <strong>January 1, 2025.</strong> This policy explains how Vegefoods collects, uses, and protects your personal information.
           </div>
 
@@ -183,12 +183,12 @@ const PrivacyPage: React.FC = () => {
                   ))}
                 </TOCList>
               </TOCCard>
-              <div style={{ marginTop: 16, padding: '14px 18px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12 }}>
+              <div style={{ marginTop: 16, padding: '14px 18px', background: '#f7f5ef', border: '1px solid #c8eade', borderRadius: 12 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                  <CheckCircle size={14} color="#16a34a" />
-                  <span style={{ fontSize: 12, fontWeight: 700, color: '#166534' }}>GDPR Compliant</span>
+                  <CheckCircle size={14} color="#338668" />
+                  <span style={{ fontSize: 12, fontWeight: 700, color: '#225945' }}>GDPR Compliant</span>
                 </div>
-                <p style={{ fontSize: 12, color: '#166534', lineHeight: 1.6, margin: 0, opacity: 0.85 }}>
+                <p style={{ fontSize: 12, color: '#225945', lineHeight: 1.6, margin: 0, opacity: 0.85 }}>
                   To exercise your data rights, email <strong>privacy@vegefoods.com</strong>. We respond within 30 days.
                 </p>
               </div>
@@ -274,7 +274,7 @@ const PrivacyPage: React.FC = () => {
                         <CookieCell style={{ fontSize: 12 }}>{row.purpose}</CookieCell>
                         <CookieCell style={{ fontSize: 12 }}>{row.duration}</CookieCell>
                         <CookieCell>
-                          <span style={{ fontSize: 12, fontWeight: 700, color: row.required ? '#16a34a' : '#6b7280' }}>
+                          <span style={{ fontSize: 12, fontWeight: 700, color: row.required ? '#338668' : '#6b7280' }}>
                             {row.required ? '✓ Required' : 'Optional'}
                           </span>
                         </CookieCell>

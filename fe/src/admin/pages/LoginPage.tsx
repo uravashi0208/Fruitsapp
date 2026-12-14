@@ -30,7 +30,7 @@ const BrandSide=styled.div`
   display:none;
   @media(min-width:1024px){
     display:flex;align-items:center;justify-content:center;
-    width:50%;background:#161950;position:relative;overflow:hidden;
+    width:50%;background:#1c4a39;position:relative;overflow:hidden;
   }
 `;
 const BrandInner=styled.div`
@@ -39,11 +39,11 @@ const BrandInner=styled.div`
 `;
 const BrandLogo=styled.div`
   width:64px;height:64px;border-radius:18px;
-  background:linear-gradient(135deg,#465fff,#3641f5);
+  background:linear-gradient(135deg,#399573,#2d785c);
   display:flex;align-items:center;justify-content:center;
   color:white;font-size:1.5rem;font-weight:800;
   margin-bottom:1.5rem;
-  box-shadow:0 20px 40px rgba(70,95,255,0.4);
+  box-shadow:0 20px 40px rgba(57,149,115,0.4);
   letter-spacing:-1px;font-family:${t.fonts.heading};
 `;
 const BrandTitle=styled.h2`
@@ -55,7 +55,7 @@ const Features=styled.ul`
 `;
 const FItem=styled.li`
   display:flex;align-items:center;gap:10px;font-size:0.875rem;color:rgba(255,255,255,0.65);
-  &::before{content:'';width:7px;height:7px;border-radius:50%;background:#465fff;flex-shrink:0;box-shadow:0 0 8px rgba(70,95,255,0.8);}
+  &::before{content:'';width:7px;height:7px;border-radius:50%;background:#399573;flex-shrink:0;box-shadow:0 0 8px rgba(57,149,115,0.8);}
 `;
 // Decorative grid bg
 const GridBg=styled.div`
@@ -72,8 +72,8 @@ const FormSub=styled.p`font-size:0.9375rem;color:${t.colors.textMuted};`;
 
 const ErrorBox=styled.div`
   display:flex;align-items:center;gap:8px;
-  background:#fef3f2;border:1px solid #fecdca;border-radius:${t.radii.lg};
-  padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.8125rem;color:#b42318;
+  background:#fcf5f4;border:1px solid #f2d9d6;border-radius:${t.radii.lg};
+  padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.8125rem;color:#993d33;
 `;
 
 const Field=styled.div`margin-bottom:1.25rem;`;
@@ -108,8 +108,8 @@ const SubmitBtn=styled.button`
   cursor:pointer;transition:all 0.15s ease;
   display:flex;align-items:center;justify-content:center;gap:8px;
   margin-bottom:1.5rem;
-  box-shadow:0 1px 2px rgba(70,95,255,0.25);
-  &:hover{background:${t.colors.primaryDark};box-shadow:0 4px 12px rgba(70,95,255,0.35);transform:translateY(-1px);}
+  box-shadow:0 1px 2px rgba(57,149,115,0.25);
+  &:hover{background:${t.colors.primaryDark};box-shadow:0 4px 12px rgba(57,149,115,0.35);transform:translateY(-1px);}
   &:active{transform:scale(0.98);}
   &:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
 `;
@@ -163,11 +163,11 @@ export const LoginPage: React.FC = () => {
 
           <form onSubmit={handleSubmit}>
             <Field>
-              <Label>Email address <span style={{color:'#f04438'}}>*</span></Label>
+              <Label>Email address <span style={{color:'#ca695e'}}>*</span></Label>
               <Input type="email" placeholder="info@vegefoods.com" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email"/>
             </Field>
             <Field>
-              <Label>Password <span style={{color:'#f04438'}}>*</span></Label>
+              <Label>Password <span style={{color:'#ca695e'}}>*</span></Label>
               <InputWrap>
                 <Input type={showPw?'text':'password'} placeholder="Enter your password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" style={{paddingRight:'2.75rem'}}/>
                 <PwToggle type="button" onClick={() => setShowPw(v => !v)}>

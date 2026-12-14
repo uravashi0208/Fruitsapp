@@ -17,7 +17,7 @@ import DemographicCard from './dashboard/DemographicCard';
 
 const Spinner: React.FC = () => (
   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 200 }}>
-    <div style={{ width: 32, height: 32, border: '3px solid #e4e7ec', borderTopColor: '#465fff', borderRadius: '50%', animation: 'adminSpin 0.7s linear infinite' }} />
+    <div style={{ width: 32, height: 32, border: '3px solid #c0dad0', borderTopColor: '#399573', borderRadius: '50%', animation: 'adminSpin 0.7s linear infinite' }} />
   </div>
 );
 

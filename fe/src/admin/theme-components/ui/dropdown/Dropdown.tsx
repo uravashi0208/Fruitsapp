@@ -18,12 +18,12 @@ const DropdownPanel = styled.div`
   right: 0;
   margin-top: 6px;
   border-radius: 14px;
-  border: 1px solid #e4e7ec;
+  border: 1px solid #c0dad0;
   background: #ffffff;
   box-shadow:
-    0 4px 6px -2px rgba(16, 24, 40, 0.03),
-    0 12px 30px -4px rgba(16, 24, 40, 0.10),
-    0 0 0 1px rgba(70, 95, 255, 0.04);
+    0 4px 6px -2px rgba(16,40,31, 0.03),
+    0 12px 30px -4px rgba(16,40,31, 0.10),
+    0 0 0 1px rgba(121,204,174, 0.04);
   animation: ${popIn} 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   overflow: hidden;
 `;

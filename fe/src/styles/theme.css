@@ -1,0 +1,107 @@
+/* ============================================================================
+   THEME — "Night Market"
+   A cinematic, dark-first identity with ONE electric accent.
+
+     Night  (pine-black)  → the stage: hero, shop, blog, footer
+     Cream  (warm paper)  → reading / legacy pages, cards on dark
+     Lime   (electric)    → the ONLY accent: CTAs, highlights, motion
+     Red    (muted)       → errors only
+
+   Light pages use the default tokens. Wrap any area in `.vf-dark`
+   (or data-bs-theme="dark") to switch the whole subtree to the night stage.
+   ========================================================================== */
+
+:root {
+  /* ── Palette ───────────────────────────────────────────── */
+  --vf-ink:      #060d0a;     /* deepest */
+  --vf-night:    #0c1612;     /* dark canvas */
+  --vf-pine:     #131f19;     /* dark surface */
+  --vf-moss:     #1d2c24;     /* dark surface raised / borders */
+  --vf-forest:   #2a5a43;     /* mid green (legacy primary) */
+  --vf-cream:    #f1ede0;     /* light canvas */
+  --vf-paper:    #faf8f1;     /* light surface */
+  --vf-lime:     #c8f25a;     /* ★ accent */
+  --vf-lime-600: #a8d63b;
+  --vf-danger:   #c4503f;
+
+  /* ── Semantic (LIGHT default) ──────────────────────────── */
+  --vf-bg:        var(--vf-cream);
+  --vf-surface:   var(--vf-paper);
+  --vf-surface-2: #e7e2d2;
+  --vf-text:      #0e2018;
+  --vf-muted:     #5a6a60;
+  --vf-border:    rgba(14,32,24,.13);
+  --vf-accent:    #2f6a1c;          /* readable green on cream */
+  --vf-on-accent: var(--vf-ink);
+
+  /* ── Gradients ─────────────────────────────────────────── */
+  --vf-grad-night: radial-gradient(120% 80% at 80% -10%, #1b3a2c 0%, var(--vf-night) 55%, var(--vf-ink) 100%);
+  --vf-grad-lime:  linear-gradient(135deg, #d9fb7b 0%, #b5e444 100%);
+  --vf-grad-scrim: linear-gradient(180deg, rgba(6,13,10,.15) 0%, rgba(6,13,10,.55) 55%, rgba(6,13,10,.95) 100%);
+  --vf-grad-side:  linear-gradient(90deg, rgba(6,13,10,.92) 0%, rgba(6,13,10,.55) 48%, rgba(6,13,10,.05) 100%);
+  --vf-grad-lime-soft: linear-gradient(120deg, #cdf565 0%, #e3f7a0 38%, #f1ede0 100%);
+  --vf-grad-glow:  radial-gradient(50% 60% at 82% 8%, rgba(200,242,90,.16) 0%, transparent 70%);
+
+  /* ── Shape / depth / motion ────────────────────────────── */
+  --vf-radius:    .9rem;
+  --vf-radius-lg: 1.6rem;
+  --vf-shadow-sm: 0 1px 2px rgba(6,13,10,.08), 0 6px 18px -10px rgba(6,13,10,.25);
+  --vf-shadow-md: 0 2px 6px rgba(6,13,10,.08), 0 24px 50px -22px rgba(6,13,10,.45);
+  --vf-shadow-lg: 0 6px 12px rgba(6,13,10,.10), 0 50px 90px -34px rgba(6,13,10,.65);
+  --vf-ease:      cubic-bezier(.16,1,.3,1);          /* expo-out: that "expensive" feel */
+  --vf-ease-io:   cubic-bezier(.76,0,.24,1);
+  --vf-font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --vf-font-serif:   "Instrument Serif", Georgia, serif;
+  --vf-font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ── Bootstrap 5.3 mapping (light) ─────────────────────── */
+  --bs-body-bg: var(--vf-bg);               --bs-body-bg-rgb: 241,237,224;
+  --bs-body-color: var(--vf-text);          --bs-body-color-rgb: 14,32,24;
+  --bs-emphasis-color: var(--vf-ink);
+  --bs-secondary-color: var(--vf-muted);
+  --bs-secondary-bg: var(--vf-surface-2);   --bs-tertiary-bg: var(--vf-paper);
+  --bs-border-color: var(--vf-border);
+  --bs-link-color: #2f6a1c;                 --bs-link-color-rgb: 47,106,28;
+  --bs-link-hover-color: var(--vf-ink);     --bs-link-hover-color-rgb: 6,18,13;
+  --bs-primary: var(--vf-lime);             --bs-primary-rgb: 200,242,90;
+  --bs-warning: var(--vf-lime);             --bs-warning-rgb: 200,242,90;
+  --bs-success: #2f6a1c;                    --bs-success-rgb: 47,106,28;
+  --bs-info:    #2f6a1c;                    --bs-info-rgb: 47,106,28;
+  --bs-danger:  var(--vf-danger);           --bs-danger-rgb: 196,80,63;
+  --bs-focus-ring-color: rgba(200,242,90,.45);
+  --bs-border-radius: var(--vf-radius);
+}
+
+/* ── NIGHT STAGE (dark subtree) ───────────────────────────── */
+.vf-dark,
+[data-bs-theme="dark"] {
+  --vf-bg:        var(--vf-night);
+  --vf-surface:   var(--vf-pine);
+  --vf-surface-2: var(--vf-moss);
+  --vf-text:      #efeadc;
+  --vf-muted:     rgba(239,234,220,.62);
+  --vf-border:    rgba(239,234,220,.13);
+  --vf-accent:    var(--vf-lime);
+
+  --bs-body-bg: var(--vf-night);            --bs-body-bg-rgb: 11,29,21;
+  --bs-body-color: var(--vf-text);          --bs-body-color-rgb: 239,234,220;
+  --bs-emphasis-color: #fff;
+  --bs-secondary-color: var(--vf-muted);
+  --bs-secondary-bg: var(--vf-moss);        --bs-tertiary-bg: var(--vf-pine);
+  --bs-border-color: var(--vf-border);
+  --bs-link-color: var(--vf-lime);          --bs-link-color-rgb: 200,242,90;
+  --bs-link-hover-color: #fff;              --bs-link-hover-color-rgb: 255,255,255;
+  background: var(--vf-night);
+  color: var(--vf-text);
+}
+
+/* ── Legacy aliases (old styled-components pages) ─────────── */
+:root {
+  --c-primary: var(--vf-forest);
+  --c-primary-dark: #1f4733;
+  --c-primary-light: #5d9a79;
+  --c-primary-ghost: rgba(42,90,67,.10);
+  --c-text: var(--vf-muted);
+  --c-text-dark: var(--vf-text);
+  --c-border: var(--vf-border);
+}

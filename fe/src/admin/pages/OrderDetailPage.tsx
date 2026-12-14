@@ -63,14 +63,14 @@ const STATUS_COLORS: Record<
     fg: t.colors.info,
     border: `${t.colors.info}44`,
   },
-  processing: { bg: "#f5f3ff", fg: "#7c3aed", border: "#c4b5fd" },
-  shipped: { bg: "#ecfeff", fg: "#0891b2", border: "#a5f3fc" },
+  processing: { bg: "#f6fcfa", fg: "#63c4a0", border: "#c8eade" },
+  shipped: { bg: "#f1faf7", fg: "#338768", border: "#bce5d6" },
   delivered: {
     bg: t.colors.successBg,
     fg: t.colors.success,
     border: `${t.colors.success}44`,
   },
-  complete: { bg: "#f0fdf4", fg: "#16a34a", border: "#86efac" },
+  complete: { bg: "#f3faf8", fg: "#338668", border: "#9cd9c3" },
   cancelled: {
     bg: t.colors.dangerBg,
     fg: t.colors.danger,
@@ -93,7 +93,7 @@ const STATUS_COLORS: Record<
   },
 };
 const getStatusColor = (s: string) =>
-  STATUS_COLORS[s] ?? { bg: "#f2f4f7", fg: "#475467", border: "#d0d5dd" };
+  STATUS_COLORS[s] ?? { bg: "#d0e7df", fg: "#47675b", border: "#d0ddd8" };
 
 // ── Layout ────────────────────────────────────────────────────────────────────
 const Page = styled.div`
@@ -1258,7 +1258,7 @@ export const OrderDetailPage: React.FC = () => {
           </Section>
 
           {/* Add event */}
-          <Section $stripe="#7c3aed">
+          <Section $stripe="#63c4a0">
             <SectionHead>
               <SectionHeadTitle>➕ Add Tracking Event</SectionHeadTitle>
             </SectionHead>

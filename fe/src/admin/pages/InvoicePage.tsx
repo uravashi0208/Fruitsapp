@@ -31,7 +31,7 @@ const PrintStyles = createGlobalStyle`
 
 const Page = styled.div`
   min-height: 100vh;
-  background: #f4f6f8;
+  background: #f4f8f7;
   padding: 32px 20px 60px;
   font-family: 'Inter', 'Segoe UI', sans-serif;
   @media print {
@@ -59,16 +59,16 @@ const Btn = styled.button<{ $primary?: boolean }>`
   display: flex; align-items: center; gap: 6px;
   padding: 8px 18px; border-radius: 8px; cursor: pointer;
   font-size: 0.84rem; font-weight: 500; font-family: inherit;
-  border: 1px solid ${({ $primary }) => $primary ? '#465fff' : '#d1d5db'};
-  background: ${({ $primary }) => $primary ? '#465fff' : '#fff'};
-  color: ${({ $primary }) => $primary ? '#fff' : '#374151'};
+  border: 1px solid ${({ $primary }) => $primary ? '#399573' : '#d1dbd7'};
+  background: ${({ $primary }) => $primary ? '#399573' : '#fff'};
+  color: ${({ $primary }) => $primary ? '#fff' : '#375147'};
   &:hover { opacity: 0.88; }
 `;
 
 const Card = styled.div`
   max-width: 900px; margin: 0 auto;
   background: #fff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e5ebe9;
   border-radius: 14px;
   overflow: hidden;
   @media print { border: none; border-radius: 0; max-width: 100%; box-shadow: none; }
@@ -78,15 +78,15 @@ const Card = styled.div`
 const CardHeader = styled.div`
   display: flex; align-items: center; justify-content: space-between;
   padding: 22px 32px;
-  border-bottom: 1px solid #f0f2f5;
+  border-bottom: 1px solid #f0f5f3;
 `;
 
 const InvoiceTitle = styled.div`
-  font-size: 1.2rem; font-weight: 700; color: #111827;
+  font-size: 1.2rem; font-weight: 700; color: #11271f;
 `;
 
 const InvoiceId = styled.div`
-  font-size: 0.95rem; font-weight: 600; color: #374151;
+  font-size: 0.95rem; font-weight: 600; color: #375147;
 `;
 
 /* From / To row with a vertical divider in the middle */
@@ -94,7 +94,7 @@ const MetaRow = styled.div`
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   padding: 28px 32px;
-  border-bottom: 1px solid #f0f2f5;
+  border-bottom: 1px solid #f0f5f3;
   @media (max-width: 600px) { grid-template-columns: 1fr; gap: 24px; }
 `;
 
@@ -103,7 +103,7 @@ const MetaBlock = styled.div<{ $right?: boolean }>`
 `;
 
 const VerticalDivider = styled.div`
-  width: 1px; background: #e5e7eb; margin: 0 32px;
+  width: 1px; background: #e5ebe9; margin: 0 32px;
   @media (max-width: 600px) { display: none; }
 `;
 
@@ -113,7 +113,7 @@ const MetaLabel = styled.div`
 `;
 
 const MetaName = styled.div`
-  font-size: 0.95rem; font-weight: 700; color: #111827;
+  font-size: 0.95rem; font-weight: 700; color: #11271f;
   margin-bottom: 3px;
 `;
 
@@ -126,25 +126,25 @@ const TableSection = styled.div`padding: 0 0;`;
 
 const Table = styled.table`width: 100%; border-collapse: collapse;`;
 
-const THead = styled.thead`background: #f9fafb;`;
+const THead = styled.thead`background: #e2f1ec;`;
 
 const TH = styled.th<{ $right?: boolean; $center?: boolean }>`
   text-align: ${({ $right, $center }) => $right ? 'right' : $center ? 'center' : 'left'};
   font-size: 0.78rem; font-weight: 600; color: #6b7280;
   padding: 11px 20px;
-  border-top: 1px solid #e5e7eb;
-  border-bottom: 1px solid #e5e7eb;
+  border-top: 1px solid #e5ebe9;
+  border-bottom: 1px solid #e5ebe9;
 `;
 
 const TR = styled.tr`
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f3f6f5;
   &:last-child { border-bottom: none; }
 `;
 
 const TD = styled.td<{ $right?: boolean; $center?: boolean; $bold?: boolean }>`
   text-align: ${({ $right, $center }) => $right ? 'right' : $center ? 'center' : 'left'};
   font-size: 0.875rem;
-  color: ${({ $bold }) => $bold ? '#111827' : '#374151'};
+  color: ${({ $bold }) => $bold ? '#11271f' : '#375147'};
   font-weight: ${({ $bold }) => $bold ? 700 : 400};
   padding: 15px 20px;
 `;
@@ -153,13 +153,13 @@ const ItemWrap = styled.div`display: flex; align-items: center; gap: 10px;`;
 
 const ItemImg = styled.img`
   width: 32px; height: 32px; border-radius: 6px; object-fit: cover;
-  border: 1px solid #e5e7eb; flex-shrink: 0;
+  border: 1px solid #e5ebe9; flex-shrink: 0;
   @media print { display: none; }
 `;
 
 const ItemEmoji = styled.div`
   width: 32px; height: 32px; border-radius: 6px;
-  background: #f3f4f6; display: flex; align-items: center;
+  background: #f3f6f5; display: flex; align-items: center;
   justify-content: center; font-size: 16px; flex-shrink: 0;
   @media print { display: none; }
 `;
@@ -168,38 +168,38 @@ const ItemEmoji = styled.div`
 const SummarySection = styled.div`
   display: flex; justify-content: flex-end;
   padding: 22px 32px 28px;
-  border-top: 1px solid #f0f2f5;
+  border-top: 1px solid #f0f5f3;
 `;
 
 const SummaryBox = styled.div`min-width: 260px;`;
 
 const SummaryTitle = styled.div`
-  font-size: 0.82rem; font-weight: 700; color: #374151;
+  font-size: 0.82rem; font-weight: 700; color: #375147;
   margin-bottom: 12px; text-align: right;
 `;
 
 const SumLine = styled.div<{ $total?: boolean }>`
   display: flex; justify-content: space-between; align-items: center;
   padding: ${({ $total }) => $total ? '13px 0 0' : '5px 0'};
-  ${({ $total }) => $total && 'border-top: 2px solid #111827; margin-top: 8px;'}
+  ${({ $total }) => $total && 'border-top: 2px solid #11271f; margin-top: 8px;'}
 `;
 
 const SumKey = styled.span<{ $total?: boolean }>`
   font-size: ${({ $total }) => $total ? '0.92rem' : '0.83rem'};
   font-weight: ${({ $total }) => $total ? 700 : 400};
-  color: ${({ $total }) => $total ? '#111827' : '#6b7280'};
+  color: ${({ $total }) => $total ? '#11271f' : '#6b7280'};
 `;
 
 const SumVal = styled.span<{ $total?: boolean }>`
   font-size: ${({ $total }) => $total ? '1.05rem' : '0.83rem'};
   font-weight: ${({ $total }) => $total ? 700 : 500};
-  color: ${({ $total }) => $total ? '#111827' : '#374151'};
+  color: ${({ $total }) => $total ? '#11271f' : '#375147'};
 `;
 
 const FootNote = styled.div`
   font-size: 0.8rem; color: #9ca3af; text-align: center;
   padding: 18px 32px 24px;
-  border-top: 1px solid #f0f2f5;
+  border-top: 1px solid #f0f5f3;
   line-height: 1.65;
 `;
 
@@ -301,7 +301,7 @@ export const InvoicePage: React.FC = () => {
               </MetaText>
               <div style={{ marginTop: 18 }}>
                 <MetaLabel>Issued On:</MetaLabel>
-                <MetaText style={{ color: '#111827', fontWeight: 500 }}>{fmtDate(order.createdAt)}</MetaText>
+                <MetaText style={{ color: '#11271f', fontWeight: 500 }}>{fmtDate(order.createdAt)}</MetaText>
               </div>
             </MetaBlock>
 
@@ -316,7 +316,7 @@ export const InvoicePage: React.FC = () => {
               </MetaText>
               <div style={{ marginTop: 18 }}>
                 <MetaLabel>Due On:</MetaLabel>
-                <MetaText style={{ color: '#111827', fontWeight: 500 }}>{addDays(order.createdAt, 5)}</MetaText>
+                <MetaText style={{ color: '#11271f', fontWeight: 500 }}>{addDays(order.createdAt, 5)}</MetaText>
               </div>
             </MetaBlock>
           </MetaRow>
@@ -344,7 +344,7 @@ export const InvoicePage: React.FC = () => {
                               onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
                           : <ItemEmoji>{EMOJI[i % EMOJI.length]}</ItemEmoji>
                         }
-                        <span style={{ fontWeight: 600, color: '#111827' }}>{item.name}</span>
+                        <span style={{ fontWeight: 600, color: '#11271f' }}>{item.name}</span>
                       </ItemWrap>
                     </TD>
                     <TD $center>{item.quantity}</TD>

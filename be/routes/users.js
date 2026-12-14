@@ -4,6 +4,7 @@
 const { Router }    = require('express');
 const userService   = require('../services/userService');
 const asyncHandler  = require('../utils/asyncHandler');
+const { registerBulkRoutes } = require('../utils/bulkRoutes');
 const { success, paginated, noContent } = require('../utils/response');
 const { authenticate, requireAdmin }    = require('../middleware/auth');
 const { updateUserSchema, paginationSchema, validate } = require('../validations/schemas');
@@ -11,6 +12,7 @@ const { updateUserSchema, paginationSchema, validate } = require('../validations
 const makeUserRouter = (collection) => {
   const router = Router();
   router.use(authenticate, requireAdmin);
+  registerBulkRoutes(router, { collection, label: 'users' });   // must precede /:id routes
 
   // Stats
   router.get('/stats', asyncHandler(async (req, res) => {
@@ -56,27 +58,6 @@ const makeUserRouter = (collection) => {
     noContent(res, 'User deleted');
   }));
 
-  // Bulk status
-  router.patch('/bulk/status', asyncHandler(async (req, res) => {
-    const { ids, status } = req.body;
-    if (!Array.isArray(ids) || !ids.length) return res.status(400).json({ error: 'ids required' });
-    const { db, FieldValue } = require('../config/firebase');
-    const batch = db.batch();
-    ids.forEach(id => batch.update(db.collection(collection).doc(id), { status, updatedAt: FieldValue.serverTimestamp() }));
-    await batch.commit();
-    success(res, { updated: ids.length }, `${ids.length} users updated`);
-  }));
-
-  // Bulk delete
-  router.delete('/bulk', asyncHandler(async (req, res) => {
-    const { ids } = req.body;
-    if (!Array.isArray(ids) || !ids.length) return res.status(400).json({ error: 'ids required' });
-    const { db } = require('../config/firebase');
-    const batch = db.batch();
-    ids.forEach(id => batch.delete(db.collection(collection).doc(id)));
-    await batch.commit();
-    success(res, { deleted: ids.length }, `${ids.length} users deleted`);
-  }));
 
   return router;
 };

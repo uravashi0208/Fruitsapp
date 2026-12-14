@@ -43,8 +43,8 @@ export const CalendarNavItem: React.FC = () => (
       textDecoration: 'none',
       fontSize: '0.875rem',
       fontWeight: 500,
-      color: isActive ? '#4caf50' : '#64748b',
-      background: isActive ? '#f0fdf4' : 'transparent',
+      color: isActive ? '#4caf8b' : '#648b7d',
+      background: isActive ? '#f3faf8' : 'transparent',
       transition: 'all 0.15s',
     })}
   >

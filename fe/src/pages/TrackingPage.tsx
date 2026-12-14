@@ -2,7 +2,7 @@
  * src/pages/TrackingPage.tsx
  *
  * Public order tracking page — themed to Vegefoods storefront
- * (Poppins · #82ae46 primary · white/light bg · 30px pill radii)
+ * (Poppins · #399573 primary · white/light bg · 30px pill radii)
  */
 
 import React, { useState, useRef, useEffect } from "react";
@@ -34,12 +34,12 @@ import { Container, Button } from "../styles/shared";
 
 // ── Status map ────────────────────────────────────────────────────────────────
 const STATUS_COLORS: Record<string, string> = {
-  pending: "#f79009",
-  confirmed: "#0ba5ec",
-  processing: "#7c3aed",
-  shipped: "#0891b2",
+  pending: "#cca750",
+  confirmed: "#44b38a",
+  processing: "#63c4a0",
+  shipped: "#338768",
   delivered: t.colors.primary,
-  complete: "#16a34a",
+  complete: "#338668",
   cancelled: t.colors.danger,
 };
 
@@ -106,7 +106,7 @@ const TrackInput = styled.input`
   transition: ${t.transitions.fast};
   background: white;
   &::placeholder {
-    color: rgba(0, 0, 0, 0.28);
+    color: rgba(0,0,0, 0.28);
   }
   &:focus {
     border-color: ${t.colors.primary};
@@ -124,8 +124,8 @@ const TrackBtn = styled(Button)`
 const ErrorBox = styled.div`
   max-width: 680px;
   margin: 16px auto 0;
-  background: rgba(220, 53, 69, 0.07);
-  border: 1px solid rgba(220, 53, 69, 0.25);
+  background: rgba(196,89,77, 0.07);
+  border: 1px solid rgba(196,89,77, 0.25);
   border-radius: 8px;
   padding: 12px 18px;
   color: ${t.colors.danger};
@@ -256,8 +256,8 @@ const TrackCodeBox = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(11, 165, 236, 0.07);
-  border: 1px solid rgba(11, 165, 236, 0.2);
+  background: rgba(68,179,138, 0.07);
+  border: 1px solid rgba(68,179,138, 0.2);
   border-radius: 8px;
   padding: 10px 16px;
 `;
@@ -273,7 +273,7 @@ const TrackCodeVal = styled.div`
   font-family: ${t.fonts.mono};
   font-size: 0.9375rem;
   font-weight: ${t.fontWeights.bold};
-  color: #0891b2;
+  color: #338768;
   letter-spacing: 2px;
 `;
 
@@ -349,7 +349,7 @@ const DeliveryBanner = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(130, 174, 70, 0.08);
+  background: rgba(70,174,136, 0.08);
   border: 1px solid ${t.colors.primary}33;
   border-radius: 8px;
   padding: 12px 18px;
@@ -363,8 +363,8 @@ const CancelledBanner = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(220, 53, 69, 0.06);
-  border: 1px solid rgba(220, 53, 69, 0.2);
+  background: rgba(196,89,77, 0.06);
+  border: 1px solid rgba(196,89,77, 0.2);
   border-radius: 8px;
   padding: 12px 18px;
   margin-bottom: 20px;
@@ -765,9 +765,9 @@ export const TrackingPage: React.FC = () => {
                     {completed && (
                       <DeliveryBanner
                         style={{
-                          background: "rgba(22,163,74,.08)",
-                          border: "1px solid rgba(22,163,74,.25)",
-                          color: "#15803d",
+                          background: "rgba(51,134,104,.08)",
+                          border: "1px solid rgba(51,134,104,.25)",
+                          color: "#296c53",
                         }}
                       >
                         <span style={{ fontSize: "1.1rem" }}>✅</span>
@@ -933,7 +933,7 @@ export const TrackingPage: React.FC = () => {
                             <InfoValue
                               style={{
                                 fontFamily: t.fonts.mono,
-                                color: "#0891b2",
+                                color: "#338768",
                                 letterSpacing: "1px",
                               }}
                             >

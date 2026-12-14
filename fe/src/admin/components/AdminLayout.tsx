@@ -13,11 +13,11 @@ import { AdminToastManager } from './AdminTopBar';
 const LayoutContent: React.FC = () => {
   const { isExpanded, isHovered } = useSidebar();
   const { theme } = useTheme();
-  const isDark = theme === 'dark';
+  const isDark = false as boolean;
   const sidebarWidth = isExpanded || isHovered ? '290px' : '90px';
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', background: isDark ? '#161b27' : 'var(--color-gray-50)', transition: 'background 0.2s ease' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', background: isDark ? '#162721' : 'var(--color-gray-50)', transition: 'background 0.2s ease' }}>
       <div>
         <AppSidebar />
         <Backdrop />
@@ -28,7 +28,7 @@ const LayoutContent: React.FC = () => {
           transition: 'margin-left 0.3s ease, background 0.2s ease',
           marginLeft: window.innerWidth >= 1024 ? sidebarWidth : 0,
           minHeight: '100vh',
-          background: isDark ? '#161b27' : 'var(--color-gray-50)',
+          background: isDark ? '#162721' : 'var(--color-gray-50)',
         }}
       >
         <AppHeader />
@@ -54,8 +54,7 @@ const LayoutContent: React.FC = () => {
 const AdminRootWrapper: React.FC = () => {
   const { theme } = useTheme();
   return (
-    <div className={`admin-root${theme === 'dark' ? ' dark-admin' : ''}`}
-         style={{ colorScheme: theme === 'dark' ? 'dark' : 'light' }}>
+    <div className="admin-root" style={{ colorScheme: 'light' }}>
       <LayoutContent />
     </div>
   );

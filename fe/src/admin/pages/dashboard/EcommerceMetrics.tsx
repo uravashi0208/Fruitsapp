@@ -24,7 +24,7 @@ const UsersIcon: React.FC = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
     <path fillRule="evenodd" clipRule="evenodd"
       d="M8 7a4 4 0 1 1 8 0A4 4 0 0 1 8 7zm-5 9a7 7 0 0 1 14 0v1H3v-1zm16-2a5 5 0 0 1 2 4v1h-3v-1a7 7 0 0 0-1.5-4.33A5 5 0 0 1 19 14z"
-      fill="#344054"
+      fill="#345448"
     />
   </svg>
 );
@@ -33,14 +33,14 @@ const BoxIcon: React.FC = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
     <path fillRule="evenodd" clipRule="evenodd"
       d="M3 6l9-4 9 4v1L12 11 3 7V6zm0 2.5l9 4 9-4V17l-9 4-9-4V8.5z"
-      fill="#344054"
+      fill="#345448"
     />
   </svg>
 );
 
 const RevenueIcon: React.FC = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 15h-1v-1h1v1zm0-3h-1V7h1v7z" fill="#344054"/>
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 15h-1v-1h1v1zm0-3h-1V7h1v7z" fill="#345448"/>
   </svg>
 );
 
@@ -48,7 +48,7 @@ const ProductIcon: React.FC = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
     <path fillRule="evenodd" clipRule="evenodd"
       d="M20 7l-8-4-8 4v10l8 4 8-4V7zm-8 1.5L5.5 7 12 3.5 18.5 7 12 8.5zm-7 2.27l6 3V19.5l-6-3v-6.73zm8 3v6.23l6-3v-6.23l-6 3z"
-      fill="#344054"
+      fill="#345448"
     />
   </svg>
 );

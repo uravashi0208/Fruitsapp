@@ -41,14 +41,14 @@ const TOCItem = styled.a<{ $active?: boolean }>`
 `;
 const TOCNum = styled.span`
   width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
-  background: ${({ color }: { color?: string }) => color || '#f0f0f0'};
+  background: ${({ color }: { color?: string }) => color || '#c0dad0'};
   display: flex; align-items: center; justify-content: center;
   font-size: 10px; font-weight: 700;
 `;
 
 const UpdatedBadge = styled.div`
   display: inline-flex; align-items: center; gap: 8px;
-  background: #f8f9fa; border: 1px solid #eee; border-radius: 20px;
+  background: #f7f5ef; border: 1px solid #eee; border-radius: 20px;
   padding: 6px 14px; font-size: 12px; color: ${theme.colors.text};
   margin-bottom: 32px;
 `;
@@ -59,7 +59,7 @@ const ClauseList = styled.div`display: flex; flex-direction: column; gap: 12px;`
 const Clause = styled.div<{ $open: boolean }>`
   border: 1px solid ${({ $open }) => $open ? theme.colors.primary : '#eee'};
   border-radius: 14px; overflow: hidden; transition: border-color 0.2s;
-  box-shadow: ${({ $open }) => $open ? '0 4px 20px rgba(130,174,70,0.1)' : 'none'};
+  box-shadow: ${({ $open }) => $open ? '0 4px 20px rgba(57,149,115,0.1)' : 'none'};
   animation: ${fadeUp} 0.4s ease both;
 `;
 
@@ -73,7 +73,7 @@ const ClauseBtn = styled.button<{ $open: boolean }>`
 
 const ClauseNum = styled.div<{ $open: boolean }>`
   width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-  background: ${({ $open }) => $open ? theme.colors.primary : '#f0f0f0'};
+  background: ${({ $open }) => $open ? theme.colors.primary : '#c0dad0'};
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 800; color: ${({ $open }) => $open ? '#fff' : theme.colors.text};
   transition: all 0.2s;
@@ -253,7 +253,7 @@ const TermsPage: React.FC = () => {
                       onClick={(e) => { e.preventDefault(); setOpenId(c.id); document.getElementById(c.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}
                     >
                       <TOCNum color={openId === c.id ? theme.colors.primary : undefined}
-                        style={{ color: openId === c.id ? '#fff' : theme.colors.text, background: openId === c.id ? theme.colors.primary : '#f0f0f0' }}>
+                        style={{ color: openId === c.id ? '#fff' : theme.colors.text, background: openId === c.id ? theme.colors.primary : '#c0dad0' }}>
                         {c.num}
                       </TOCNum>
                       {c.title}
@@ -261,7 +261,7 @@ const TermsPage: React.FC = () => {
                   ))}
                 </TOCList>
               </TOCCard>
-              <div style={{ marginTop: 16, padding: '16px 20px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 12, fontSize: 12, color: '#92400e', lineHeight: 1.6 }}>
+              <div style={{ marginTop: 16, padding: '16px 20px', background: '#faf7ef', border: '1px solid #e4d1a3', borderRadius: 12, fontSize: 12, color: '#7c6224', lineHeight: 1.6 }}>
                 📅 Last updated: <strong>January 1, 2025.</strong><br />
                 Please read carefully before using our services.
               </div>

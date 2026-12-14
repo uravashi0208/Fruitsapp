@@ -73,12 +73,12 @@ const TriggerBtn = styled.button<{ $disabled?: boolean; $loading?: boolean }>`
   transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
   user-select: none; white-space: nowrap;
   letter-spacing: -0.01em;
-  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  box-shadow: 0 1px 3px rgba(16,40,31, 0.06);
   &:hover:not(:disabled) {
-    background: #f5f7ff;
+    background: #f8fcfb;
     border-color: ${t.colors.primary};
     color: ${t.colors.primary};
-    box-shadow: 0 0 0 3px rgba(70, 95, 255, 0.10);
+    box-shadow: 0 0 0 3px rgba(121,204,174, 0.10);
   }
   svg.chevron { margin-left: 2px; transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1); }
   &[data-open='true'] svg.chevron { transform: rotate(180deg); }
@@ -94,12 +94,12 @@ const SpinIcon = styled(Loader)`animation: ${spin} 0.8s linear infinite;`;
 const Menu = styled.div`
   position: absolute; top: calc(100% + 6px); right: 0; z-index: 9999;
   background: white;
-  border: 1.5px solid #e4e7ec;
+  border: 1.5px solid #c0dad0;
   border-radius: 14px;
   box-shadow:
-    0 4px 6px -2px rgba(16, 24, 40, 0.03),
-    0 12px 30px -4px rgba(16, 24, 40, 0.10),
-    0 0 0 1px rgba(70, 95, 255, 0.04);
+    0 4px 6px -2px rgba(16,40,31, 0.03),
+    0 12px 30px -4px rgba(16,40,31, 0.10),
+    0 0 0 1px rgba(121,204,174, 0.04);
   min-width: 175px; overflow: hidden;
   animation: ${fadeIn} 0.18s cubic-bezier(0.34,1.56,0.64,1) both;
 `;
@@ -108,7 +108,7 @@ const MenuHeader = styled.div`
   padding: 10px 14px 8px;
   font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; color: ${t.colors.textMuted};
-  border-bottom: 1px solid #f0f2f5;
+  border-bottom: 1px solid #f0f5f3;
 `;
 
 const MenuItem = styled.button<{ $color?: string }>`
@@ -120,7 +120,7 @@ const MenuItem = styled.button<{ $color?: string }>`
   transition: background 0.12s ease, color 0.12s ease, padding-left 0.12s ease;
   text-align: left; letter-spacing: -0.01em;
   &:hover {
-    background: #f5f7ff;
+    background: #f8fcfb;
     color: ${({ $color }) => $color ?? t.colors.textPrimary};
     padding-left: 18px;
   }
@@ -167,19 +167,19 @@ function doCSV(data: Record<string, unknown>[], columns: ExportColumn[], filenam
   trigger(new Blob(['\uFEFF'+[header,...rows].join('\r\n')], { type:'text/csv;charset=utf-8;' }), `${filename}.csv`);
 }
 function doExcel(data: Record<string, unknown>[], columns: ExportColumn[], filename: string, title: string) {
-  const th = 'background:#465fff;color:#fff;font-weight:700;padding:8px 12px;border:1px solid #3346cc;white-space:nowrap;font-size:11pt;';
-  const td = 'padding:6px 10px;border:1px solid #e4e7ec;font-size:10pt;vertical-align:middle;';
+  const th = 'background:#399573;color:#fff;font-weight:700;padding:8px 12px;border:1px solid #46b98f;white-space:nowrap;font-size:11pt;';
+  const td = 'padding:6px 10px;border:1px solid #c0dad0;font-size:10pt;vertical-align:middle;';
   const hr = `<tr>${columns.map(c=>`<th style="${th}">${esc(c.label)}</th>`).join('')}</tr>`;
   const br = data.map((row,i)=>{
-    const bg = i%2===0?'#ffffff':'#f5f7ff';
+    const bg = i%2===0?'#ffffff':'#f8fcfb';
     return `<tr style="background:${bg};">${columns.map(col=>`<td style="${td}">${esc(getCellValue(row,col))}</td>`).join('')}</tr>`;
   }).join('');
-  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>${esc(title)}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><style>table{border-collapse:collapse;}td,th{mso-number-format:"\\@";}</style></head><body><div style="font-size:15px;font-weight:700;padding:8px 0;color:#101828;">${esc(title)}</div><table><thead>${hr}</thead><tbody>${br}</tbody></table></body></html>`;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>${esc(title)}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--><style>table{border-collapse:collapse;}td,th{mso-number-format:"\\@";}</style></head><body><div style="font-size:15px;font-weight:700;padding:8px 0;color:#14261f;">${esc(title)}</div><table><thead>${hr}</thead><tbody>${br}</tbody></table></body></html>`;
   trigger(new Blob([html],{type:'application/vnd.ms-excel;charset=utf-8;'}),`${filename}.xls`);
 }
 function doPDF(data: Record<string, unknown>[], columns: ExportColumn[], filename: string, title: string) {
   const tr = data.map((row,i)=>`<tr class="${i%2===0?'e':'o'}">${columns.map(col=>`<td>${esc(getCellValue(row,col))}</td>`).join('')}</tr>`).join('');
-  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{margin:18mm;size:A4 landscape;}*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#101828;}.hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;border-bottom:2px solid #465fff;padding-bottom:8px;}.hd h1{font-size:18px;font-weight:700;}.meta{font-size:9px;color:#98a2b3;text-align:right;}.badge{background:#465fff;color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;}table{width:100%;border-collapse:collapse;margin-top:6px;}thead tr{background:#465fff;color:#fff;}thead th{padding:7px 9px;text-align:left;font-weight:700;font-size:9px;letter-spacing:.04em;text-transform:uppercase;}tr.e{background:#f9fafb;}tr.o{background:#fff;}td{padding:6px 9px;border-bottom:1px solid #e4e7ec;vertical-align:top;}.ft{margin-top:14px;font-size:8px;color:#98a2b3;text-align:center;border-top:1px solid #e4e7ec;padding-top:7px;}@media print{button{display:none;}}</style></head><body><div class="hd"><div><h1>${esc(title)}<span class="badge">${data.length} records</span></h1></div><div class="meta">Exported: ${new Date().toLocaleString()}</div></div><table><thead><tr>${columns.map(c=>`<th>${esc(c.label)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table><div class="ft">${esc(title)} • ${new Date().toLocaleDateString()}</div><script>window.onload=function(){window.print();};</script></body></html>`;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{margin:18mm;size:A4 landscape;}*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;color:#14261f;}.hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;border-bottom:2px solid #399573;padding-bottom:8px;}.hd h1{font-size:18px;font-weight:700;}.meta{font-size:9px;color:#98b3a9;text-align:right;}.badge{background:#399573;color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;}table{width:100%;border-collapse:collapse;margin-top:6px;}thead tr{background:#399573;color:#fff;}thead th{padding:7px 9px;text-align:left;font-weight:700;font-size:9px;letter-spacing:.04em;text-transform:uppercase;}tr.e{background:#e2f1ec;}tr.o{background:#fff;}td{padding:6px 9px;border-bottom:1px solid #c0dad0;vertical-align:top;}.ft{margin-top:14px;font-size:8px;color:#98b3a9;text-align:center;border-top:1px solid #c0dad0;padding-top:7px;}@media print{button{display:none;}}</style></head><body><div class="hd"><div><h1>${esc(title)}<span class="badge">${data.length} records</span></h1></div><div class="meta">Exported: ${new Date().toLocaleString()}</div></div><table><thead><tr>${columns.map(c=>`<th>${esc(c.label)}</th>`).join('')}</tr></thead><tbody>${tr}</tbody></table><div class="ft">${esc(title)} • ${new Date().toLocaleDateString()}</div><script>window.onload=function(){window.print();};</script></body></html>`;
   const win = window.open('','_blank','width=1100,height=750');
   if (win) { win.document.write(html); win.document.close(); }
 }
@@ -239,16 +239,16 @@ export const ExportDropdown: React.FC<ExportDropdownProps> = (props) => {
       {open && !isLoading && (
         <Menu>
           <MenuHeader>Export as</MenuHeader>
-          <MenuItem onClick={() => handleClick('excel')} $color="#12b76a">
-            <FileSpreadsheet size={15} color="#12b76a" /> Excel <Badge>.xls</Badge>
+          <MenuItem onClick={() => handleClick('excel')} $color="#379271">
+            <FileSpreadsheet size={15} color="#379271" /> Excel <Badge>.xls</Badge>
           </MenuItem>
           <Divider />
-          <MenuItem onClick={() => handleClick('csv')} $color="#0ba5ec">
-            <FileText size={15} color="#0ba5ec" /> CSV <Badge>.csv</Badge>
+          <MenuItem onClick={() => handleClick('csv')} $color="#44b38a">
+            <FileText size={15} color="#44b38a" /> CSV <Badge>.csv</Badge>
           </MenuItem>
           <Divider />
-          <MenuItem onClick={() => handleClick('pdf')} $color="#f04438">
-            <File size={15} color="#f04438" /> PDF <Badge>print</Badge>
+          <MenuItem onClick={() => handleClick('pdf')} $color="#ca695e">
+            <File size={15} color="#ca695e" /> PDF <Badge>print</Badge>
           </MenuItem>
         </Menu>
       )}

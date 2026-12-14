@@ -136,15 +136,15 @@ const StockBadge = styled.span<{ $out: boolean; $low?: boolean }>`
   font-size: 0.75rem;
   font-weight: 600;
   color: ${({ $out, $low }) =>
-    $out ? t.colors.danger : $low ? "#ea580c" : t.colors.success};
+    $out ? t.colors.danger : $low ? "#bf9637" : t.colors.success};
   cursor: pointer;
   padding: 4px 10px;
   border-radius: 20px;
   background: ${({ $out, $low }) =>
-    $out ? t.colors.dangerBg : $low ? "#fff7ed" : t.colors.successBg};
+    $out ? t.colors.dangerBg : $low ? "#fbf8f1" : t.colors.successBg};
   border: 1px solid
     ${({ $out, $low }) =>
-      $out ? t.colors.danger : $low ? "#fb923c" : t.colors.success};
+      $out ? t.colors.danger : $low ? "#d2b165" : t.colors.success};
   transition: opacity 0.15s;
   user-select: none;
   display: inline-flex;
@@ -993,7 +993,7 @@ export const ProductsPage: React.FC = () => {
                     <span
                       style={{
                         fontSize: "0.75rem",
-                        color: "#f79009",
+                        color: "#cca750",
                         marginTop: 4,
                         display: "block",
                       }}
@@ -1290,13 +1290,13 @@ export const ProductsPage: React.FC = () => {
                     (selected.stock ?? 0) === 0
                       ? t.colors.dangerBg
                       : (selected.stock ?? 0) <= LOW_STOCK_THRESHOLD
-                        ? "#fff7ed"
+                        ? "#fbf8f1"
                         : t.colors.successBg,
                   border: `1px solid ${
                     (selected.stock ?? 0) === 0
                       ? t.colors.danger
                       : (selected.stock ?? 0) <= LOW_STOCK_THRESHOLD
-                        ? "#fb923c"
+                        ? "#d2b165"
                         : t.colors.success
                   }`,
                 }}
@@ -1304,7 +1304,7 @@ export const ProductsPage: React.FC = () => {
                 {(selected.stock ?? 0) === 0 ? (
                   <AlertTriangle size={16} color={t.colors.danger} />
                 ) : (selected.stock ?? 0) <= LOW_STOCK_THRESHOLD ? (
-                  <TrendingDown size={16} color="#ea580c" />
+                  <TrendingDown size={16} color="#bf9637" />
                 ) : (
                   <CheckCircle size={16} color={t.colors.success} />
                 )}
@@ -1316,7 +1316,7 @@ export const ProductsPage: React.FC = () => {
                       (selected.stock ?? 0) === 0
                         ? t.colors.danger
                         : (selected.stock ?? 0) <= LOW_STOCK_THRESHOLD
-                          ? "#ea580c"
+                          ? "#bf9637"
                           : t.colors.success,
                   }}
                 >

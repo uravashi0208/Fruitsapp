@@ -93,20 +93,20 @@ const TYPE_COLORS: Record<
   EventType,
   { bg: string; text: string; border: string }
 > = {
-  event: { bg: "#ecf3ff", text: "#3641f5", border: "#465fff" },
-  meeting: { bg: "#f0f9ff", text: "#026aa2", border: "#0ba5ec" },
-  seminar: { bg: "#f3e8ff", text: "#6941c6", border: "#9e77ed" },
-  submission: { bg: "#fffaeb", text: "#b54708", border: "#f79009" },
-  other: { bg: "#f9fafb", text: "#475467", border: "#98a2b3" },
+  event: { bg: "#d0ece2", text: "#2d785c", border: "#399573" },
+  meeting: { bg: "#f4fbf8", text: "#2d775c", border: "#44b38a" },
+  seminar: { bg: "#eef9f5", text: "#4cbb92", border: "#8fd5bb" },
+  submission: { bg: "#faf7ef", text: "#92732b", border: "#cca750" },
+  other: { bg: "#e2f1ec", text: "#47675b", border: "#98b3a9" },
 };
 
 const COLOR_SWATCHES = [
-  "#465fff",
-  "#0ba5ec",
-  "#9e77ed",
-  "#f79009",
-  "#f04438",
-  "#12b76a",
+  "#399573",
+  "#44b38a",
+  "#8fd5bb",
+  "#cca750",
+  "#ca695e",
+  "#379271",
 ];
 
 // ── Styled components ─────────────────────────────────────────
@@ -404,11 +404,11 @@ const InfoBanner = styled.div`
   align-items: center;
   gap: 8px;
   background: ${t.colors.warningBg};
-  border: 1px solid #fec84b;
+  border: 1px solid #d6b873;
   border-radius: ${t.radii.md};
   padding: 10px 16px;
   font-size: 0.8125rem;
-  color: #92400e;
+  color: #7c6224;
 `;
 
 // Calendar-specific form grid (Modal shell/inputs/buttons => adminShared.ts)
@@ -428,7 +428,7 @@ const BellBadge = styled.span`
   font-weight: 600;
   padding: 2px 8px;
   border-radius: ${t.radii.full};
-  border: 1px solid #fec84b;
+  border: 1px solid #d6b873;
 `;
 
 const TypeBadge = styled.span<{ $bg: string; $text: string; $border: string }>`
@@ -538,12 +538,12 @@ const SWATCH_PALETTES: Record<
   string,
   { bg: string; text: string; border: string }
 > = {
-  "#465fff": { bg: "#ecf3ff", text: "#3641f5", border: "#465fff" },
-  "#0ba5ec": { bg: "#f0f9ff", text: "#026aa2", border: "#0ba5ec" },
-  "#9e77ed": { bg: "#f3e8ff", text: "#6941c6", border: "#9e77ed" },
-  "#f79009": { bg: "#fffaeb", text: "#b54708", border: "#f79009" },
-  "#f04438": { bg: "#fff1f0", text: "#b42318", border: "#f04438" },
-  "#12b76a": { bg: "#ecfdf3", text: "#027a48", border: "#12b76a" },
+  "#399573": { bg: "#d0ece2", text: "#2d785c", border: "#399573" },
+  "#44b38a": { bg: "#f4fbf8", text: "#2d775c", border: "#44b38a" },
+  "#8fd5bb": { bg: "#eef9f5", text: "#4cbb92", border: "#8fd5bb" },
+  "#cca750": { bg: "#faf7ef", text: "#92732b", border: "#cca750" },
+  "#ca695e": { bg: "#fbf4f4", text: "#993d33", border: "#ca695e" },
+  "#379271": { bg: "#f0f9f6", text: "#225a45", border: "#379271" },
 };
 
 // FIX: getColors now accepts an optional custom color (ev.color).
@@ -563,7 +563,7 @@ const emptyForm = (): CreateEventBody => ({
   startTime: "",
   endTime: "",
   type: "event",
-  color: "#465fff",
+  color: "#399573",
   allDay: false,
 });
 
@@ -919,7 +919,7 @@ export const CalendarPage: React.FC = () => {
           fontSize: "0.8125rem",
           color: t.colors.textMuted,
           background: t.colors.warningBg,
-          border: "1px solid #fec84b",
+          border: "1px solid #d6b873",
           borderRadius: t.radii.md,
           padding: "8px 12px",
         }}

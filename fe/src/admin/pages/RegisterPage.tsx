@@ -20,23 +20,23 @@ const fadeIn = keyframes`from{opacity:0;transform:translateY(12px);}to{opacity:1
 
 const Page     = styled.div`min-height:100vh;display:flex;background:white;`;
 const FormSide = styled.div`display:flex;flex-direction:column;justify-content:center;width:100%;padding:2rem 1.5rem;@media(min-width:1024px){width:50%;padding:3rem 4rem;}animation:${fadeIn} 0.4s ease;`;
-const BrandSide= styled.div`display:none;@media(min-width:1024px){display:flex;align-items:center;justify-content:center;width:50%;background:#161950;position:relative;overflow:hidden;}`;
+const BrandSide= styled.div`display:none;@media(min-width:1024px){display:flex;align-items:center;justify-content:center;width:50%;background:#1c4a39;position:relative;overflow:hidden;}`;
 const BrandInner=styled.div`position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-width:360px;text-align:center;padding:2rem;`;
-const BrandLogo =styled.div`width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#465fff,#3641f5);display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;font-weight:800;margin-bottom:1.5rem;box-shadow:0 20px 40px rgba(70,95,255,0.4);letter-spacing:-1px;font-family:${t.fonts.heading};`;
+const BrandLogo =styled.div`width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#399573,#2d785c);display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;font-weight:800;margin-bottom:1.5rem;box-shadow:0 20px 40px rgba(57,149,115,0.4);letter-spacing:-1px;font-family:${t.fonts.heading};`;
 const BrandTitle=styled.h2`font-size:1.75rem;font-weight:700;color:white;margin-bottom:0.75rem;line-height:1.3;letter-spacing:-0.3px;`;
 const BrandDesc =styled.p`font-size:0.9375rem;color:rgba(255,255,255,0.55);line-height:1.7;`;
 const GridBg    =styled.div`position:absolute;inset:0;opacity:0.06;background-image:linear-gradient(rgba(255,255,255,0.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.1) 1px,transparent 1px);background-size:40px 40px;`;
 const StepList  =styled.ul`list-style:none;margin-top:2rem;display:flex;flex-direction:column;gap:1rem;text-align:left;width:100%;`;
 const StepItem  =styled.li`display:flex;align-items:flex-start;gap:12px;`;
-const StepNum   =styled.span`width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(70,95,255,0.5);background:rgba(70,95,255,0.1);color:#9cb9ff;font-size:0.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;`;
+const StepNum   =styled.span`width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(57,149,115,0.5);background:rgba(57,149,115,0.1);color:#6ac7a5;font-size:0.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;`;
 const StepText  =styled.div`font-size:0.875rem;color:rgba(255,255,255,0.6);line-height:1.5;strong{color:white;}`;
 
 const FormHead  =styled.div`margin-bottom:1.75rem;`;
 const FormTitle =styled.h1`font-size:1.75rem;font-weight:700;color:${t.colors.textPrimary};margin-bottom:0.375rem;letter-spacing:-0.3px;`;
 const FormSub   =styled.p`font-size:0.9375rem;color:${t.colors.textMuted};`;
 
-const ErrorBox  =styled.div`display:flex;align-items:center;gap:8px;background:#fef3f2;border:1px solid #fecdca;border-radius:${t.radii.lg};padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.8125rem;color:#b42318;`;
-const SuccessBox=styled.div`display:flex;align-items:center;gap:8px;background:#ecfdf3;border:1px solid #a6f4c5;border-radius:${t.radii.lg};padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.8125rem;color:#027a48;`;
+const ErrorBox  =styled.div`display:flex;align-items:center;gap:8px;background:#fcf5f4;border:1px solid #f2d9d6;border-radius:${t.radii.lg};padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.8125rem;color:#993d33;`;
+const SuccessBox=styled.div`display:flex;align-items:center;gap:8px;background:#f0f9f6;border:1px solid #b7e3d3;border-radius:${t.radii.lg};padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.8125rem;color:#225a45;`;
 
 const TwoCol   =styled.div`display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;@media(max-width:480px){grid-template-columns:1fr;}`;
 const Field    =styled.div`margin-bottom:1rem;`;
@@ -53,13 +53,13 @@ const StrengthLabel=styled.span`font-size:0.7rem;color:${t.colors.textMuted};mar
 const TermsRow =styled.div`margin-bottom:1.5rem;`;
 const CheckLabel=styled.label`display:flex;align-items:flex-start;gap:8px;font-size:0.8125rem;color:${t.colors.textSecondary};cursor:pointer;line-height:1.5;input{accent-color:${t.colors.primary};width:15px;height:15px;margin-top:1px;flex-shrink:0;}a{color:${t.colors.primary};text-decoration:none;&:hover{text-decoration:underline;}}`;
 
-const SubmitBtn=styled.button`width:100%;padding:0.8125rem;background:${t.colors.primary};color:white;border:none;border-radius:${t.radii.lg};font-family:${t.fonts.body};font-size:0.9375rem;font-weight:600;cursor:pointer;transition:all 0.15s ease;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:1.25rem;box-shadow:0 1px 2px rgba(70,95,255,0.25);&:hover{background:${t.colors.primaryDark};box-shadow:0 4px 12px rgba(70,95,255,0.35);transform:translateY(-1px);}&:active{transform:scale(0.98);}&:disabled{opacity:0.6;cursor:not-allowed;transform:none;}`;
+const SubmitBtn=styled.button`width:100%;padding:0.8125rem;background:${t.colors.primary};color:white;border:none;border-radius:${t.radii.lg};font-family:${t.fonts.body};font-size:0.9375rem;font-weight:600;cursor:pointer;transition:all 0.15s ease;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:1.25rem;box-shadow:0 1px 2px rgba(57,149,115,0.25);&:hover{background:${t.colors.primaryDark};box-shadow:0 4px 12px rgba(57,149,115,0.35);transform:translateY(-1px);}&:active{transform:scale(0.98);}&:disabled{opacity:0.6;cursor:not-allowed;transform:none;}`;
 const BottomRow=styled.p`text-align:center;font-size:0.875rem;color:${t.colors.textMuted};a{color:${t.colors.primary};font-weight:600;text-decoration:none;&:hover{text-decoration:underline;}}`;
 const BackLink =styled(Link)`display:block;text-align:center;margin-top:0.75rem;font-size:0.8125rem;color:${t.colors.textMuted};text-decoration:none;&:hover{color:${t.colors.textSecondary};}`;
 
 const pwStr=(pw:string)=>{
   let s=0; if(pw.length>=8)s++; if(/[A-Z]/.test(pw))s++; if(/[0-9]/.test(pw))s++; if(/[^A-Za-z0-9]/.test(pw))s++;
-  return [{p:0,c:'transparent',l:''},{p:25,c:'#f04438',l:'Weak'},{p:50,c:'#f79009',l:'Fair'},{p:75,c:'#0ba5ec',l:'Good'},{p:100,c:'#12b76a',l:'Strong'}][s];
+  return [{p:0,c:'transparent',l:''},{p:25,c:'#ca695e',l:'Weak'},{p:50,c:'#cca750',l:'Fair'},{p:75,c:'#44b38a',l:'Good'},{p:100,c:'#379271',l:'Strong'}][s];
 };
 
 export const RegisterPage: React.FC = () => {

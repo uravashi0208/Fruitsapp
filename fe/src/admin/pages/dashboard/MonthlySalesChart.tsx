@@ -71,7 +71,7 @@ const MonthlySalesChart: React.FC = () => {
 
   // 4. Chart options
   const options: ApexOptions = {
-    colors: ["#465fff", "#9CB9FF"],
+    colors: ["#399573", "#6ac7a5"],
     chart: {
       fontFamily: t.fonts.body,
       type: "bar",

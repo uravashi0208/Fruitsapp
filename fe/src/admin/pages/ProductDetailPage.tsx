@@ -162,7 +162,7 @@ const RTD = styled.td`
   padding: 14px 16px; font-size: 0.8125rem; color: ${t.colors.textSecondary}; vertical-align: middle;
 `;
 
-const ReviewStars = styled.span`color: #f79009; font-size: 13px; letter-spacing: 1px;`;
+const ReviewStars = styled.span`color: #cca750; font-size: 13px; letter-spacing: 1px;`;
 
 const ReviewerCell = styled.div`display: flex; align-items: center; gap: 10px;`;
 
@@ -190,7 +190,7 @@ const PaginationWrap = styled.div`
 const PaginationInfo = styled.span`font-size: 0.8rem; color: ${t.colors.textMuted};`;
 
 const SkeletonRow = styled.div`
-  height: 60px; background: linear-gradient(90deg, #f0f2f5 25%, #e8eaed 50%, #f0f2f5 75%);
+  height: 60px; background: linear-gradient(90deg, #f0f5f3 25%, #e8edeb 50%, #f0f5f3 75%);
   background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 6px; margin-bottom: 8px;
   @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 `;
@@ -389,7 +389,7 @@ export const AdminProductDetailPage: React.FC = () => {
                 <div>
                   <CardLabel>Rating</CardLabel>
                   <CardValue>
-                    <span style={{ color: '#f79009' }}>{renderStars(displayRating)}</span>
+                    <span style={{ color: '#cca750' }}>{renderStars(displayRating)}</span>
                     {' '}
                     <span style={{ fontWeight: 700, color: t.colors.textPrimary }}>{displayRating}</span>
                     <span style={{ color: t.colors.textMuted }}> ({displayCount} review{displayCount !== 1 ? 's' : ''})</span>

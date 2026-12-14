@@ -97,7 +97,7 @@ const OutOfStockBadge = styled.span`
   top: 0px;
   left: 0px;
   padding: 4px 12px;
-  background: #dc2626;
+  background: #c04f42;
   color: white;
   font-size: 14px;
   font-weight: 600;
@@ -111,7 +111,7 @@ const LowStockBadge = styled.span`
   top: 0px;
   left: 0px;
   padding: 4px 12px;
-  background: #f97316;
+  background: #c9a246;
   color: white;
   font-size: 14px;
   font-weight: 600;
@@ -129,7 +129,7 @@ const Thumb = styled.button<{ $active: boolean }>`
   width: 72px;
   height: 72px;
   border: 2px solid
-    ${({ $active }) => ($active ? theme.colors.primary : "#f0f0f0")};
+    ${({ $active }) => ($active ? theme.colors.primary : "#c0dad0")};
   overflow: hidden;
   cursor: pointer;
   padding: 0;
@@ -170,7 +170,7 @@ const RatingRow = styled(Flex)`
   margin-bottom: 16px;
 `;
 const Stars = styled.span`
-  color: #ffc107;
+  color: #c79e3f;
   font-size: 23px;
 `;
 const ReviewCount = styled.span`
@@ -216,7 +216,7 @@ const WishBtn = styled.button<{ $active: boolean }>`
   height: 48px;
   border-radius: 50%;
   border: 2px solid
-    ${({ $active }) => ($active ? theme.colors.primary : "#dee2e6")};
+    ${({ $active }) => ($active ? theme.colors.primary : "#dee6e3")};
   background: ${({ $active }) => ($active ? theme.colors.primary : "white")};
   color: ${({ $active }) => ($active ? "white" : theme.colors.text)};
   display: flex;
@@ -232,9 +232,9 @@ const WishBtn = styled.button<{ $active: boolean }>`
 `;
 const ShareBtn = styled(WishBtn)<{ $active: boolean }>``;
 const PerksBox = styled.div`
-  background: #f8f9fa;
+  background: #f7f5ef;
   padding: 20px;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
 `;
 const PerkRow = styled(Flex)`
   gap: 10px;
@@ -263,7 +263,7 @@ const RelatedGrid = styled.div`
   }
 `;
 const SkeletonBox = styled.div`
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, #c0dad0 25%, #e0e0e0 50%, #c0dad0 75%);
   background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 4px; 100% { background-position: -200% 0; } }
 `;
 
@@ -271,7 +271,7 @@ const SkeletonBox = styled.div`
 const ReviewsSection = styled.div`
   margin-top: 60px;
   padding-top: 40px;
-  border-top: 1px solid #e9ecef;
+  border-top: 1px solid #e9efed;
 `;
 const ReviewsSectionTitle = styled.h2`
   font-size: 26px;
@@ -280,8 +280,8 @@ const ReviewsSectionTitle = styled.h2`
   margin-bottom: 32px;
 `;
 const ReviewFormBox = styled.div`
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
+  background: #f7f5ef;
+  border: 1px solid #e9efed;
   border-radius: 8px;
   padding: 28px;
   margin-bottom: 40px;
@@ -307,7 +307,7 @@ const StarBtn = styled.button<{ $filled: boolean }>`
   padding: 2px;
   font-size: 30px;
   line-height: 1;
-  color: ${({ $filled }) => ($filled ? "#ffc107" : "#dee2e6")};
+  color: ${({ $filled }) => ($filled ? "#c79e3f" : "#dee6e3")};
   transition:
     color 0.15s,
     transform 0.1s;
@@ -318,7 +318,7 @@ const StarBtn = styled.button<{ $filled: boolean }>`
 const FormInput = styled.input`
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid #dee2e6;
+  border: 1px solid #dee6e3;
   border-radius: 6px;
   font-size: 14px;
   font-family: ${theme.fonts.body};
@@ -338,7 +338,7 @@ const FormInput = styled.input`
 const FormTextarea = styled.textarea`
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid #dee2e6;
+  border: 1px solid #dee6e3;
   border-radius: 6px;
   font-size: 14px;
   font-family: ${theme.fonts.body};
@@ -358,23 +358,23 @@ const FormTextarea = styled.textarea`
   }
 `;
 const FormError = styled.p`
-  color: #dc3545;
+  color: #c4594d;
   font-size: 13px;
   margin: -8px 0 12px;
 `;
 const FormSuccess = styled.p`
-  color: #198754;
+  color: #2c745a;
   font-size: 14px;
   font-weight: ${theme.fontWeights.medium};
-  background: #d1e7dd;
-  border: 1px solid #a3cfbb;
+  background: #d1e7df;
+  border: 1px solid #a3cfbf;
   border-radius: 6px;
   padding: 10px 14px;
 `;
 const GuestLabel = styled.span`
   font-size: 12px;
   color: #6c757d;
-  background: #e9ecef;
+  background: #e9efed;
   border-radius: 4px;
   padding: 2px 8px;
   margin-left: 8px;
@@ -385,7 +385,7 @@ const ReviewsList = styled.div`
   gap: 20px;
 `;
 const ReviewCard = styled.div`
-  border: 1px solid #e9ecef;
+  border: 1px solid #e9efed;
   border-radius: 8px;
   padding: 20px;
   background: white;
@@ -426,7 +426,7 @@ const ReviewDate = styled.span`
   color: ${theme.colors.textLight};
 `;
 const ReviewStars = styled.span`
-  color: #ffc107;
+  color: #c79e3f;
   font-size: 14px;
   letter-spacing: 1px;
 `;
@@ -448,7 +448,7 @@ const PageBtn = styled.button<{ $active?: boolean }>`
   height: 36px;
   border-radius: 6px;
   border: 1px solid
-    ${({ $active }) => ($active ? theme.colors.primary : "#dee2e6")};
+    ${({ $active }) => ($active ? theme.colors.primary : "#dee6e3")};
   background: ${({ $active }) => ($active ? theme.colors.primary : "white")};
   color: ${({ $active }) => ($active ? "white" : theme.colors.text)};
   font-size: 14px;
@@ -565,7 +565,7 @@ const ReviewForm: React.FC<{ productId: string; onSubmitted: () => void }> = ({
             display: "block",
           }}
         >
-          Your Rating <span style={{ color: "#dc3545" }}>*</span>
+          Your Rating <span style={{ color: "#c4594d" }}>*</span>
         </label>
         <StarRatingInput>
           {[1, 2, 3, 4, 5].map((n) => (
@@ -593,7 +593,7 @@ const ReviewForm: React.FC<{ productId: string; onSubmitted: () => void }> = ({
               display: "block",
             }}
           >
-            Your Name <span style={{ color: "#dc3545" }}>*</span>
+            Your Name <span style={{ color: "#c4594d" }}>*</span>
           </label>
           <FormInput
             placeholder="Enter your name"

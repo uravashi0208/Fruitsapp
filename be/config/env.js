@@ -9,6 +9,11 @@ module.exports = {
   PORT: process.env.PORT || 4000,
   NODE_ENV: process.env.NODE_ENV || "development",
   CLIENT_URL: process.env.CLIENT_URL || "http://localhost:3000",
+  // Extra allowed browser origins, comma-separated (e.g. "http://localhost:3001,https://shop.example.com")
+  CORS_ORIGINS: (process.env.CORS_ORIGINS || "http://localhost:3000")
+    .split(",").map((s) => s.trim()).filter(Boolean),
+  // Preview deployments
+  CORS_ORIGIN_PATTERNS: [/^https:\/\/.*\.vercel\.app$/, /^https:\/\/.*\.netlify\.app$/],
   JWT_SECRET: required("JWT_SECRET"),
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "7d",
   JWT_REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN || "30d",

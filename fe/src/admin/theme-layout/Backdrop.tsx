@@ -12,7 +12,7 @@ const Backdrop: React.FC = () => {
         position: 'fixed',
         inset: 0,
         zIndex: 40,
-        background: 'rgba(17, 24, 39, 0.5)',
+        background: 'rgba(17,39,31, 0.5)',
       }}
     />
   );

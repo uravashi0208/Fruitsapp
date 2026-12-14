@@ -1,7 +1,7 @@
 /**
  * adminShared.ts
  * Styled-components with TailAdmin visual style.
- * Color palette: brand-500 = #465fff, Outfit font, clean whites + gray-50 bg
+ * Color palette: brand-500 = #399573, Outfit font, clean whites + gray-50 bg
  */
 import styled, { css, createGlobalStyle } from "styled-components";
 import { adminTheme as t } from "./adminTheme";
@@ -66,9 +66,9 @@ export const AdminCard = styled.div<{ $p?: string; $animate?: boolean }>`
       animation: adminFadeIn 0.3s ease both;
     `}
   html.dark & {
-    background: #1e2533;
-    border-color: #2a3347;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    background: #14251f;
+    border-color: #264238;
+    box-shadow: 0 1px 3px rgba(0,0,0, 0.3);
   }
 `;
 
@@ -114,7 +114,7 @@ export const SectionTitle = styled.h2`
   font-weight: 600;
   color: ${t.colors.textPrimary};
   html.dark & {
-    color: #f0f4fa;
+    color: #d8ebe4;
   }
 `;
 
@@ -124,7 +124,7 @@ export const BodyText = styled.p<{ $muted?: boolean; $size?: string }>`
     $muted ? t.colors.textSecondary : t.colors.textPrimary};
   line-height: 1.6;
   html.dark & {
-    color: ${({ $muted }) => ($muted ? "#8b9ab5" : "#c4cfe0")};
+    color: ${({ $muted }) => ($muted ? "#a3b5a9" : "#d0e0da")};
   }
 `;
 
@@ -157,18 +157,18 @@ export const AdminInput = styled.input`
     opacity: 0.7;
   }
   html.dark & {
-    background: #252e42;
-    border-color: #2a3347;
-    color: #f0f4fa;
+    background: #1c322a;
+    border-color: #264238;
+    color: #d8ebe4;
   }
   html.dark &::placeholder {
-    color: #6b7a99;
+    color: #8aa093;
   }
   html.dark &:focus {
-    border-color: #465fff;
+    border-color: #399573;
   }
   html.dark &:disabled {
-    background: #1e2533;
+    background: #14251f;
   }
 `;
 
@@ -187,7 +187,7 @@ export const AdminSelect = styled.select`
   appearance: none;
   outline: none;
   cursor: pointer;
-  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+  box-shadow: 0 1px 3px rgba(16,40,31, 0.06);
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
@@ -197,16 +197,16 @@ export const AdminSelect = styled.select`
   }
   &:focus {
     border-color: ${t.colors.primary};
-    box-shadow: 0 0 0 3px rgba(70, 95, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(121,204,174, 0.12);
   }
   html.dark & {
-    background-color: #1e293b;
-    border-color: #334155;
-    color: #f0f4fa;
+    background-color: #1e3b30;
+    border-color: #335549;
+    color: #d8ebe4;
   }
   html.dark &:focus {
-    border-color: #465fff;
-    box-shadow: 0 0 0 3px rgba(70, 95, 255, 0.2);
+    border-color: #399573;
+    box-shadow: 0 0 0 3px rgba(121,204,174, 0.2);
   }
 `;
 
@@ -234,15 +234,15 @@ export const AdminTextarea = styled.textarea`
     box-shadow: ${t.shadows.focus};
   }
   html.dark & {
-    background: #252e42;
-    border-color: #2a3347;
-    color: #f0f4fa;
+    background: #1c322a;
+    border-color: #264238;
+    color: #d8ebe4;
   }
   html.dark &::placeholder {
-    color: #6b7a99;
+    color: #8aa093;
   }
   html.dark &:focus {
-    border-color: #465fff;
+    border-color: #399573;
   }
 `;
 
@@ -262,7 +262,7 @@ export const FormLabel = styled.label`
   font-weight: 500;
   color: ${t.colors.textSecondary};
   html.dark & {
-    color: #a8b5cc;
+    color: #a8ccbf;
   }
 `;
 
@@ -332,15 +332,15 @@ export const AdminBtn = styled.button<{
           &:hover {
             background: ${t.colors.primaryDark};
             border-color: ${t.colors.primaryDark};
-            box-shadow: 0 4px 12px rgba(70, 95, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(121,204,174, 0.3);
           }
         `;
       case "secondary":
         return css`
-          background: #101828;
+          background: #14261f;
           color: white;
           &:hover {
-            background: #1d2939;
+            background: #1d392f;
           }
         `;
       case "outline":
@@ -490,8 +490,8 @@ export const StatusPill = styled.span<{
         `;
       case "neutral":
         return css`
-          background: #f2f4f7;
-          color: #475467;
+          background: #d0e7df;
+          color: #47675b;
         `;
     }
   }}
@@ -508,8 +508,8 @@ export const AdminTHead = styled.thead`
   background: ${t.colors.surfaceAlt};
   border-bottom: 1px solid ${t.colors.border};
   html.dark & {
-    background: #252e42;
-    border-bottom-color: #2a3347;
+    background: #1c322a;
+    border-bottom-color: #264238;
   }
 `;
 
@@ -539,10 +539,10 @@ export const AdminTr = styled.tr`
     background: ${t.colors.surfaceAlt};
   }
   html.dark & {
-    border-bottom-color: #2a3347;
+    border-bottom-color: #264238;
   }
   html.dark &:hover {
-    background: #252e42;
+    background: #1c322a;
   }
 `;
 
@@ -551,7 +551,7 @@ export const AdminTd = styled.td`
   color: ${t.colors.textPrimary};
   vertical-align: middle;
   html.dark & {
-    color: #c4cfe0;
+    color: #d0e0da;
   }
 `;
 
@@ -588,8 +588,8 @@ export const PaginationWrapper = styled.div`
   flex-wrap: wrap;
   gap: ${t.spacing.sm};
   html.dark & {
-    border-top-color: #2a3347;
-    color: #8b9ab5;
+    border-top-color: #264238;
+    color: #a3b5a9;
   }
 `;
 
@@ -621,9 +621,9 @@ export const PageBtn = styled.button<{ $active?: boolean }>`
     cursor: not-allowed;
   }
   html.dark & {
-    background: ${({ $active }) => ($active ? t.colors.primary : "#252e42")};
-    border-color: ${({ $active }) => ($active ? t.colors.primary : "#2a3347")};
-    color: ${({ $active }) => ($active ? "white" : "#c4cfe0")};
+    background: ${({ $active }) => ($active ? t.colors.primary : "#1c322a")};
+    border-color: ${({ $active }) => ($active ? t.colors.primary : "#264238")};
+    color: ${({ $active }) => ($active ? "white" : "#d0e0da")};
   }
 `;
 
@@ -631,7 +631,7 @@ export const PageBtn = styled.button<{ $active?: boolean }>`
 export const ModalBackdrop = styled.div`
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0,0,0, 0.4);
   backdrop-filter: blur(4px);
   z-index: ${t.zIndex.modal};
   display: flex;
@@ -654,9 +654,9 @@ export const ModalBox = styled.div<{ $width?: string }>`
   border: 1px solid ${t.colors.border};
   overflow: hidden;
   html.dark & {
-    background: #1e2533;
-    border-color: #2a3347;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    background: #14251f;
+    border-color: #264238;
+    box-shadow: 0 12px 40px rgba(0,0,0, 0.5);
   }
 `;
 
@@ -671,8 +671,8 @@ export const ModalHeader = styled.div`
   z-index: 1;
   border-radius: ${t.radii.xl} ${t.radii.xl} 0 0;
   html.dark & {
-    background: #1e2533;
-    border-bottom-color: #2a3347;
+    background: #14251f;
+    border-bottom-color: #264238;
   }
 `;
 
@@ -709,8 +709,8 @@ export const ModalFooter = styled.div`
   flex-shrink: 0;
   border-radius: 0 0 ${t.radii.xl} ${t.radii.xl};
   html.dark & {
-    background: #252e42;
-    border-top-color: #2a3347;
+    background: #1c322a;
+    border-top-color: #264238;
   }
 `;
 
@@ -721,7 +721,7 @@ export const ToggleTrack = styled.label<{ $on: boolean }>`
   width: 44px;
   height: 24px;
   border-radius: 999px;
-  background: ${({ $on }) => ($on ? "#465fff" : "#d0d5dd")};
+  background: ${({ $on }) => ($on ? "#399573" : "#d0ddd8")};
   cursor: pointer;
   transition: background 0.2s;
   flex-shrink: 0;
@@ -735,7 +735,7 @@ export const ToggleThumb = styled.span<{ $on: boolean }>`
   height: 20px;
   border-radius: 50%;
   background: white;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 4px rgba(0,0,0, 0.18);
   transition: left 0.2s;
 `;
 
@@ -745,7 +745,7 @@ export const AdminDivider = styled.hr`
   border-top: 1px solid ${t.colors.border};
   margin: ${t.spacing.lg} 0;
   html.dark & {
-    border-top-color: #2a3347;
+    border-top-color: #264238;
   }
 `;
 
@@ -766,12 +766,12 @@ export const EmptyState = styled.div`
     font-size: 0.8125rem;
   }
   html.dark & {
-    color: #6b7a99;
+    color: #8aa093;
   }
   html.dark & svg {
-    color: #3d4f6e;
+    color: #3d6e5c;
   }
   html.dark & h3 {
-    color: #8b9ab5;
+    color: #a3b5a9;
   }
 `;

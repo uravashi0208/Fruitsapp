@@ -81,7 +81,7 @@ const GPayLogo = styled.span`
   font-weight: 700;
   font-family: 'Google Sans', Roboto, sans-serif;
   /* Official Google Pay colours on the G */
-  background: linear-gradient(135deg, #4285f4 0%, #34a853 34%, #fbbc05 67%, #ea4335 100%);
+  background: linear-gradient(135deg, #6ec8a7 0%, #3da07b 34%, #c69c3a 67%, #c76358 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -95,21 +95,21 @@ const StatusBox  = styled.div<{ $type?: 'info' | 'error' | 'warn' }>`
   margin-top: 8px;
   line-height: 1.6;
   background: ${({ $type }) =>
-    $type === 'error' ? '#fff3cd' :
-    $type === 'warn'  ? '#fff8e1' : '#e8f5e9'};
+    $type === 'error' ? '#f4ecd8' :
+    $type === 'warn'  ? '#f8f3e8' : '#f7f5ef'};
   border: 1px solid ${({ $type }) =>
-    $type === 'error' ? '#ffc107' :
-    $type === 'warn'  ? '#ffe082' : '#a5d6a7'};
+    $type === 'error' ? '#c79e3f' :
+    $type === 'warn'  ? '#e3ce9e' : '#a5d6c4'};
   color: ${({ $type }) =>
-    $type === 'error' ? '#856404' :
-    $type === 'warn'  ? '#795548' : '#1b5e20'};
+    $type === 'error' ? '#6a541f' :
+    $type === 'warn'  ? '#794d48' : '#215844'};
 `;
 
 const Divider = styled.div`
   display: flex; align-items: center; gap: 10px;
   margin: 14px 0;
   font-size: 11px; color: #bbb; text-transform: uppercase; letter-spacing: .5px;
-  &::before, &::after { content: ''; flex: 1; height: 1px; background: #f0f0f0; }
+  &::before, &::after { content: ''; flex: 1; height: 1px; background: #c0dad0; }
 `;
 
 // ─── Load Google Pay script once ──────────────────────────────────────────────

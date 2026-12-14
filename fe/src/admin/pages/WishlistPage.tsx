@@ -209,7 +209,7 @@ export const AdminWishlistPage: React.FC = () => {
         style={{ marginBottom: t.spacing.xl }}
       >
         <StatCard>
-          <StatIcon $color="rgba(76,175,80,0.12)">
+          <StatIcon $color="rgba(76,175,139,0.12)">
             <Heart size={20} color={t.colors.primary} />
           </StatIcon>
           <div>
@@ -218,7 +218,7 @@ export const AdminWishlistPage: React.FC = () => {
           </div>
         </StatCard>
         <StatCard>
-          <StatIcon $color="rgba(11,165,236,0.12)">
+          <StatIcon $color="rgba(68,179,138,0.12)">
             <Users size={20} color={t.colors.info} />
           </StatIcon>
           <div>
@@ -227,7 +227,7 @@ export const AdminWishlistPage: React.FC = () => {
           </div>
         </StatCard>
         <StatCard>
-          <StatIcon $color="rgba(247,144,9,0.12)">
+          <StatIcon $color="rgba(198,156,58,0.12)">
             <Package size={20} color={t.colors.warning} />
           </StatIcon>
           <div>
@@ -236,7 +236,7 @@ export const AdminWishlistPage: React.FC = () => {
           </div>
         </StatCard>
         <StatCard>
-          <StatIcon $color="rgba(70,95,255,0.12)">
+          <StatIcon $color="rgba(57,149,115,0.12)">
             <ShoppingCart size={20} color={t.colors.primary} />
           </StatIcon>
           <div>

@@ -508,7 +508,7 @@ export const FaqPage: React.FC = () => {
           { label: "Total", value: faqs.length, color: t.colors.primary },
           { label: "Active", value: activeCount, color: t.colors.success },
           { label: "Inactive", value: inactiveCount, color: t.colors.warning },
-          { label: "Categories", value: categories.length, color: "#6366f1" },
+          { label: "Categories", value: categories.length, color: "#84d0b4" },
         ].map((s) => (
           <AdminCard
             key={s.label}

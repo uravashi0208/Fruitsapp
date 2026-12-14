@@ -84,7 +84,7 @@ const helmet = require("helmet");
 const cors = require("cors");
 const path = require("path");
 
-const { CLIENT_URL } = require("./config/env");
+const { CLIENT_URL, CORS_ORIGINS, CORS_ORIGIN_PATTERNS } = require("./config/env");
 const { globalRateLimiter } = require("./middleware/rateLimiter");
 const { errorHandler, notFoundHandler } = require("./middleware/errorHandler");
 
@@ -175,15 +175,7 @@ app.use(
 );
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "http://localhost:3001",
-      "http://172.20.10.2:3000",
-      "http://localhost:8100",
-      CLIENT_URL,
-      /^https:\/\/.*\.vercel\.app$/,
-      /^https:\/\/.*\.netlify\.app$/,
-    ].filter(Boolean),
+    origin: [...CORS_ORIGINS, CLIENT_URL, ...CORS_ORIGIN_PATTERNS].filter(Boolean),
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],

@@ -28,7 +28,7 @@ const Wrapper = styled.div`
 
 const SearchCard = styled.div`
   background: white;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   padding: 40px;
   margin-bottom: 32px;
   text-align: center;
@@ -38,7 +38,7 @@ const Icon = styled.div`
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: #f1f8f1;
+  background: #f7f5ef;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,7 +76,7 @@ const InputLabel = styled.label`
 const InputRow = styled.div`
   display: flex;
   gap: 0;
-  border: 1px solid #dee2e6;
+  border: 1px solid #dee6e3;
   border-radius: 6px;
   overflow: hidden;
   transition: border-color 0.2s;
@@ -85,6 +85,7 @@ const InputRow = styled.div`
   }
   input {
     flex: 1;
+    min-width: 0;            /* lets the input shrink so the Look Up button is never pushed out */
     padding: 12px 16px;
     border: none;
     font-family: ${theme.fonts.body};
@@ -124,19 +125,19 @@ const InputRow = styled.div`
 
 const ResultCard = styled.div`
   background: white;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   border-radius: 8px;
   overflow: hidden;
   margin-bottom: 12px;
   transition: box-shadow 0.2s;
   &:hover {
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 2px 12px rgba(0,0,0, 0.06);
   }
 `;
 
 const ResultHeader = styled.div`
-  background: #f9fafb;
-  border-bottom: 1px solid #f0f0f0;
+  background: #e2f1ec;
+  border-bottom: 1px solid #c0dad0;
   padding: 14px 20px;
   display: flex;
   align-items: center;
@@ -173,14 +174,14 @@ const StatusBadge = styled.span<{ $s: string }>`
   text-transform: capitalize;
   ${({ $s }) =>
     ({
-      complete: "background:#f0fdf4;color:#16a34a;",
-      delivered: "background:#dcfce7;color:#166534;",
-      shipped: "background:#dbeafe;color:#1e40af;",
-      processing: "background:#fef9c3;color:#854d0e;",
-      confirmed: "background:#e0e7ff;color:#3730a3;",
-      pending: "background:#f3f4f6;color:#6b7280;",
-      cancelled: "background:#fee2e2;color:#991b1b;",
-    })[$s] || "background:#f3f4f6;color:#6b7280;"}
+      complete: "background:#f7f5ef;color:#338668;",
+      delivered: "background:#e3f5ee;color:#225945;",
+      shipped: "background:#e4f5ef;color:#389573;",
+      processing: "background:#f1e7d0;color:#725a21;",
+      confirmed: "background:#f7f5ef;color:#3a9976;",
+      pending: "background:#f7f5ef;color:#6b7280;",
+      cancelled: "background:#f8eae8;color:#87362d;",
+    })[$s] || "background:#f7f5ef;color:#6b7280;"}
 `;
 
 const statusIcon = (s: string) =>
@@ -213,7 +214,7 @@ const EmptyState = styled.div`
   text-align: center;
   padding: 48px 20px;
   background: white;
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   color: ${theme.colors.text};
 `;
 
@@ -315,7 +316,7 @@ const MyOrdersPage: React.FC = () => {
                 </form>
 
                 {error && (
-                  <p style={{ color: "#dc2626", fontSize: 13, marginTop: 12 }}>
+                  <p style={{ color: "#c04f42", fontSize: 13, marginTop: 12 }}>
                     {error}
                   </p>
                 )}
@@ -327,7 +328,7 @@ const MyOrdersPage: React.FC = () => {
               <EmptyState>
                 <Package
                   size={40}
-                  color="#dee2e6"
+                  color="#dee6e3"
                   style={{ marginBottom: 12 }}
                 />
                 <p style={{ fontWeight: 600, marginBottom: 6 }}>
@@ -396,7 +397,7 @@ const MyOrdersPage: React.FC = () => {
                           style={{
                             fontFamily: "monospace",
                             fontWeight: 600,
-                            color: "#0891b2",
+                            color: "#338768",
                             letterSpacing: 1,
                           }}
                         >

@@ -5,13 +5,14 @@ const {
   FIREBASE_PRIVATE_KEY,
   FIREBASE_STORAGE_BUCKET,
 } = require("./env");
+const { normalizePrivateKey } = require("./privateKey");
 
 if (!admin.apps.length) {
   admin.initializeApp({
     credential: admin.credential.cert({
       projectId: FIREBASE_PROJECT_ID,
       clientEmail: FIREBASE_CLIENT_EMAIL,
-      privateKey: FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n"),
+      privateKey: normalizePrivateKey(FIREBASE_PRIVATE_KEY),
     }),
     storageBucket: FIREBASE_STORAGE_BUCKET,
   });

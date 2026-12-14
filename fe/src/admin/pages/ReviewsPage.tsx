@@ -51,7 +51,7 @@ const ProductDropdown = styled.div`
   overflow: hidden;
   margin-top: 8px;
   background: ${t.colors.surface};
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0,0,0, 0.08);
 `;
 
 const ProductDropdownItem = styled.div`
@@ -122,8 +122,8 @@ const Stars: React.FC<{ rating: number }> = ({ rating }) => (
       <Star
         key={n}
         size={13}
-        fill={n <= rating ? "#f59e0b" : "none"}
-        color={n <= rating ? "#f59e0b" : "#d0d5dd"}
+        fill={n <= rating ? "#c69c3a" : "none"}
+        color={n <= rating ? "#c69c3a" : "#d0ddd8"}
       />
     ))}
     <span style={{ fontSize: "0.75rem", color: t.colors.textMuted, marginLeft: 4 }}>

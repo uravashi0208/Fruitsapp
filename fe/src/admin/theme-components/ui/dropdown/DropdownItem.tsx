@@ -13,7 +13,7 @@ const itemBase = `
   cursor: pointer;
   transition: background 0.12s ease, color 0.12s ease;
   text-decoration: none;
-  color: #475467;
+  color: #47675b;
   width: 100%;
   border: none;
   background: transparent;
@@ -22,8 +22,8 @@ const itemBase = `
   letter-spacing: -0.01em;
 
   &:hover {
-    background: #f5f7ff;
-    color: #465fff;
+    background: #f8fcfb;
+    color: #399573;
   }
 
   svg {

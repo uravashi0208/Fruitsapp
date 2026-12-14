@@ -12,7 +12,7 @@ const Shimmer = styled.div<{
   $radius?: string;
   $mb?: string;
 }>`
-  background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, #c0dad0 25%, #f8f8f8 50%, #c0dad0 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease infinite;
   width: ${({ $w }) => $w ?? '100%'};
@@ -50,7 +50,7 @@ export const SkeletonImage: React.FC<{ height?: string }> = ({ height = '220px' 
 // ── Pre-built composite skeletons ─────────────────────────────
 
 const CardWrap = styled.div`
-  border: 1px solid #f0f0f0;
+  border: 1px solid #c0dad0;
   background: white;
   overflow: hidden;
 `;
@@ -95,8 +95,8 @@ const SpinnerWrap = styled.div`
 
 const SpinnerRing = styled.div`
   width: 36px; height: 36px;
-  border: 3px solid #e8f5e9;
-  border-top-color: #82ae46;
+  border: 3px solid #f7f5ef;
+  border-top-color: #399573;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   @keyframes spin { to { transform: rotate(360deg); } }

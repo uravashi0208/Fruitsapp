@@ -12,21 +12,21 @@ const PageWrap = styled.main`font-family: ${theme.fonts.body};`;
 
 // Policy highlight bar
 const PolicyHero = styled.div`
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-  border: 1px solid #fde68a; border-radius: 16px; padding: 32px 36px; margin-bottom: 52px;
+  background: linear-gradient(135deg, #faf7ef 0%, #f2e9d3 100%);
+  border: 1px solid #e4d1a3; border-radius: 16px; padding: 32px 36px; margin-bottom: 52px;
   display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
 `;
 const PolicyBadge = styled.div`
   width: 80px; height: 80px; border-radius: 50%; flex-shrink: 0;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: linear-gradient(135deg, #c69c3a, #ad8832);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  box-shadow: 0 8px 24px rgba(245,158,11,0.3);
+  box-shadow: 0 8px 24px rgba(198,156,58,0.3);
 `;
 const PolicyDays = styled.div`font-size: 22px; font-weight: 900; color: #fff; line-height: 1;`;
 const PolicyDayLabel = styled.div`font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.85); letter-spacing: 0.1em; text-transform: uppercase;`;
 const PolicyText = styled.div`flex: 1; min-width: 200px;`;
-const PolicyTitle = styled.h3`font-size: 20px; font-weight: 800; color: #92400e; margin-bottom: 8px;`;
-const PolicyDesc = styled.p`font-size: 14px; color: #92400e; line-height: 1.7; margin: 0; opacity: 0.85;`;
+const PolicyTitle = styled.h3`font-size: 20px; font-weight: 800; color: #7c6224; margin-bottom: 8px;`;
+const PolicyDesc = styled.p`font-size: 14px; color: #7c6224; line-height: 1.7; margin: 0; opacity: 0.85;`;
 
 const SectionHead = styled.div`margin-bottom: 32px;`;
 const Label = styled.span`display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: ${theme.colors.primary}; margin-bottom: 10px;`;
@@ -40,16 +40,16 @@ const EligibleGrid = styled.div`
 `;
 const EligibleCard = styled.div<{ $ok: boolean }>`
   border-radius: 16px; overflow: hidden;
-  border: 1px solid ${({ $ok }) => $ok ? '#bbf7d0' : '#fecaca'};
+  border: 1px solid ${({ $ok }) => $ok ? '#c8eade' : '#f2d9d6'};
   box-shadow: 0 4px 16px rgba(0,0,0,0.04);
 `;
 const EligibleHead = styled.div<{ $ok: boolean }>`
   padding: 20px 24px; display: flex; align-items: center; gap: 12px;
-  background: ${({ $ok }) => $ok ? 'linear-gradient(135deg, #f0fdf4, #dcfce7)' : 'linear-gradient(135deg, #fff1f2, #fee2e2)'};
+  background: ${({ $ok }) => $ok ? 'linear-gradient(135deg, #f7f5ef, #e3f5ee)' : 'linear-gradient(135deg, #fcf5f4, #f8eae8)'};
 `;
 const EligibleTitle = styled.h3<{ $ok: boolean }>`
   font-size: 16px; font-weight: 800; margin: 0;
-  color: ${({ $ok }) => $ok ? '#166534' : '#991b1b'};
+  color: ${({ $ok }) => $ok ? '#225945' : '#87362d'};
 `;
 const EligibleBody = styled.div`padding: 16px 24px 24px; background: #fff;`;
 const EligibleItem = styled.div<{ $ok: boolean }>`
@@ -59,7 +59,7 @@ const EligibleItem = styled.div<{ $ok: boolean }>`
 `;
 const EligibleDot = styled.div<{ $ok: boolean }>`
   width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
-  background: ${({ $ok }) => $ok ? '#dcfce7' : '#fee2e2'};
+  background: ${({ $ok }) => $ok ? '#e3f5ee' : '#f8eae8'};
   display: flex; align-items: center; justify-content: center;
 `;
 const EligibleText = styled.span`font-size: 13px; color: ${theme.colors.textDark}; line-height: 1.5;`;
@@ -78,7 +78,7 @@ const StepNum = styled.div`
   background: linear-gradient(135deg, ${theme.colors.primary}, ${theme.colors.primaryDark});
   display: flex; align-items: center; justify-content: center;
   font-size: 18px; font-weight: 900; color: #fff;
-  box-shadow: 0 4px 12px rgba(130,174,70,0.3);
+  box-shadow: 0 4px 12px rgba(57,149,115,0.3);
 `;
 const StepContent = styled.div`flex: 1;`;
 const StepTitle = styled.h4`font-size: 15px; font-weight: 700; color: ${theme.colors.textDark}; margin-bottom: 6px;`;
@@ -87,7 +87,7 @@ const StepTag = styled.span`
   display: inline-flex; align-items: center; gap: 4px;
   font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   background: ${theme.colors.primaryGhost}; color: ${theme.colors.primaryDark};
-  border: 1px solid rgba(130,174,70,0.25); padding: 3px 10px; border-radius: 20px; margin-bottom: 8px;
+  border: 1px solid rgba(57,149,115,0.25); padding: 3px 10px; border-radius: 20px; margin-bottom: 8px;
 `;
 
 // Exchange cards
@@ -116,20 +116,20 @@ const RefundRow = styled.div`
 const RefundMethod = styled.span`font-weight: 600; font-size: 14px; color: ${theme.colors.textDark};`;
 const RefundTime = styled.span`
   font-size: 13px; color: ${theme.colors.text};
-  background: #f8f9fa; padding: 4px 12px; border-radius: 20px;
+  background: #f7f5ef; padding: 4px 12px; border-radius: 20px;
 `;
 
 // Contact CTA
 const ContactCTA = styled.div`
-  background: linear-gradient(135deg, ${theme.colors.primaryGhost}, rgba(130,174,70,0.05));
-  border: 1px solid rgba(130,174,70,0.2); border-radius: 20px;
+  background: linear-gradient(135deg, ${theme.colors.primaryGhost}, rgba(57,149,115,0.05));
+  border: 1px solid rgba(57,149,115,0.2); border-radius: 20px;
   padding: 48px 40px; text-align: center; margin-bottom: 16px;
 `;
 const CTAIcon = styled.div`
   width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 20px;
   background: linear-gradient(135deg, ${theme.colors.primary}, ${theme.colors.primaryDark});
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 8px 24px rgba(130,174,70,0.35);
+  box-shadow: 0 8px 24px rgba(57,149,115,0.35);
 `;
 const CTATitle = styled.h3`font-size: 24px; font-weight: 800; color: ${theme.colors.textDark}; margin-bottom: 10px;`;
 const CTADesc = styled.p`font-size: 15px; color: ${theme.colors.text}; line-height: 1.7; margin-bottom: 28px;`;
@@ -138,9 +138,9 @@ const CTABtn = styled.a`
   background: linear-gradient(135deg, ${theme.colors.primary}, ${theme.colors.primaryDark});
   color: #fff; padding: 14px 36px; border-radius: 30px;
   font-weight: 700; font-size: 15px; text-decoration: none;
-  box-shadow: 0 6px 20px rgba(130,174,70,0.35);
+  box-shadow: 0 6px 20px rgba(57,149,115,0.35);
   transition: transform 0.2s, box-shadow 0.2s;
-  &:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(130,174,70,0.45); }
+  &:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(57,149,115,0.45); }
 `;
 
 const ReturnsPage: React.FC = () => (
@@ -166,8 +166,8 @@ const ReturnsPage: React.FC = () => (
           </PolicyText>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {['Free returns on damaged items', 'Refund within 5 business days', 'Easy exchange process'].map(b => (
-              <div key={b} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#92400e', fontWeight: 600 }}>
-                <CheckCircle size={14} color="#d97706" /> {b}
+              <div key={b} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#7c6224', fontWeight: 600 }}>
+                <CheckCircle size={14} color="#ad8832" /> {b}
               </div>
             ))}
           </div>
@@ -183,13 +183,13 @@ const ReturnsPage: React.FC = () => (
         <EligibleGrid>
           <EligibleCard $ok={true}>
             <EligibleHead $ok={true}>
-              <CheckCircle size={22} color="#16a34a" />
+              <CheckCircle size={22} color="#338668" />
               <EligibleTitle $ok={true}>Eligible for Return ✓</EligibleTitle>
             </EligibleHead>
             <EligibleBody>
               {['Unopened packaged goods (sauces, oils, dried goods)', 'Damaged or defective items — any category', 'Wrong item received', 'Items not as described on the website', 'Sealed beverages and juices', 'Kitchenware and accessories'].map(item => (
                 <EligibleItem key={item} $ok={true}>
-                  <EligibleDot $ok={true}><CheckCircle size={11} color="#16a34a" /></EligibleDot>
+                  <EligibleDot $ok={true}><CheckCircle size={11} color="#338668" /></EligibleDot>
                   <EligibleText>{item}</EligibleText>
                 </EligibleItem>
               ))}
@@ -198,13 +198,13 @@ const ReturnsPage: React.FC = () => (
 
           <EligibleCard $ok={false}>
             <EligibleHead $ok={false}>
-              <XCircle size={22} color="#dc2626" />
+              <XCircle size={22} color="#c04f42" />
               <EligibleTitle $ok={false}>Not Eligible ✕</EligibleTitle>
             </EligibleHead>
             <EligibleBody>
               {['Fresh fruits and vegetables (perishable)', 'Opened or partially consumed items', 'Items without original packaging', 'Products past their use-by date', 'Items bought on final sale or clearance', 'Gift cards and vouchers'].map(item => (
                 <EligibleItem key={item} $ok={false}>
-                  <EligibleDot $ok={false}><XCircle size={11} color="#dc2626" /></EligibleDot>
+                  <EligibleDot $ok={false}><XCircle size={11} color="#c04f42" /></EligibleDot>
                   <EligibleText>{item}</EligibleText>
                 </EligibleItem>
               ))}

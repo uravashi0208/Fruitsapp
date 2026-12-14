@@ -30,8 +30,8 @@ const TriggerBtn = styled.button`
   color: ${t.colors.textMuted}; padding: 6px; border-radius: 8px;
   display: flex; align-items: center;
   transition: background 0.12s ease, color 0.12s ease;
-  &:hover { background: #f0f2f5; color: ${t.colors.textPrimary}; }
-  &:active { background: #e8eaee; }
+  &:hover { background: #f0f5f3; color: ${t.colors.textPrimary}; }
+  &:active { background: #e8eeec; }
 `;
 
 const Menu = styled.div<{ $top: number; $right: number }>`
@@ -39,12 +39,12 @@ const Menu = styled.div<{ $top: number; $right: number }>`
   top: ${({ $top }) => $top}px;
   right: ${({ $right }) => $right}px;
   background: white;
-  border: 1.5px solid #e4e7ec;
+  border: 1.5px solid #c0dad0;
   border-radius: 14px;
   box-shadow:
-    0 4px 6px -2px rgba(16, 24, 40, 0.03),
-    0 12px 30px -4px rgba(16, 24, 40, 0.10),
-    0 0 0 1px rgba(70, 95, 255, 0.04);
+    0 4px 6px -2px rgba(16,40,31, 0.03),
+    0 12px 30px -4px rgba(16,40,31, 0.10),
+    0 0 0 1px rgba(121,204,174, 0.04);
   min-width: 155px;
   z-index: 99999;
   overflow: hidden;
@@ -65,8 +65,8 @@ export const MenuItem = styled.button<{ $danger?: boolean }>`
   color: ${({ $danger }) => $danger ? t.colors.danger : t.colors.textSecondary};
   transition: background 0.12s ease, color 0.12s ease, padding-left 0.12s ease;
   &:hover {
-    background: ${({ $danger }) => $danger ? '#fef3f2' : '#f5f7ff'};
-    color: ${({ $danger }) => $danger ? t.colors.danger : '#465fff'};
+    background: ${({ $danger }) => $danger ? '#fcf5f4' : '#f8fcfb'};
+    color: ${({ $danger }) => $danger ? t.colors.danger : '#399573'};
     padding-left: 18px;
   }
 `;

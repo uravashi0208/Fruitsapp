@@ -145,8 +145,8 @@ const StarPicker: React.FC<{
       >
         <Star
           size={22}
-          fill={n <= value ? "#f79009" : "none"}
-          color={n <= value ? "#f79009" : "#d0d5dd"}
+          fill={n <= value ? "#cca750" : "none"}
+          color={n <= value ? "#cca750" : "#d0ddd8"}
         />
       </button>
     ))}
@@ -159,8 +159,8 @@ const Stars: React.FC<{ rating: number }> = ({ rating }) => (
       <Star
         key={n}
         size={13}
-        fill={n <= rating ? "#f79009" : "none"}
-        color={n <= rating ? "#f79009" : "#d0d5dd"}
+        fill={n <= rating ? "#cca750" : "none"}
+        color={n <= rating ? "#cca750" : "#d0ddd8"}
       />
     ))}
     <span

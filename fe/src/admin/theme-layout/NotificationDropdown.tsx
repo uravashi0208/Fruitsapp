@@ -67,7 +67,7 @@ const NotificationDropdown: React.FC = () => {
           <span style={{
             position: 'absolute', right: -2, top: -2,
             minWidth: 18, height: 18, padding: '0 5px', borderRadius: 9,
-            background: '#f04438', color: 'white', fontSize: 10, fontWeight: 700,
+            background: '#ca695e', color: 'white', fontSize: 10, fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             zIndex: 10, fontFamily: 'Outfit,sans-serif', border: '2px solid white',
           }}>{unread > 99 ? '99+' : unread}</span>
@@ -79,43 +79,43 @@ const NotificationDropdown: React.FC = () => {
 
       <Dropdown isOpen={isOpen} onClose={() => setIsOpen(false)}>
         <div style={{ minWidth: 320, maxWidth: 360 }}>
-          <div style={{ padding: '14px 16px 10px', borderBottom: '1px solid #f0f0f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontWeight: 700, fontSize: 14, color: '#101828' }}>
-              Notifications {unread > 0 && <span style={{ color: '#f04438' }}>({unread})</span>}
+          <div style={{ padding: '14px 16px 10px', borderBottom: '1px solid #c0dad0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span style={{ fontWeight: 700, fontSize: 14, color: '#14261f' }}>
+              Notifications {unread > 0 && <span style={{ color: '#ca695e' }}>({unread})</span>}
             </span>
             {items.length > 0 && (
               <button onClick={async () => { await adminNotificationsApi.markAllRead(); setUnread(0); setItems(p => p.map(n => ({...n, read: true}))); }}
-                style={{ fontSize: 11, color: '#465fff', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'Outfit,sans-serif' }}>
+                style={{ fontSize: 11, color: '#399573', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'Outfit,sans-serif' }}>
                 Mark all read
               </button>
             )}
           </div>
           <div style={{ maxHeight: 360, overflowY: 'auto' }}>
             {items.length === 0 ? (
-              <div style={{ padding: '32px 16px', textAlign: 'center', color: '#98a2b3', fontSize: 13 }}>
+              <div style={{ padding: '32px 16px', textAlign: 'center', color: '#98b3a9', fontSize: 13 }}>
                 <div style={{ fontSize: 28, marginBottom: 8 }}>🔔</div>No notifications yet
               </div>
             ) : items.slice(0, 20).map(n => (
               <div key={n.id}
                 onClick={() => { setIsOpen(false); if (n.link) navigate(n.link); }}
-                style={{ padding: '12px 16px', borderBottom: '1px solid #f9fafb', cursor: n.link ? 'pointer' : 'default',
-                  background: n.read ? 'transparent' : '#f0f4ff', display: 'flex', gap: 12, alignItems: 'flex-start' }}
+                style={{ padding: '12px 16px', borderBottom: '1px solid #e2f1ec', cursor: n.link ? 'pointer' : 'default',
+                  background: n.read ? 'transparent' : '#f4fbf8', display: 'flex', gap: 12, alignItems: 'flex-start' }}
               >
                 <span style={{ fontSize: 20, flexShrink: 0 }}>{iconFor(n.type)}</span>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 600, fontSize: 13, color: '#101828', marginBottom: 2 }}>{n.title}</div>
-                  <div style={{ fontSize: 12, color: '#475467', lineHeight: 1.4 }}>{n.message}</div>
-                  <div style={{ fontSize: 11, color: '#98a2b3', marginTop: 4 }}>{timeAgo(n.createdAt)}</div>
+                  <div style={{ fontWeight: 600, fontSize: 13, color: '#14261f', marginBottom: 2 }}>{n.title}</div>
+                  <div style={{ fontSize: 12, color: '#47675b', lineHeight: 1.4 }}>{n.message}</div>
+                  <div style={{ fontSize: 11, color: '#98b3a9', marginTop: 4 }}>{timeAgo(n.createdAt)}</div>
                 </div>
                 <button onClick={async e => { e.stopPropagation(); await adminNotificationsApi.delete(n.id); setItems(p => p.filter(x => x.id !== n.id)); }}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#98a2b3', fontSize: 16, padding: 2, flexShrink: 0 }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#98b3a9', fontSize: 16, padding: 2, flexShrink: 0 }}
                   title="Dismiss">×</button>
               </div>
             ))}
           </div>
           {items.length > 0 && (
-            <div style={{ padding: '10px 16px', borderTop: '1px solid #f0f0f0', textAlign: 'center' }}>
-              <button onClick={load} style={{ fontSize: 12, color: '#465fff', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'Outfit,sans-serif' }}>
+            <div style={{ padding: '10px 16px', borderTop: '1px solid #c0dad0', textAlign: 'center' }}>
+              <button onClick={load} style={{ fontSize: 12, color: '#399573', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'Outfit,sans-serif' }}>
                 Refresh
               </button>
             </div>

@@ -203,7 +203,7 @@ const LoadingState = styled.div`
 
 const Skeleton = styled.div`
   height: 60px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, #c0dad0 25%, #e8e8e8 50%, #c0dad0 75%);
   background-size: 200% 100%;
   border-radius: 8px;
   animation: shimmer 1.2s infinite; }

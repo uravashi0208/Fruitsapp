@@ -13,6 +13,7 @@
 const { Router }      = require('express');
 const couponService   = require('../services/couponService');
 const asyncHandler    = require('../utils/asyncHandler');
+const { registerBulkRoutes } = require('../utils/bulkRoutes');
 const { success, created, paginated, noContent } = require('../utils/response');
 const { authenticate, requireAdmin }             = require('../middleware/auth');
 
@@ -29,6 +30,7 @@ publicRouter.post('/apply', asyncHandler(async (req, res) => {
 // ── Admin ─────────────────────────────────────────────────────────────────────
 const adminRouter = Router();
 adminRouter.use(authenticate, requireAdmin);
+registerBulkRoutes(adminRouter, { collection: 'coupons', label: 'coupons' });   // must precede /:id routes
 
 adminRouter.get('/', asyncHandler(async (req, res) => {
   const { page = 1, limit = 20, search = '', status = '' } = req.query;
@@ -51,24 +53,5 @@ adminRouter.delete('/:id', asyncHandler(async (req, res) => {
   noContent(res, 'Coupon deleted.');
 }));
 
-adminRouter.patch('/bulk/status', asyncHandler(async (req, res) => {
-  const { ids, status } = req.body;
-  if (!Array.isArray(ids) || !ids.length) return res.status(400).json({ error: 'ids required' });
-  const { db, FieldValue } = require('../config/firebase');
-  const batch = db.batch();
-  ids.forEach(id => batch.update(db.collection('coupons').doc(id), { status, updatedAt: FieldValue.serverTimestamp() }));
-  await batch.commit();
-  success(res, { updated: ids.length }, `${ids.length} coupons updated`);
-}));
-
-adminRouter.delete('/bulk', asyncHandler(async (req, res) => {
-  const { ids } = req.body;
-  if (!Array.isArray(ids) || !ids.length) return res.status(400).json({ error: 'ids required' });
-  const { db } = require('../config/firebase');
-  const batch = db.batch();
-  ids.forEach(id => batch.delete(db.collection('coupons').doc(id)));
-  await batch.commit();
-  success(res, { deleted: ids.length }, `${ids.length} coupons deleted`);
-}));
 
 module.exports = { publicRouter, adminRouter };

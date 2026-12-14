@@ -1,44 +1,45 @@
 // ============================================================
 // VEGEFOODS — Design Tokens
 // Extracted from original Colorlib Bootstrap 4 template
-// Primary: #82ae46  |  Fonts: Poppins, Lora, Amatic SC
+// LEGACY tokens for not-yet-migrated pages. Values mirror styles/theme.css (Harvest Noir).
+// New code: use Bootstrap classes + vf- classes, NOT this file.
 // ============================================================
 export const theme = {
   colors: {
-    // Brand greens — matches original #82ae46
-    primary:       '#82ae46',
-    primaryDark:   '#6e9a35',   // darker shade for gradients/hover
-    primaryHover:  '#6e9a35',   // alias
-    primaryLight:  '#a8cc70',   // lighter tint
-    primaryGhost:  'rgba(130,174,70,0.08)',
-    primaryLight2: 'rgba(130,174,70,0.12)',
+    // Brand greens — matches original #46ae88
+    primary:       '#2a5a43',
+    primaryDark:   '#1f4733',   // darker shade for gradients/hover
+    primaryHover:  '#2d785c',   // alias
+    primaryLight:  '#5d9a79',   // lighter tint
+    primaryGhost:  'rgba(70,174,136,0.08)',
+    primaryLight2: 'rgba(42,90,67,0.10)',
 
     // Neutrals
     dark:          '#000000',
-    darkBg:        '#3c312e',
-    text:          'gray',
-    textDark:      '#000000',
+    darkBg:        '#0c1612',
+    text:          '#5a6a60',
+    textDark:      '#0e2018',
     textMuted:     'rgba(0,0,0,0.5)',
     textLight:     '#b3b3b3',
     white:         '#ffffff',
-    offWhite:      '#f8f9fa',
-    surface:       '#ffffff',
-    surfaceAlt:    '#f8f9fa',
-    border:        '#f0f0f0',
-    borderMid:     '#dee2e6',
+    offWhite:      '#f1ede0',
+    surface:       '#faf8f1',
+    surfaceAlt:    '#e7e2d2',
+    border:        '#d9d4c3',
+    borderMid:     '#dee6e3',
 
     // Service icon bg colours (original .bg-color-1 thru 4)
-    bgColor1:      '#e4b2d6',
-    bgColor2:      '#dcc698',
-    bgColor3:      '#a2d1e1',
-    bgColor4:      '#dcd691',
-    bgColor5:      '#f7f6f2',
+    bgColor1:      '#2a5a43',
+    bgColor2:      '#c8f25a',
+    bgColor3:      '#0c1612',
+    bgColor4:      '#a8d63b',
+    bgColor5:      '#f1ede0',
 
     // Semantic
-    success:       '#28a745',
-    info:          '#17a2b8',
-    warning:       '#ffc107',
-    danger:        '#dc3545',
+    success:       '#399674',
+    info:          '#399674',
+    warning:       '#c79e3f',
+    danger:        '#c4594d',
 
     // Overlays / shadows
     shadow:        'rgba(0,0,0,0.09)',
@@ -104,7 +105,7 @@ export const theme = {
     md:   '0 4px 16px rgba(0,0,0,0.1)',
     lg:   '0 8px 32px rgba(0,0,0,0.12)',
     xl:   '0 20px 60px rgba(0,0,0,0.15)',
-    hover:'0 12px 40px rgba(130,174,70,0.22)',
+    hover:'0 12px 40px rgba(70,174,136,0.22)',
   },
 
   transitions: {

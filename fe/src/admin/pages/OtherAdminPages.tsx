@@ -371,7 +371,7 @@ export const UsersPage: React.FC = () => {
           style={{
             color: t.colors.danger,
             padding: "1rem",
-            background: "#fff5f5",
+            background: "#fcf8f8",
             borderRadius: 8,
             marginBottom: 16,
           }}
@@ -472,9 +472,9 @@ export const UsersPage: React.FC = () => {
                   disabled={bulkWorking}
                   onClick={() => setBulkConfirm("banned")}
                   style={{
-                    background: "#fff7ed",
-                    color: "#ea580c",
-                    borderColor: "#fb923c",
+                    background: "#fbf8f1",
+                    color: "#bf9637",
+                    borderColor: "#d2b165",
                   }}
                 >
                   <Ban size={12} /> Ban
@@ -963,7 +963,7 @@ export const OrdersPage: React.FC = () => {
           style={{
             color: t.colors.danger,
             padding: "1rem",
-            background: "#fff5f5",
+            background: "#fcf8f8",
             borderRadius: 8,
             marginBottom: 16,
           }}
@@ -1122,7 +1122,7 @@ export const OrdersPage: React.FC = () => {
               </div>
               {o.trackingCode && (
                 <div
-                  style={{ fontSize: "0.7rem", color: "#06b6d4", marginTop: 2 }}
+                  style={{ fontSize: "0.7rem", color: "#3c9e7a", marginTop: 2 }}
                 >
                   🚚 {o.trackingCode}
                 </div>
@@ -1227,13 +1227,13 @@ export const OrdersPage: React.FC = () => {
 
 // ── CARDS PAGE ───────────────────────────────────────────────────────────
 const BRAND_COLORS: Record<string, string> = {
-  visa: "#1a1f71",
-  mastercard: "#eb001b",
-  amex: "#007bc1",
-  discover: "#ff6600",
-  diners: "#004b87",
-  jcb: "#003087",
-  unionpay: "#c0392b",
+  visa: "#26654e",
+  mastercard: "#b0463b",
+  amex: "#358c6c",
+  discover: "#c69c39",
+  diners: "#25624c",
+  jcb: "#25624c",
+  unionpay: "#b0473b",
 };
 const CardBrand = styled.div<{ $type: string }>`
   display: inline-flex;
@@ -1246,7 +1246,7 @@ const CardBrand = styled.div<{ $type: string }>`
   letter-spacing: 0.5px;
   text-transform: uppercase;
   color: white;
-  background: ${({ $type }) => BRAND_COLORS[$type] || "#4b5563"};
+  background: ${({ $type }) => BRAND_COLORS[$type] || "#4b635a"};
 `;
 const SourceBadge = styled.span<{ $auto?: boolean }>`
   display: inline-block;
@@ -1255,8 +1255,8 @@ const SourceBadge = styled.span<{ $auto?: boolean }>`
   font-size: 0.68rem;
   font-weight: 600;
   background: ${(p) =>
-    p.$auto ? "rgba(130,174,70,.15)" : "rgba(59,130,246,.15)"};
-  color: ${(p) => (p.$auto ? "#82ae46" : "#3b82f6")};
+    p.$auto ? "rgba(57,149,115,.15)" : "rgba(106,199,165,.15)"};
+  color: ${(p) => (p.$auto ? "#399573" : "#6ac7a5")};
 `;
 
 const CARD_COLS: ColDef[] = [
@@ -1330,7 +1330,7 @@ export const CardsPage: React.FC = () => {
           style={{
             color: t.colors.danger,
             padding: "1rem",
-            background: "#fff5f5",
+            background: "#fcf8f8",
             borderRadius: 8,
             marginBottom: 16,
           }}
@@ -1591,7 +1591,7 @@ export const ContactsPage: React.FC = () => {
           style={{
             color: t.colors.danger,
             padding: "1rem",
-            background: "#fff5f5",
+            background: "#fcf8f8",
             borderRadius: 8,
             marginBottom: 16,
           }}
@@ -2188,7 +2188,7 @@ export const BlogsPage: React.FC = () => {
           style={{
             color: t.colors.danger,
             padding: "1rem",
-            background: "#fff5f5",
+            background: "#fcf8f8",
             borderRadius: 8,
             marginBottom: 16,
           }}
@@ -2416,7 +2416,7 @@ export const BlogsPage: React.FC = () => {
                   justifyContent: "center",
                 }}
               >
-                <Star size={12} style={{ color: "#FFC107" }} />
+                <Star size={12} style={{ color: "#c79e3f" }} />
                 {b.views?.toLocaleString() || 0}
               </div>
             </TD>

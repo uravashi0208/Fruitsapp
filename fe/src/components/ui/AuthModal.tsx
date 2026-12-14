@@ -157,7 +157,7 @@ const InputIcon = styled.span`
 const StyledInput = styled.input<{ $hasError?: boolean }>`
   width: 100%;
   padding: 11px 40px 11px 38px;
-  border: 1.5px solid ${({ $hasError }) => $hasError ? '#dc2626' : theme.colors.borderMid};
+  border: 1.5px solid ${({ $hasError }) => $hasError ? '#c04f42' : theme.colors.borderMid};
   border-radius: 6px;
   font-size: 14px;
   font-family: ${theme.fonts.body};
@@ -182,7 +182,7 @@ const ToggleEye = styled.button`
 `;
 
 const ErrorMsg = styled.p`
-  color: #dc2626;
+  color: #c04f42;
   font-size: 11px;
   margin-top: 4px;
 `;

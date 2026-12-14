@@ -178,8 +178,8 @@ async function toHTMLWithImages(
     body { font-family: sans-serif; font-size: 13px; padding: 16px; }
     table { border-collapse: collapse; width: 100%; }
     th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: middle; }
-    th { background: #4655ff; color: white; font-weight: 600; }
-    tr:nth-child(even) { background: #f5f7ff; }
+    th { background: #79ccae; color: white; font-weight: 600; }
+    tr:nth-child(even) { background: #f8fcfb; }
     img { display: block; }
   </style>
 </head>

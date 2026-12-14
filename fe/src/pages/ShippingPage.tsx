@@ -11,12 +11,12 @@ import { theme } from '../styles/theme';
 const PageWrap = styled.main`font-family: ${theme.fonts.body};`;
 
 const BannerWrap = styled.div`
-  background: linear-gradient(135deg, #1a2e0a 0%, #2d4f12 50%, #1a2e0a 100%);
+  background: linear-gradient(135deg, #0f291f 0%, #1b4636 50%, #0f291f 100%);
   padding: 56px 0 48px; position: relative; overflow: hidden;
   &::before {
     content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 20% 50%, rgba(130,174,70,0.15) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 30%, rgba(130,174,70,0.10) 0%, transparent 50%);
+    background: radial-gradient(ellipse at 20% 50%, rgba(57,149,115,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 30%, rgba(57,149,115,0.10) 0%, transparent 50%);
   }
 `;
 const BannerInner = styled.div`
@@ -26,8 +26,8 @@ const BannerInner = styled.div`
 const BannerLeft = styled.div`flex: 1; min-width: 260px;`;
 const BannerTag = styled.span`
   display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(130,174,70,0.2); border: 1px solid rgba(130,174,70,0.4);
-  color: #a8cc70; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  background: rgba(57,149,115,0.2); border: 1px solid rgba(57,149,115,0.4);
+  color: #72caaa; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
   padding: 5px 14px; border-radius: 20px; margin-bottom: 16px;
 `;
 const BannerTitle = styled.h2`
@@ -39,7 +39,7 @@ const BannerStats = styled.div`display: flex; gap: 32px; flex-wrap: wrap;`;
 const StatItem = styled.div`text-align: center;`;
 const StatNum = styled.div`
   font-size: 28px; font-weight: 800;
-  background: linear-gradient(90deg, #82ae46, #a8cc70, #82ae46); background-size: 200%;
+  background: linear-gradient(90deg, #399573, #72caaa, #399573); background-size: 200%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
   animation: ${shimmer} 3s linear infinite;
 `;
@@ -54,10 +54,10 @@ const MethodCard = styled.div<{ $featured?: boolean }>`
   background: ${({ $featured }) => $featured ? `linear-gradient(135deg, ${theme.colors.primary}, ${theme.colors.primaryDark})` : '#fff'};
   border: 1px solid ${({ $featured }) => $featured ? 'transparent' : '#eee'};
   border-radius: 16px; padding: 28px 24px; position: relative; overflow: hidden;
-  box-shadow: ${({ $featured }) => $featured ? '0 12px 40px rgba(130,174,70,0.3)' : '0 2px 12px rgba(0,0,0,0.04)'};
+  box-shadow: ${({ $featured }) => $featured ? '0 12px 40px rgba(57,149,115,0.3)' : '0 2px 12px rgba(0,0,0,0.04)'};
   transition: transform 0.25s, box-shadow 0.25s;
   animation: ${fadeUp} 0.5s ease both;
-  &:hover { transform: translateY(-4px); box-shadow: ${({ $featured }) => $featured ? '0 20px 48px rgba(130,174,70,0.4)' : '0 12px 32px rgba(0,0,0,0.08)'}; }
+  &:hover { transform: translateY(-4px); box-shadow: ${({ $featured }) => $featured ? '0 20px 48px rgba(57,149,115,0.4)' : '0 12px 32px rgba(0,0,0,0.08)'}; }
 `;
 const MethodIcon = styled.div<{ $featured?: boolean }>`
   width: 48px; height: 48px; border-radius: 12px;
@@ -75,7 +75,7 @@ const MethodDesc = styled.p<{ $featured?: boolean }>`
 `;
 const MethodPrice = styled.div<{ $featured?: boolean }>`
   margin-top: 16px; padding-top: 14px;
-  border-top: 1px solid ${({ $featured }) => $featured ? 'rgba(255,255,255,0.2)' : '#f0f0f0'};
+  border-top: 1px solid ${({ $featured }) => $featured ? 'rgba(255,255,255,0.2)' : '#c0dad0'};
   font-size: 18px; font-weight: 800;
   color: ${({ $featured }) => $featured ? '#fff' : theme.colors.primary};
   span { font-size: 12px; font-weight: 400; color: ${({ $featured }) => $featured ? 'rgba(255,255,255,0.6)' : theme.colors.text}; margin-left: 4px; }
@@ -94,7 +94,7 @@ const RatesHead = styled.div`display: grid; grid-template-columns: 2fr 1fr 1fr 1
 const RatesHeadCell = styled.div`font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.8); letter-spacing: 0.08em; text-transform: uppercase;`;
 const RatesRow = styled.div<{ $highlight?: boolean }>`
   display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 18px 24px; align-items: center;
-  background: ${({ $highlight }) => $highlight ? 'rgba(130,174,70,0.04)' : '#fff'};
+  background: ${({ $highlight }) => $highlight ? 'rgba(57,149,115,0.04)' : '#fff'};
   border-bottom: 1px solid #f5f5f5;
   border-left: ${({ $highlight }) => $highlight ? `3px solid ${theme.colors.primary}` : '3px solid transparent'};
   &:last-child { border-bottom: none; }
@@ -102,7 +102,7 @@ const RatesRow = styled.div<{ $highlight?: boolean }>`
 const RatesCell = styled.div`font-size: 14px; color: ${theme.colors.textDark};`;
 const FreeBadge = styled.span`
   display: inline-flex; align-items: center; gap: 4px;
-  background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0;
+  background: #f7f5ef; color: #338668; border: 1px solid #c8eade;
   font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
 `;
 
@@ -110,7 +110,7 @@ const ProcessWrap = styled.div`
   display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-bottom: 60px; position: relative;
   &::before {
     content: ''; position: absolute; top: 28px; left: 12.5%; right: 12.5%; height: 2px;
-    background: linear-gradient(90deg, ${theme.colors.primary}, #a8cc70); z-index: 0;
+    background: linear-gradient(90deg, ${theme.colors.primary}, #72caaa); z-index: 0;
   }
   @media (max-width: 700px) { grid-template-columns: 1fr 1fr; &::before { display: none; } }
 `;
@@ -120,7 +120,7 @@ const StepCircle = styled.div`
   background: linear-gradient(135deg, ${theme.colors.primary}, ${theme.colors.primaryDark});
   display: flex; align-items: center; justify-content: center;
   font-size: 18px; font-weight: 800; color: #fff;
-  box-shadow: 0 4px 16px rgba(130,174,70,0.35);
+  box-shadow: 0 4px 16px rgba(57,149,115,0.35);
 `;
 const StepTitle = styled.h4`font-size: 13px; font-weight: 700; color: ${theme.colors.textDark}; margin-bottom: 6px;`;
 const StepText  = styled.p`font-size: 12px; color: ${theme.colors.text}; line-height: 1.6; margin: 0;`;
@@ -137,19 +137,19 @@ const AreaChip = styled.div`
 `;
 const CheckDot = styled.div`
   width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-  background: ${theme.colors.primaryGhost}; border: 1px solid rgba(130,174,70,0.3);
+  background: ${theme.colors.primaryGhost}; border: 1px solid rgba(57,149,115,0.3);
   display: flex; align-items: center; justify-content: center;
 `;
 const AreaName = styled.span`font-size: 13px; font-weight: 500; color: ${theme.colors.textDark};`;
 
 const NoticeBar = styled.div`
   display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
-  border: 1px solid #bbf7d0; border-radius: 14px; padding: 22px 28px; margin-bottom: 48px;
+  background: linear-gradient(135deg, #f7f5ef, #f7f5ef);
+  border: 1px solid #c8eade; border-radius: 14px; padding: 22px 28px; margin-bottom: 48px;
 `;
 const NoticeIcon = styled.div`
   width: 44px; height: 44px; border-radius: 12px;
-  background: #16a34a; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  background: #338668; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 `;
 
 const ShippingPage: React.FC = () => (
@@ -186,8 +186,8 @@ const ShippingPage: React.FC = () => (
         <NoticeBar>
           <NoticeIcon><Shield size={20} color="#fff" /></NoticeIcon>
           <div>
-            <div style={{ fontWeight: 700, color: '#166534', fontSize: 15, marginBottom: 3 }}>Free shipping on all orders over $100</div>
-            <div style={{ fontSize: 13, color: '#166534', opacity: 0.85, lineHeight: 1.6 }}>
+            <div style={{ fontWeight: 700, color: '#225945', fontSize: 15, marginBottom: 3 }}>Free shipping on all orders over $100</div>
+            <div style={{ fontSize: 13, color: '#225945', opacity: 0.85, lineHeight: 1.6 }}>
               We partner with trusted couriers to deliver your fresh organic produce safely. All orders are insured and traceable from dispatch to doorstep.
             </div>
           </div>
@@ -277,7 +277,7 @@ const ShippingPage: React.FC = () => (
           ))}
         </AreasGrid>
 
-        <div style={{ background: 'linear-gradient(135deg, #f7f6f2, #f0f8e8)', border: '1px solid rgba(130,174,70,0.2)', borderRadius: 16, padding: '32px 36px', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
+        <div style={{ background: 'linear-gradient(135deg, #f7f5f2, #f7f5ef)', border: '1px solid rgba(57,149,115,0.2)', borderRadius: 16, padding: '32px 36px', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
           <div style={{ fontSize: 48 }}>🌿</div>
           <div style={{ flex: 1, minWidth: 240 }}>
             <div style={{ fontWeight: 800, fontSize: 18, color: theme.colors.textDark, marginBottom: 8 }}>100% Eco-Conscious Packaging</div>

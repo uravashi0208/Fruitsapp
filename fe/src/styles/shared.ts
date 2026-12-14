@@ -1,7 +1,7 @@
 // ============================================================
 // VEGEFOODS — Shared Styled Components
 // Faithful to original Colorlib template design:
-//   Primary: #82ae46  |  Fonts: Poppins, Lora, Amatic SC
+//   Primary: #399573  |  Fonts: Poppins, Lora, Amatic SC
 //   Buttons: 30px pill radius  |  Sections: 6em padding
 // ============================================================
 import styled, { css } from "styled-components";
@@ -148,7 +148,7 @@ export const Button = styled.button<{ $variant?: string }>`
       : $variant === "secondary"
         ? theme.colors.textDark
         : $variant === "danger"
-          ? "#dc3545"
+          ? "#c4594d"
           : theme.colors.primary};
 
   border-color: ${({ $variant }) =>
@@ -157,7 +157,7 @@ export const Button = styled.button<{ $variant?: string }>`
       : $variant === "secondary"
         ? theme.colors.textDark
         : $variant === "danger"
-          ? "#dc3545"
+          ? "#c4594d"
           : theme.colors.primary};
 
   color: ${({ $variant }) =>
@@ -170,7 +170,7 @@ export const Button = styled.button<{ $variant?: string }>`
       $variant === "outline" || $variant === "ghost"
         ? theme.colors.primary
         : $variant === "danger"
-          ? "#c82333"
+          ? "#b0473b"
           : "transparent"};
     color: ${({ $variant }) =>
       $variant === "danger"
@@ -179,7 +179,7 @@ export const Button = styled.button<{ $variant?: string }>`
           ? "#fff"
           : theme.colors.primary};
     border-color: ${({ $variant }) =>
-      $variant === "danger" ? "#c82333" : theme.colors.primary};
+      $variant === "danger" ? "#b0473b" : theme.colors.primary};
     text-decoration: none;
   }
   &:active {
@@ -203,7 +203,7 @@ export const Card = styled.article<{ $hover?: boolean }>`
     $hover &&
     css`
       &:hover {
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 8px 30px rgba(0,0,0, 0.12);
         transform: translateY(-4px);
       }
     `}
@@ -221,24 +221,24 @@ export const Badge = styled.span<{ $variant?: string }>`
 
   background: ${({ $variant }) =>
     $variant === "success"
-      ? "rgba(130,174,70,0.12)"
+      ? "rgba(57,149,115,0.12)"
       : $variant === "warning"
-        ? "rgba(255,193,7,0.15)"
+        ? "rgba(199,158,63,0.15)"
         : $variant === "danger"
-          ? "rgba(220,53,69,0.12)"
+          ? "rgba(196,89,77,0.12)"
           : $variant === "info"
-            ? "rgba(23,162,184,0.12)"
+            ? "rgba(57,150,116,0.12)"
             : theme.colors.primary};
 
   color: ${({ $variant }) =>
     $variant === "success"
       ? theme.colors.primary
       : $variant === "warning"
-        ? "#856404"
+        ? "#6a541f"
         : $variant === "danger"
-          ? "#dc3545"
+          ? "#c4594d"
           : $variant === "info"
-            ? "#17a2b8"
+            ? "#399674"
             : "#fff"};
 `;
 
@@ -251,7 +251,7 @@ export const Tag = styled.button<{ $active?: boolean }>`
   cursor: pointer;
   transition: all 0.3s ease;
   border: 1px solid
-    ${({ $active }) => ($active ? theme.colors.primary : "#dee2e6")};
+    ${({ $active }) => ($active ? theme.colors.primary : "#dee6e3")};
   background: ${({ $active }) => ($active ? theme.colors.primary : "white")};
   color: ${({ $active }) => ($active ? "white" : theme.colors.text)};
 
@@ -266,7 +266,7 @@ export const Tag = styled.button<{ $active?: boolean }>`
 export const Input = styled.input`
   width: 100%;
   padding: 10px 20px;
-  border: 1px solid #dee2e6;
+  border: 1px solid #dee6e3;
   border-radius: 30px;
   font-family: ${theme.fonts.body};
   font-size: ${theme.fontSizes.base};
@@ -276,7 +276,7 @@ export const Input = styled.input`
   transition: all 0.3s ease;
 
   &::placeholder {
-    color: rgba(0, 0, 0, 0.3);
+    color: rgba(0,0,0, 0.3);
   }
   &:focus {
     border-color: ${theme.colors.primary};
@@ -286,7 +286,7 @@ export const Input = styled.input`
 // ── Divider ───────────────────────────────────────────────────
 export const Divider = styled.div<{ $my?: string }>`
   border: none;
-  border-top: 1px solid #dee2e6;
+  border-top: 1px solid #dee6e3;
   margin: ${({ $my }) => $my ?? "20px"} 0;
   height: 0;
 `;
@@ -302,7 +302,7 @@ export const QuantityBtn = styled.button`
   width: 40px;
   height: 40px;
   border-radius: 7px;
-  border: 1px solid #dee2e6;
+  border: 1px solid #dee6e3;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -327,7 +327,7 @@ export const QuantityNum = styled.span`
   color: ${theme.colors.textDark};
   font-size: ${theme.fontSizes.base};
   border-radius: 7px;
-  border: 1px solid #dee2e6;
+  border: 1px solid #dee6e3;
   padding: 5px;
 `;
 
@@ -335,7 +335,7 @@ export const QuantityNum = styled.span`
 export const StarRow = styled.div`
   display: flex;
   gap: 2px;
-  color: #ffc107;
+  color: #c79e3f;
   font-size: 14px;
 `;
 
@@ -410,7 +410,7 @@ export const SkeletonBlock = styled.div<{
   height: ${({ $h }) => $h ?? "16px"};
   width: ${({ $w }) => $w ?? "100%"};
   border-radius: ${({ $radius }) => $radius ?? "4px"};
-  background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, #c0dad0 25%, #f8f8f8 50%, #c0dad0 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease infinite;
   margin-bottom: 8px;

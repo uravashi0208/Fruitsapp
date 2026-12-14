@@ -101,7 +101,7 @@ const TriggerBtn = styled.button<{ $open: boolean; $hasValue: boolean }>`
   cursor: pointer;
   outline: none;
   box-shadow: ${({ $open }) =>
-    $open ? `0 0 0 3px rgba(70,95,255,0.12)` : `0 1px 3px rgba(16,24,40,0.06)`};
+    $open ? `0 0 0 3px rgba(57,149,115,0.12)` : `0 1px 3px rgba(16,40,31,0.06)`};
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
@@ -109,13 +109,13 @@ const TriggerBtn = styled.button<{ $open: boolean; $hasValue: boolean }>`
   box-sizing: border-box;
 
   &:hover {
-    border-color: ${({ $open }) => ($open ? t.colors.primary : "#c8cdd6")};
+    border-color: ${({ $open }) => ($open ? t.colors.primary : "#c8d6d1")};
   }
 
   html.dark & {
-    background: #1e293b;
-    border-color: ${({ $open }) => ($open ? t.colors.primary : "#334155")};
-    color: #f0f4fa;
+    background: #1e3b30;
+    border-color: ${({ $open }) => ($open ? t.colors.primary : "#335549")};
+    color: #d8ebe4;
   }
 `;
 
@@ -141,11 +141,11 @@ const Panel = styled.div<{ $top: number; $left: number }>`
   left: ${({ $left }) => $left}px;
   width: 280px;
   background: #ffffff;
-  border: 1.5px solid #e4e7ec;
+  border: 1.5px solid #c0dad0;
   border-radius: 16px;
   box-shadow:
-    0 4px 6px -2px rgba(16, 24, 40, 0.04),
-    0 16px 40px -4px rgba(16, 24, 40, 0.14);
+    0 4px 6px -2px rgba(16,40,31, 0.04),
+    0 16px 40px -4px rgba(16,40,31, 0.14);
   z-index: 99999;
   padding: 16px;
   animation: dpFadeIn 0.16s cubic-bezier(0.34, 1.4, 0.64, 1) both;
@@ -162,8 +162,8 @@ const Panel = styled.div<{ $top: number; $left: number }>`
   }
 
   html.dark & {
-    background: #1e2d3d;
-    border-color: #2a3347;
+    background: #1e3d32;
+    border-color: #264238;
   }
 `;
 
@@ -179,7 +179,7 @@ const MonthLabel = styled.span`
   font-weight: 700;
   color: ${t.colors.textPrimary};
   html.dark & {
-    color: #f0f4fa;
+    color: #d8ebe4;
   }
 `;
 
@@ -204,9 +204,9 @@ const NavBtn = styled.button`
   }
 
   html.dark & {
-    background: #252e42;
-    border-color: #2a3347;
-    color: #8b9ab5;
+    background: #1c322a;
+    border-color: #264238;
+    color: #a3b5a9;
   }
 `;
 
@@ -277,7 +277,7 @@ const DayCell = styled.button<{
 
   html.dark & {
     color: ${({ $selected, $other, $today }) =>
-      $selected ? "#fff" : $other ? "#4a5568" : $today ? "#7c9dff" : "#e2e8f0"};
+      $selected ? "#fff" : $other ? "#4a685d" : $today ? "#a0dbc5" : "#e2f0eb"};
   }
 `;
 

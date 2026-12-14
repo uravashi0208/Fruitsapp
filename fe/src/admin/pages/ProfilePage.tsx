@@ -45,7 +45,7 @@ const EditBtn    = styled.button`
 `;
 const Avatar     = styled.div`
   width: 72px; height: 72px; border-radius: 50%;
-  background: linear-gradient(135deg,#465fff,#3641f5);
+  background: linear-gradient(135deg,#399573,#2d785c);
   display: flex; align-items: center; justify-content: center;
   color: white; font-size: 1.5rem; font-weight: 700; flex-shrink: 0;
 `;
