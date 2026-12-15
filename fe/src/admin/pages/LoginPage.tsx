@@ -113,7 +113,6 @@ const SubmitBtn=styled.button`
   &:active{transform:scale(0.98);}
   &:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
 `;
-const BottomRow=styled.p`text-align:center;font-size:0.875rem;color:${t.colors.textMuted};a{color:${t.colors.primary};font-weight:600;text-decoration:none;&:hover{text-decoration:underline;}}`;
 const BackLink=styled(Link)`display:block;text-align:center;margin-top:0.75rem;font-size:0.8125rem;color:${t.colors.textMuted};text-decoration:none;&:hover{color:${t.colors.textSecondary};}`;
 
 export const LoginPage: React.FC = () => {
