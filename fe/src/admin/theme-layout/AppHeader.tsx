@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useSidebar } from '../context/SidebarContext';
+import { useTheme } from '../context/ThemeContext';
 import { useLocation } from 'react-router-dom';
 import NotificationDropdown from './NotificationDropdown';
 import UserDropdown from './UserDropdown';
@@ -18,6 +19,7 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
 
 const AppHeader: React.FC = () => {
   const { isMobileOpen, toggleSidebar, toggleMobileSidebar, isExpanded, isHovered } = useSidebar();
+  const { theme } = useTheme();
   const isDark = false as boolean;
   const location = useLocation();
   const inputRef = useRef<HTMLInputElement>(null);

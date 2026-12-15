@@ -183,6 +183,9 @@ app.use(
 );
 
 // ── Body parsing ──────────────────────────────────────────────────────────────
+// Stripe signs the RAW request body, so the webhook must get a Buffer. This has to be registered
+// BEFORE express.json(): otherwise the stream is already consumed and the webhook request hangs.
+app.use("/api/stripe/webhook", express.raw({ type: "application/json", limit: "1mb" }));
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 

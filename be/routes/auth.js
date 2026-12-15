@@ -10,7 +10,7 @@
  *   PATCH /api/auth/me/password
  *
  * ADMIN:
- *   POST /api/admin/auth/register
+ *   POST /api/admin/auth/register   (guarded: first admin only, or by a logged-in admin)
  *   POST /api/admin/auth/login
  *   POST /api/admin/auth/refresh
  *   POST /api/admin/auth/logout
@@ -23,6 +23,7 @@ const asyncHandler    = require('../utils/asyncHandler');
 const { success, created } = require('../utils/response');
 const { authenticate }     = require('../middleware/auth');
 const { authRateLimiter }  = require('../middleware/rateLimiter');
+const { adminRegisterGuard } = require('../middleware/adminRegisterGuard');
 const {
   loginSchema, registerSchema,
   changePasswordSchema, refreshTokenSchema,
@@ -32,7 +33,9 @@ const {
 const makeAuthRouter = (collection) => {
   const router = Router();
 
-  router.post('/register', authRateLimiter, asyncHandler(async (req, res) => {
+  // Customer sign-up is public. Admin sign-up is guarded (first admin bootstrap, or an existing admin).
+  const registerGuard = collection === 'admins' ? [adminRegisterGuard] : [];
+  router.post('/register', authRateLimiter, ...registerGuard, asyncHandler(async (req, res) => {
     const data   = validate(registerSchema, req.body);
     const result = await authService.register(data, collection);
     created(res, result, 'Registration successful');

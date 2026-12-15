@@ -185,8 +185,6 @@ export const LoginPage: React.FC = () => {
                 : 'Sign in'}
             </SubmitBtn>
           </form>
-
-          <BottomRow>Don't have an account? <Link to="/admin/register">Sign up</Link></BottomRow>
           <BackLink to="/">← Back to store</BackLink>
         </div>
       </FormSide>
