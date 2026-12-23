@@ -1,5 +1,7 @@
 require("dotenv").config();
 
+// With the Firestore emulator (docker compose / local demo) no service-account credentials are needed.
+const EMULATOR = !!process.env.FIRESTORE_EMULATOR_HOST;
 const required = (key) => {
   if (!process.env[key]) throw new Error(`Missing required env var: ${key}`);
   return process.env[key];
@@ -18,8 +20,9 @@ module.exports = {
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "7d",
   JWT_REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN || "30d",
   FIREBASE_PROJECT_ID: required("FIREBASE_PROJECT_ID"),
-  FIREBASE_CLIENT_EMAIL: required("FIREBASE_CLIENT_EMAIL"),
-  FIREBASE_PRIVATE_KEY: required("FIREBASE_PRIVATE_KEY"),
+  FIREBASE_CLIENT_EMAIL: EMULATOR ? "" : required("FIREBASE_CLIENT_EMAIL"),
+  FIREBASE_PRIVATE_KEY: EMULATOR ? "" : required("FIREBASE_PRIVATE_KEY"),
+  USING_EMULATOR: EMULATOR,
   FIREBASE_STORAGE_BUCKET: process.env.FIREBASE_STORAGE_BUCKET || "",
   RATE_LIMIT_WINDOW_MS: parseInt(process.env.RATE_LIMIT_WINDOW_MS) || 60000,
   RATE_LIMIT_MAX: parseInt(process.env.RATE_LIMIT_MAX) || 200,

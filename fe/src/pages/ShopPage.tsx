@@ -20,7 +20,7 @@ const ShopPage: React.FC = () => {
   return (
     <div>
       {/* ── Hero ─────────────────────────────────────────── */}
-      <section className="vf-dark position-relative overflow-hidden" style={{ paddingTop: '10rem', paddingBottom: '2.5rem', background: 'var(--vf-grad-night)' }}>
+      <section className="vf-dark position-relative overflow-hidden" style={{ paddingTop: '10rem', paddingBottom: '2.5rem', background: 'var(--vf-night) var(--vf-grad-night)' }}>
         <Fx glow grain />
         <div className="container position-relative" style={{ zIndex: 2 }}>
           <div className="d-flex flex-wrap align-items-end justify-content-between gap-4">
@@ -81,6 +81,7 @@ const ShopPage: React.FC = () => {
           <div><EmptyState title="Nothing matches" text="Try a different category or clear your filters." /><div className="text-center"><Button variant="outline-primary" pill onClick={f.resetAll}>Reset filters</Button></div></div>
         ) : view === 'gallery' ? (
           <div className="vf-pgrid">
+            <h2 className="visually-hidden">Products</h2>
             {f.products.map((p, i) => (
               <div key={p.id} className={i % 7 === 0 ? 'is-wide' : ''}>
                 <Reveal delay={(i % 4) * 80} className="h-100"><ProductCard product={p as any} wide={i % 7 === 0} /></Reveal>

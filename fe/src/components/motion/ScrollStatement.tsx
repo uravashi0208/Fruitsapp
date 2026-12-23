@@ -9,7 +9,8 @@ export const ScrollStatement: React.FC<{ children: string; className?: string }>
   const on = useCallback((p: number) => setLit(Math.round(Math.min(1, p * 1.35) * words.length)), [words.length]);
   useScrollProgress(ref, on, { start: 0.85, end: 0.25 });
   return (
-    <p ref={ref} className={`vf-statement ${className}`} aria-label={children.replace(/\*/g, '')}>
+    <p ref={ref} className={`vf-statement ${className}`}>
+      <span className="visually-hidden">{children.replace(/\*/g, '')}</span>
       {words.map((w, i) => (
         <span key={i} aria-hidden="true" className={`vf-sw ${i < lit ? 'is-lit' : ''} ${w.includes('*') ? 'is-key' : ''}`}>{w.replace(/\*/g, '')}{' '}</span>
       ))}

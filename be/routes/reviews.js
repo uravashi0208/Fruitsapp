@@ -32,7 +32,7 @@ publicRouter.post('/', optionalAuth, asyncHandler(async (req, res) => {
   }
 
   const isGuest  = !req.user;
-  const userId   = req.user?.id    || null;
+  const userId   = req.user?.uid   || null;
   const userName = req.user?.name  || guestName || 'Guest';
 
   const review = await reviewService.createReview({

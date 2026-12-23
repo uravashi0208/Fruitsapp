@@ -386,7 +386,7 @@ const AccountPage: React.FC = () => {
 
   if (loading)
     return (
-      <main>
+      <div>
         <PageHero title="My Account" breadcrumbs={[{ label: "Account" }]} />
         <Section>
           <Container>
@@ -401,11 +401,11 @@ const AccountPage: React.FC = () => {
             </div>
           </Container>
         </Section>
-      </main>
+      </div>
     );
 
   return (
-    <main>
+    <div>
       <PageHero title="My Account" breadcrumbs={[{ label: "Account" }]} />
       <Section>
         <Container>
@@ -782,7 +782,7 @@ const AccountPage: React.FC = () => {
         </Container>
       </Section>
       <NewsletterSection />
-    </main>
+    </div>
   );
 };
 

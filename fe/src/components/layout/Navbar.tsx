@@ -59,7 +59,7 @@ export const Navbar: React.FC = () => {
           <div className="d-flex align-items-center gap-2">
             {isLoggedIn ? (
               <div className="dropdown position-relative">
-                <button className="vf-icon-box sm vf-glass fw-bold small" onClick={() => setUserOpen((v) => !v)} aria-label="Account menu">{initials(user?.name)}</button>
+                <button className="vf-icon-box sm vf-glass fw-bold small" onClick={() => setUserOpen((v) => !v)} aria-label={`${initials(user?.name)} – account menu`}>{initials(user?.name)}</button>
                 <ul className={`dropdown-menu dropdown-menu-end mt-2 ${userOpen ? 'show' : ''}`}>
                   <li className="px-3 py-2 small opacity-75">{user?.name}</li>
                   <li><Link className="dropdown-item" to="/account"><User size={14} className="me-2" />My Account</Link></li>

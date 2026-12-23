@@ -32,7 +32,7 @@ const FaqLayout = styled.div`
 /* ── Sidebar ── */
 const Sidebar = styled.aside``;
 
-const SidebarTitle = styled.h3`
+const SidebarTitle = styled.h2`
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -304,7 +304,7 @@ export const FaqPage: React.FC = () => {
   const toggle = (id: string) => setExpanded(prev => prev === id ? null : id);
 
   return (
-    <main>
+    <div>
       <PageHero
         title="Frequently Asked Questions"
         breadcrumbs={[{ label: 'FAQs' }]}
@@ -402,7 +402,7 @@ export const FaqPage: React.FC = () => {
       </FaqSection>
 
       <NewsletterSection />
-    </main>
+    </div>
   );
 };
 

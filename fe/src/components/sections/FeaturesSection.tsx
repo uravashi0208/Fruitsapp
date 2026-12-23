@@ -21,7 +21,7 @@ export const FeaturesSection: React.FC<{ features?: Feature[]; overlap?: boolean
             <div key={f.title} className={`col-6 col-lg-3 ${i > 0 ? 'border-start-lg' : ''}`} style={i > 0 ? { borderLeft: '1px solid var(--vf-border)' } : undefined}>
               <div className="d-flex align-items-center gap-3 p-3 p-lg-4 h-100">
                 <span className="vf-icon-box line">{f.icon}</span>
-                <div><h6 className="mb-0 fs-6">{f.title}</h6><small className="text-secondary">{f.desc}</small></div>
+                <div><h3 className="mb-0 fs-6">{f.title}</h3><small className="text-secondary">{f.desc}</small></div>
               </div>
             </div>
           ))}

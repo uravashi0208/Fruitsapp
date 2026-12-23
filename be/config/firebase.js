@@ -4,10 +4,14 @@ const {
   FIREBASE_CLIENT_EMAIL,
   FIREBASE_PRIVATE_KEY,
   FIREBASE_STORAGE_BUCKET,
+  USING_EMULATOR,
 } = require("./env");
 const { normalizePrivateKey } = require("./privateKey");
 
-if (!admin.apps.length) {
+if (!admin.apps.length && USING_EMULATOR) {
+  // Demo mode: talk to the Firestore emulator (FIRESTORE_EMULATOR_HOST) — no credentials required.
+  admin.initializeApp({ projectId: FIREBASE_PROJECT_ID });
+} else if (!admin.apps.length) {
   admin.initializeApp({
     credential: admin.credential.cert({
       projectId: FIREBASE_PROJECT_ID,

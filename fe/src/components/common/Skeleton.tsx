@@ -5,5 +5,5 @@ export const Skeleton: React.FC<{ w?: string; h?: string | number; className?: s
 );
 
 export const PageLoader: React.FC = () => (
-  <div className="vf-min-vh-60 d-flex align-items-center justify-content-center"><div className="vf-spinner" /></div>
+  <div className="vf-min-vh-100 d-flex align-items-center justify-content-center"><div className="vf-spinner" /></div>
 );

@@ -26,7 +26,7 @@ const BlogPage: React.FC = () => {
 
   return (
     <div>
-      <section className="vf-dark position-relative overflow-hidden" style={{ paddingTop: '10rem', paddingBottom: '3rem', background: 'var(--vf-grad-night)' }}>
+      <section className="vf-dark position-relative overflow-hidden" style={{ paddingTop: '10rem', paddingBottom: '3rem', background: 'var(--vf-night) var(--vf-grad-night)' }}>
         <Fx glow grain />
         <div className="container position-relative" style={{ zIndex: 2 }}>
           <span className="vf-eyebrow vf-rise">Stories · Recipes · Farm notes</span>

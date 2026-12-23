@@ -1,0 +1,331 @@
+[
+ {
+  "name": "Home",
+  "url": "/",
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "count": 1,
+    "help": "ARIA role should be appropriate for the element",
+    "sample": "aside :: Fix any of the following: |   ARIA role status is not allowed for given element"
+   },
+   {
+    "id": "aria-prohibited-attr",
+    "impact": "serious",
+    "count": 2,
+    "help": "Elements must only use permitted ARIA attributes",
+    "sample": ".vf-statement :: Fix all of the following: |   aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 25,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".vf-sw[aria-hidden=\"true\"]:nth-child(1) :: Fix any of the following: |   Element has insufficient color contrast of 1.37 (foreground color: #cdccc0, background color: #f1ede0, font size: 48.0pt (64px), font weight: normal). Expected contrast ratio of 3:1"
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "count": 3,
+    "help": "Heading levels should only increase by one",
+    "sample": ".is-wide > .vf-reveal.h-100 > article > .vf-pcard-body > .min-w-0 > .vf-clamp-2 :: Fix any of the following: |   Heading order invalid"
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must have their visible text as part of their accessible name",
+    "sample": ".fw-bold :: Fix any of the following: |   Text inside the element is not included in the accessible name"
+   }
+  ],
+  "passes": 42
+ },
+ {
+  "name": "Shop",
+  "url": "/shop",
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "count": 1,
+    "help": "ARIA role should be appropriate for the element",
+    "sample": "aside :: Fix any of the following: |   ARIA role status is not allowed for given element"
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 6,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".navbar-brand :: Fix any of the following: |   Element has insufficient color contrast of 1.18 (foreground color: #ffffff, background color: #f0ecdf, font size: 18.6pt (24.8px), font weight: bold). Expected contrast ratio of 3:1"
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Heading levels should only increase by one",
+    "sample": ".is-wide:nth-child(1) > .is-in.vf-reveal.h-100 > article > .vf-pcard-body > .min-w-0 > .vf-clamp-2 :: Fix any of the following: |   Heading order invalid"
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must have their visible text as part of their accessible name",
+    "sample": ".fw-bold :: Fix any of the following: |   Text inside the element is not included in the accessible name"
+   }
+  ],
+  "passes": 45
+ },
+ {
+  "name": "Product",
+  "url": "/product/red-apple",
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "count": 1,
+    "help": "ARIA role should be appropriate for the element",
+    "sample": "aside :: Fix any of the following: |   ARIA role status is not allowed for given element"
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 6,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".navbar-brand :: Fix any of the following: |   Element has insufficient color contrast of 1.19 (foreground color: #ffffff, background color: #efebde, font size: 18.6pt (24.8px), font weight: bold). Expected contrast ratio of 3:1"
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Heading levels should only increase by one",
+    "sample": ".is-wide:nth-child(1) > .is-in.vf-reveal.h-100 > article > .vf-pcard-body > .min-w-0 > .vf-clamp-2 :: Fix any of the following: |   Heading order invalid"
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must have their visible text as part of their accessible name",
+    "sample": ".fw-bold :: Fix any of the following: |   Text inside the element is not included in the accessible name"
+   }
+  ],
+  "passes": 45
+ },
+ {
+  "name": "Cart",
+  "url": "/cart",
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "count": 1,
+    "help": "ARIA role should be appropriate for the element",
+    "sample": ".vf-toast-stack :: Fix any of the following: |   ARIA role status is not allowed for given element"
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 7,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".navbar-brand :: Fix any of the following: |   Element has insufficient color contrast of 1.17 (foreground color: #ffffff, background color: #f1ede0, font size: 18.6pt (24.8px), font weight: bold). Expected contrast ratio of 3:1"
+   },
+   {
+    "id": "definition-list",
+    "impact": "serious",
+    "count": 1,
+    "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+    "sample": "dl :: Fix all of the following: |   dl element has direct children that are not allowed: small"
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "count": 2,
+    "help": "Heading levels should only increase by one",
+    "sample": ".col-12 > div > h6 :: Fix any of the following: |   Heading order invalid"
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must have their visible text as part of their accessible name",
+    "sample": "button[aria-label=\"Account menu\"] :: Fix any of the following: |   Text inside the element is not included in the accessible name"
+   }
+  ],
+  "passes": 42
+ },
+ {
+  "name": "Checkout",
+  "url": "/checkout",
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "count": 1,
+    "help": "ARIA role should be appropriate for the element",
+    "sample": ".vf-toast-stack :: Fix any of the following: |   ARIA role status is not allowed for given element"
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": "#co-method-panel > div:nth-child(3) > p:nth-child(2) :: Fix any of the following: |   Element has insufficient color contrast of 2.18 (foreground color: #aaaaaa, background color: #faf8f1, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Heading levels should only increase by one",
+    "sample": ".col-6.col-lg-2:nth-child(2) > div > h6 :: Fix any of the following: |   Heading order invalid"
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must have their visible text as part of their accessible name",
+    "sample": ".fw-bold :: Fix any of the following: |   Text inside the element is not included in the accessible name"
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Main landmark should not be contained in another landmark",
+    "sample": ".vf-page > main :: Fix any of the following: |   The main landmark is contained in another landmark."
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Document should not have more than one main landmark",
+    "sample": ".vf-store > main :: Fix any of the following: |   Document has more than one main landmark"
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "sample": ".vf-store > main :: Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+   }
+  ],
+  "passes": 47
+ },
+ {
+  "name": "Contact",
+  "url": "/contact",
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "count": 1,
+    "help": "ARIA role should be appropriate for the element",
+    "sample": "aside :: Fix any of the following: |   ARIA role status is not allowed for given element"
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".vf-reveal.is-in > .mb-4 :: Fix any of the following: |   Element has insufficient color contrast of 4.42 (foreground color: #5a6a60, background color: #e7e2d2, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "count": 2,
+    "help": "Heading levels should only increase by one",
+    "sample": ".vf-lift.p-3.flex-row:nth-child(1) > div > h6 :: Fix any of the following: |   Heading order invalid"
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must have their visible text as part of their accessible name",
+    "sample": ".fw-bold :: Fix any of the following: |   Text inside the element is not included in the accessible name"
+   }
+  ],
+  "passes": 39
+ },
+ {
+  "name": "FAQ",
+  "url": "/faq",
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "count": 1,
+    "help": "ARIA role should be appropriate for the element",
+    "sample": ".vf-toast-stack :: Fix any of the following: |   ARIA role status is not allowed for given element"
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "count": 2,
+    "help": "Heading levels should only increase by one",
+    "sample": ".sc-knuQbX :: Fix any of the following: |   Heading order invalid"
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must have their visible text as part of their accessible name",
+    "sample": ".fw-bold :: Fix any of the following: |   Text inside the element is not included in the accessible name"
+   },
+   {
+    "id": "landmark-main-is-top-level",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Main landmark should not be contained in another landmark",
+    "sample": ".vf-page > main :: Fix any of the following: |   The main landmark is contained in another landmark."
+   },
+   {
+    "id": "landmark-no-duplicate-main",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Document should not have more than one main landmark",
+    "sample": ".flex-grow-1 :: Fix any of the following: |   Document has more than one main landmark"
+   },
+   {
+    "id": "landmark-unique",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+    "sample": ".flex-grow-1 :: Fix any of the following: |   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+   }
+  ],
+  "passes": 38
+ },
+ {
+  "name": "Blog",
+  "url": "/blog",
+  "violations": [
+   {
+    "id": "aria-allowed-role",
+    "impact": "minor",
+    "count": 1,
+    "help": "ARIA role should be appropriate for the element",
+    "sample": "aside :: Fix any of the following: |   ARIA role status is not allowed for given element"
+   },
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 6,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".navbar-brand :: Fix any of the following: |   Element has insufficient color contrast of 1.24 (foreground color: #ffffff, background color: #eae6da, font size: 18.6pt (24.8px), font weight: bold). Expected contrast ratio of 3:1"
+   },
+   {
+    "id": "heading-order",
+    "impact": "moderate",
+    "count": 1,
+    "help": "Heading levels should only increase by one",
+    "sample": ".col-6.col-lg-2:nth-child(2) > div > h6 :: Fix any of the following: |   Heading order invalid"
+   },
+   {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "count": 1,
+    "help": "Elements must have their visible text as part of their accessible name",
+    "sample": ".fw-bold :: Fix any of the following: |   Text inside the element is not included in the accessible name"
+   }
+  ],
+  "passes": 39
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "name": "Home",
+  "url": "/",
+  "violations": [],
+  "passes": 44
+ },
+ {
+  "name": "Shop",
+  "url": "/shop",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 6,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".navbar-brand :: Fix any of the following: |   Element has insufficient color contrast of 1.17 (foreground color: #ffffff, background color: #f1ede0, font size: 18.6pt (24.8px), font weight: bold). Expected contrast ratio of 3:1"
+   }
+  ],
+  "passes": 45
+ },
+ {
+  "name": "Product",
+  "url": "/product/red-apple",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 6,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".navbar-brand :: Fix any of the following: |   Element has insufficient color contrast of 1.17 (foreground color: #ffffff, background color: #f1ede0, font size: 18.6pt (24.8px), font weight: bold). Expected contrast ratio of 3:1"
+   }
+  ],
+  "passes": 45
+ },
+ {
+  "name": "Cart",
+  "url": "/cart",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 7,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".navbar-brand :: Fix any of the following: |   Element has insufficient color contrast of 1.17 (foreground color: #ffffff, background color: #f1ede0, font size: 18.6pt (24.8px), font weight: bold). Expected contrast ratio of 3:1"
+   }
+  ],
+  "passes": 44
+ },
+ {
+  "name": "Checkout",
+  "url": "/checkout",
+  "violations": [],
+  "passes": 48
+ },
+ {
+  "name": "Contact",
+  "url": "/contact",
+  "violations": [],
+  "passes": 40
+ },
+ {
+  "name": "FAQ",
+  "url": "/faq",
+  "violations": [],
+  "passes": 40
+ },
+ {
+  "name": "Blog",
+  "url": "/blog",
+  "violations": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "count": 6,
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "sample": ".navbar-brand :: Fix any of the following: |   Element has insufficient color contrast of 1.17 (foreground color: #ffffff, background color: #f1ede0, font size: 18.6pt (24.8px), font weight: bold). Expected contrast ratio of 3:1"
+   }
+  ],
+  "passes": 40
+ }
+]

@@ -33,7 +33,7 @@ export const ProductCard: React.FC<{ product: Product; wide?: boolean }> = ({ pr
       <div className="vf-pcard-body">
         <div className="min-w-0">
           <span className="vf-mono">{product.category}</span>
-          <h6 className="vf-clamp-2"><Link to={`/product/${product.id}`} className="text-reset text-decoration-none">{product.name}</Link></h6>
+          <h3 className="vf-clamp-2"><Link to={`/product/${product.id}`} className="text-reset text-decoration-none">{product.name}</Link></h3>
           <div className="d-flex align-items-baseline gap-2 mt-2">
             <span className="vf-price">{formatMoney(product.price)}</span>
             {product.originalPrice ? <del>{formatMoney(product.originalPrice)}</del> : null}

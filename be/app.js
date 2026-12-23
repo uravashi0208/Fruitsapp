@@ -264,6 +264,17 @@ app.use("/api/admin/coupons", couponAdmin);
 app.use("/api/admin/notifications", notificationsRouter);
 app.use("/api/admin", reviewAdmin);
 
+// ── API docs (Swagger UI) — generated from the live routes, so it can't go stale ──────────
+if (process.env.NODE_ENV !== 'production' || process.env.ENABLE_DOCS === 'true') {
+  const swaggerUi = require("swagger-ui-express");
+  const { buildSpec } = require("./docs/openapi");
+  let spec;
+  const getSpec = () => (spec ||= buildSpec(app));
+  app.get("/api/docs.json", (req, res) => res.json(getSpec()));
+  app.use("/api/docs", swaggerUi.serve, (req, res, next) =>
+    swaggerUi.setup(getSpec(), { customSiteTitle: "Vegefoods API", swaggerOptions: { persistAuthorization: true } })(req, res, next));
+}
+
 // ── Error handling ────────────────────────────────────────────────────────────
 app.use(notFoundHandler);
 app.use(errorHandler);

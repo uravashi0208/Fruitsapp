@@ -18,7 +18,7 @@ export const ProcessSection: React.FC = () => (
             <div className="h-100 pt-4" style={{ borderTop: '1px solid var(--vf-border)' }}>
               <div className="vf-step-num mb-4">0{i + 1}</div>
               <span className="vf-icon-box line mb-4">{s.icon}</span>
-              <h4 className="mb-2">{s.title}</h4>
+              <h3 className="mb-2 h4">{s.title}</h3>
               <p className="text-secondary mb-0">{s.text}</p>
             </div>
           </Reveal>

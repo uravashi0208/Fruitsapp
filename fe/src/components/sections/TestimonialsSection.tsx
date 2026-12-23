@@ -37,9 +37,9 @@ export const TestimonialsSection: React.FC<{ count?: number }> = ({ count = 3 })
           <div className="col-lg-4">
             <div className="d-grid gap-2">
               {items.map((t, k) => (
-                <button key={t.id} onClick={() => setI(k)} className={`d-flex align-items-center gap-3 p-3 text-start text-white border rounded-4 ${k === i ? '' : 'opacity-50'}`}
+                <button key={t.id} onClick={() => setI(k)} className={`d-flex align-items-center gap-3 p-3 text-start text-white border rounded-4 `}
                         style={{ background: k === i ? 'rgba(200,242,90,.1)' : 'transparent', borderColor: k === i ? 'var(--vf-lime)' : 'var(--vf-border)', transition: 'all .5s var(--vf-ease)' }}>
-                  <img src={resolveImage(t.avatar, '/images/person_1.jpg')} alt="" className="rounded-circle" width={44} height={44} style={{ objectFit: 'cover' }} />
+                  <img src={resolveImage(t.avatar, '/images/person_1.jpg')} alt="" className={`rounded-circle ${k === i ? '' : 'opacity-50'}`} width={44} height={44} style={{ objectFit: 'cover' }} />
                   <span><b className="d-block">{t.name}</b><small className="text-secondary">{t.position}</small></span>
                 </button>
               ))}

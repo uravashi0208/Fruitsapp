@@ -9,7 +9,7 @@ const HELP = [['/shipping', 'Shipping'], ['/returns', 'Returns'], ['/terms', 'Te
 
 const Col: React.FC<{ title: string; items: string[][] }> = ({ title, items }) => (
   <div>
-    <h6 className="vf-mono text-white-50 mb-3">{title}</h6>
+    <p className="vf-mono text-white-50 mb-3">{title}</p>
     <ul className="list-unstyled d-grid gap-2 mb-0">
       {items.map(([to, label]) => <li key={to}><Link to={to} className="text-reset opacity-75 text-decoration-none vf-footer-link small">{label}</Link></li>)}
     </ul>
@@ -40,7 +40,7 @@ export const Footer: React.FC = () => {
           <div className="col-6 col-lg-2"><Col title="Menu" items={MENU} /></div>
           <div className="col-6 col-lg-2"><Col title="Help" items={HELP} /></div>
           <div className="col-lg-4">
-            <h6 className="vf-mono text-white-50 mb-3">Visit & call</h6>
+            <p className="vf-mono text-white-50 mb-3">Visit & call</p>
             <ul className="list-unstyled d-grid gap-2 mb-3 small opacity-75">
               <li className="d-flex gap-2"><MapPin size={15} className="mt-1 flex-shrink-0" style={{ color: 'var(--vf-lime)' }} />{s.address || '203 Fake St. Mountain View, San Francisco, USA'}</li>
               <li className="d-flex gap-2"><Phone size={15} className="mt-1 flex-shrink-0" style={{ color: 'var(--vf-lime)' }} /><a href={`tel:${(s.phone || '+23923929210').replace(/\s/g, '')}`} className="text-reset text-decoration-none">{s.phone || '+2 392 3929 210'}</a></li>

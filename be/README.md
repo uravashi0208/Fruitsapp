@@ -8,7 +8,10 @@ cp .env.example .env     # fill in the variables (see the root README for the ta
 npm install
 npm run dev              # nodemon, http://localhost:4000
 npm start                # production
-npm test                 # node:test suites (no extra dependencies)
+npm test                 # node:test + Supertest, on an in-memory Firestore (no credentials)
+npm run demo             # API on :4000 with seed data, no Firebase needed
+npm run seed             # seed a running Firestore emulator (FIRESTORE_EMULATOR_HOST)
+npm run docs:export      # write docs/openapi.json
 ```
 Required at start-up: `JWT_SECRET`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` — the app fails fast if they are missing.
 `FIREBASE_PRIVATE_KEY` must be in double quotes (or one line with `\n`).

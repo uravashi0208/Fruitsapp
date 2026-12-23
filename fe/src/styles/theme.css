@@ -29,7 +29,7 @@
   --vf-surface:   var(--vf-paper);
   --vf-surface-2: #e7e2d2;
   --vf-text:      #0e2018;
-  --vf-muted:     #5a6a60;
+  --vf-muted:     #536359;
   --vf-border:    rgba(14,32,24,.13);
   --vf-accent:    #2f6a1c;          /* readable green on cream */
   --vf-on-accent: var(--vf-ink);

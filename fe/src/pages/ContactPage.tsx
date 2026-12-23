@@ -56,7 +56,7 @@ const ContactPage: React.FC = () => {
                 {info.map((i) => (
                   <li key={i.title} className="card vf-lift p-3 flex-row align-items-center gap-3">
                     <IconBox tone="brand">{i.icon}</IconBox>
-                    <div><h6 className="mb-0">{i.title}</h6><small className="text-secondary">{i.text}</small></div>
+                    <div><h2 className="h6 mb-0">{i.title}</h2><small className="text-secondary">{i.text}</small></div>
                   </li>
                 ))}
               </ul>
@@ -71,7 +71,7 @@ const ContactPage: React.FC = () => {
                 {sent ? (
                   <div className="text-center py-4">
                     <span className="vf-icon-box lg brand mb-3"><CheckCircle size={30} /></span>
-                    <h4>Message Sent!</h4>
+                    <h2 className="h4">Message Sent!</h2>
                     <p className="text-secondary mb-1">Thank you for reaching out. We'll reply within 24 hours.</p>
                     <small className="text-secondary d-block">A confirmation email has been sent to your inbox.</small>
                     <Button variant="outline-primary" pill size="sm" className="mt-3" onClick={() => setSent(false)}>Send another message</Button>

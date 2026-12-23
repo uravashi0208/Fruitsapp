@@ -262,7 +262,7 @@ const MyOrdersPage: React.FC = () => {
   };
 
   return (
-    <main>
+    <div>
       <PageHero
         title="Track My Orders"
         breadcrumbs={[{ label: "My Orders" }]}
@@ -448,7 +448,7 @@ const MyOrdersPage: React.FC = () => {
         </Container>
       </Section>
       <NewsletterSection />
-    </main>
+    </div>
   );
 };
 

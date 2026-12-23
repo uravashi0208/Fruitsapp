@@ -18,7 +18,7 @@ export const CartRow: React.FC<Props> = ({ item, onQty, onRemove }) => {
         <div className="col-12 col-md-5 d-flex align-items-center gap-3">
           <img src={resolveImage(item.image)} alt={item.name} width={72} height={72} className="vf-rounded" style={{ objectFit: 'cover', filter: inStock ? 'none' : 'grayscale(.6)' }} />
           <div>
-            <h6 className="mb-0">{item.name}</h6>
+            <h2 className="h6 mb-0">{item.name}</h2>
             <small className="text-secondary text-capitalize">{item.category}</small>
             {!inStock && <span className="badge text-bg-danger d-flex align-items-center gap-1 mt-1"><AlertTriangle size={10} />Out of stock</span>}
             {low && <small className="d-flex align-items-center gap-1 text-warning"><AlertTriangle size={11} />Only {max} left</small>}

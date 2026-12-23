@@ -52,14 +52,14 @@ const CartPage: React.FC = () => {
 
           <aside className="col-lg-4">
             <div className="card p-4 vf-sticky-top-nav">
-              <h5 className="mb-3">Order Summary</h5>
+              <h2 className="h5 mb-3">Order Summary</h2>
               <dl className="mb-0">
                 <div className="d-flex justify-content-between"><dt className="fw-normal">Subtotal ({availableCount} items)</dt><dd>{formatMoney(subtotal)}</dd></div>
                 <div className="d-flex justify-content-between"><dt className="fw-normal">Shipping</dt><dd className={shipping === 0 ? 'vf-accent' : ''}>{shipping === 0 ? 'Free' : formatMoney(shipping)}</dd></div>
-                {shipping > 0 && <small className="text-secondary d-block mb-2">Add {formatMoney(FREE_SHIPPING_FROM - subtotal)} more for free shipping</small>}
                 {coupon && <div className="d-flex justify-content-between vf-accent"><dt className="fw-normal">Coupon ({coupon.code})</dt><dd>−{formatMoney(coupon.discount)}</dd></div>}
                 <div className="d-flex justify-content-between fs-5 fw-bold border-top pt-3 mt-2"><dt>Total</dt><dd className="mb-0 vf-price">{formatMoney(grandTotal)}</dd></div>
               </dl>
+              {shipping > 0 && <small className="text-secondary d-block my-2">Add {formatMoney(FREE_SHIPPING_FROM - subtotal)} more for free shipping</small>}
 
               <p className="small text-secondary mt-3 mb-2">Have a coupon?</p>
               <CouponBox subtotal={subtotal} applied={coupon} onChange={setCoupon} />

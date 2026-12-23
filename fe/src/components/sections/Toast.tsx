@@ -21,7 +21,7 @@ export const ToastManager: React.FC = () => {
   }, [toasts, dispatch]);
 
   return (
-    <aside className="vf-toast-stack" role="status" aria-live="polite">
+    <div className="vf-toast-stack" role="status" aria-live="polite">
       {toasts.map((t) => (
         <div key={t.id} className={`vf-toast toast show align-items-center border-0 ${TONES[t.type].cls}`}>
           <div className="d-flex align-items-center gap-2 p-3">
@@ -31,6 +31,6 @@ export const ToastManager: React.FC = () => {
           </div>
         </div>
       ))}
-    </aside>
+    </div>
   );
 };
