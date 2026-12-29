@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../../config/adminPath';
 /**
  * src/admin/pages/ProductDetailPage.tsx
  * Admin: product detail view — product info + paginated reviews.
@@ -293,7 +294,7 @@ export const AdminProductDetailPage: React.FC = () => {
   /* ── Loading state ── */
   if (prodLoading) return (
     <PageWrap>
-      <BackBtn onClick={() => navigate('/admin/products')}><ArrowLeft size={16} /> Back to Products</BackBtn>
+      <BackBtn onClick={() => navigate(`${ADMIN_PATH}/products`)}><ArrowLeft size={16} /> Back to Products</BackBtn>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {[1,2,3,4].map(i => <SkeletonRow key={i} />)}
       </div>
@@ -302,7 +303,7 @@ export const AdminProductDetailPage: React.FC = () => {
 
   if (!product) return (
     <PageWrap>
-      <BackBtn onClick={() => navigate('/admin/products')}><ArrowLeft size={16} /> Back to Products</BackBtn>
+      <BackBtn onClick={() => navigate(`${ADMIN_PATH}/products`)}><ArrowLeft size={16} /> Back to Products</BackBtn>
       <EmptyState>
         <Package size={40} style={{ margin: '0 auto 12px', display: 'block', opacity: 0.3 }} />
         <div>Product not found.</div>
@@ -318,7 +319,7 @@ export const AdminProductDetailPage: React.FC = () => {
   return (
     <PageWrap>
       {/* Back */}
-      <BackBtn onClick={() => navigate('/admin/products')}>
+      <BackBtn onClick={() => navigate(`${ADMIN_PATH}/products`)}>
         <ArrowLeft size={16} /> Back to Products
       </BackBtn>
 

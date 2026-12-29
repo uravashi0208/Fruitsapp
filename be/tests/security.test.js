@@ -77,7 +77,7 @@ test.describe('Stripe webhook', () => {
     });
     return res.body.data.id;
   };
-  const succeeded = (orderId, id = 'evt_1') => ({ id, type: 'payment_intent.succeeded', data: { object: { id: 'pi_1', metadata: { orderId } } } });
+  const succeeded = (orderId, id = 'evt_1') => ({ id, type: 'payment_intent.succeeded', data: { object: { id: `pi_${orderId}`, amount: 100000, metadata: { orderId } } } });
 
   test('rejects a bad signature with 400 and changes nothing', async () => {
     const orderId = await pendingOrder();
@@ -95,6 +95,22 @@ test.describe('Stripe webhook', () => {
     assert.equal(o.paymentStatus, 'paid');
     assert.equal(o.paid, true);
     assert.equal(fake.dump('products').p1.stock, 3);
+  });
+
+  test('an underpayment does not mark the order paid', async () => {
+    const orderId = await pendingOrder();
+    const event = succeeded(orderId, 'evt_low');
+    event.data.object.amount = 1;
+    await sendEvent(event);
+    assert.equal(fake.dump('orders')[orderId].paymentStatus, 'pending');
+  });
+
+  test('the amount the checkout really charges (subtotal + shipping) is accepted', async () => {
+    const orderId = await pendingOrder();
+    const event = succeeded(orderId, 'evt_exact');
+    event.data.object.amount = 2999;
+    await sendEvent(event);
+    assert.equal(fake.dump('orders')[orderId].paymentStatus, 'paid');
   });
 
   test('a replayed event id is acknowledged but not processed twice', async () => {

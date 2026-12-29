@@ -85,6 +85,8 @@ const cors = require("cors");
 const path = require("path");
 
 const { CLIENT_URL, CORS_ORIGINS, CORS_ORIGIN_PATTERNS } = require("./config/env");
+const { audit, listAudit } = require("./middleware/audit");
+const { authenticate, requireAdmin } = require("./middleware/auth");
 const { globalRateLimiter } = require("./middleware/rateLimiter");
 const { requestLogger, metrics, snapshot } = require("./middleware/observability");
 const { localizeResponses } = require("./utils/localize");
@@ -180,7 +182,7 @@ app.use(
     origin: [...CORS_ORIGINS, CLIENT_URL, ...CORS_ORIGIN_PATTERNS].filter(Boolean),
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
   }),
 );
 
@@ -195,7 +197,11 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 // ── Rate limiting ─────────────────────────────────────────────────────────────
 app.use(globalRateLimiter);
+app.use('/api/admin', audit);
 app.use(localizeResponses); // translated DB content for public GETs (?lang=de|pl)
+
+app.use("/api/automation", require("./routes/automation"));
+app.get("/api/admin/audit-logs", authenticate, requireAdmin, listAudit);
 
 // ── Health check ──────────────────────────────────────────────────────────────
 app.get("/health", (req, res) =>

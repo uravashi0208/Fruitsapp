@@ -1,3 +1,5 @@
+import { adminAuthApi } from '../../api/admin';
+import { ADMIN_PATH } from '../../config/adminPath';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Dropdown } from '../theme-components/ui/dropdown/Dropdown';
@@ -10,10 +12,10 @@ const UserDropdown: React.FC = () => {
   const dispatch = useAdminDispatch();
   const user = useAdminSelector((s) => s.adminAuth.user);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await adminAuthApi.logout();
     dispatch(logout());
-    sessionStorage.removeItem('vf_access_token');
-    navigate('/admin/login');
+    navigate(`${ADMIN_PATH}/login`);
     setIsOpen(false);
   };
 
@@ -112,7 +114,7 @@ const UserDropdown: React.FC = () => {
 
           <DropdownItem
             tag="a"
-            to="/admin/profile"
+            to={`${ADMIN_PATH}/profile`}
             onItemClick={() => setIsOpen(false)}
             className=""
           >

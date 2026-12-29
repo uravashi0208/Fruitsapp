@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../../config/adminPath';
 import React, { useEffect, useRef } from 'react';
 import { useSidebar } from '../context/SidebarContext';
 import { useLocation } from 'react-router-dom';
@@ -5,15 +6,15 @@ import NotificationDropdown from './NotificationDropdown';
 import UserDropdown from './UserDropdown';
 
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
-  '/admin':          { title: 'Dashboard',    subtitle: 'Welcome back, Admin' },
-  '/admin/products': { title: 'Products',     subtitle: 'Manage your product catalog' },
-  '/admin/orders':   { title: 'Orders',       subtitle: 'View and manage customer orders' },
-  '/admin/users':    { title: 'Users',        subtitle: 'Manage user accounts and roles' },
-  '/admin/cards':    { title: 'Card Details', subtitle: 'Customer payment methods' },
-  '/admin/blogs':    { title: 'Blog',         subtitle: 'Create and manage blog content' },
-  '/admin/contacts': { title: 'Contacts',     subtitle: 'Customer inquiries and messages' },
-  '/admin/wishlist': { title: 'Wishlists',    subtitle: 'Products saved by users' },
-  '/admin/settings': { title: 'Project Settings', subtitle: 'Application configuration and preferences' },
+  [`${ADMIN_PATH}`]:          { title: 'Dashboard',    subtitle: 'Welcome back, Admin' },
+  [`${ADMIN_PATH}/products`]: { title: 'Products',     subtitle: 'Manage your product catalog' },
+  [`${ADMIN_PATH}/orders`]:   { title: 'Orders',       subtitle: 'View and manage customer orders' },
+  [`${ADMIN_PATH}/users`]:    { title: 'Users',        subtitle: 'Manage user accounts and roles' },
+  [`${ADMIN_PATH}/cards`]:    { title: 'Card Details', subtitle: 'Customer payment methods' },
+  [`${ADMIN_PATH}/blogs`]:    { title: 'Blog',         subtitle: 'Create and manage blog content' },
+  [`${ADMIN_PATH}/contacts`]: { title: 'Contacts',     subtitle: 'Customer inquiries and messages' },
+  [`${ADMIN_PATH}/wishlist`]: { title: 'Wishlists',    subtitle: 'Products saved by users' },
+  [`${ADMIN_PATH}/settings`]: { title: 'Project Settings', subtitle: 'Application configuration and preferences' },
 };
 
 const AppHeader: React.FC = () => {

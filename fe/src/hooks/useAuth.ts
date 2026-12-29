@@ -60,7 +60,7 @@ export function useAuthState(): AuthContextValue {
   }, []);
 
   const logout = useCallback(() => {
-    clearTokens();
+    api.post('/api/auth/logout').catch(() => {}).finally(clearTokens); // revoke on the server
     setUser(null);
   }, []);
 

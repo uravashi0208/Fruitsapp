@@ -131,11 +131,7 @@ router.post(
         if (orderId) {
           try {
             // 1. Update payment status
-            await orderService.updatePaymentStatus(orderId, {
-              paymentStatus: 'paid',
-              transactionId: intent.id,
-              note: 'Stripe payment confirmed via webhook',
-            });
+            await require('../services/paymentVerify').markPaid(orderId, intent.amount / 100, intent.id, 'Stripe webhook');
 
             // 2. Enrich order with card details from the PM
             const pmId = typeof intent.payment_method === 'string'

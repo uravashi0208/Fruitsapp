@@ -33,6 +33,8 @@ publicRouter.get('/:code', asyncHandler(async (req, res) => {
 publicRouter.post('/webhook/:carrier', asyncHandler(async (req, res) => {
   // Validate shared secret (set CARRIER_WEBHOOK_SECRET in .env)
   const secret = process.env.CARRIER_WEBHOOK_SECRET;
+  if (!secret && process.env.NODE_ENV === 'production')
+    return res.status(503).json({ success: false, message: 'Webhook not configured.' });
   if (secret) {
     const incoming = req.headers['x-webhook-secret'] || req.headers['x-carrier-secret'];
     if (incoming !== secret) {

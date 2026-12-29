@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../../config/adminPath';
 /**
  * src/admin/pages/OrderDetailPage.tsx
  * Admin: full order detail view — order summary, status pipeline, tracking timeline.
@@ -787,7 +788,7 @@ export const OrderDetailPage: React.FC = () => {
     <Page>
       {/* Header */}
       <Header>
-        <BackBtn onClick={() => navigate("/admin/orders")}>
+        <BackBtn onClick={() => navigate(`${ADMIN_PATH}/orders`)}>
           ← Back to Orders
         </BackBtn>
         <TitleBlock>

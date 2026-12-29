@@ -299,10 +299,10 @@ export const adminAuthApi = {
     return res;
   },
 
-  login: async (email: string, password: string) => {
+  login: async (email: string, password: string, otp = "") => {
     const res = await api.post<
       Ok<{ accessToken: string; refreshToken: string; user: AdminUser }>
-    >("/api/admin/auth/login", { email, password }, { noAuth: true });
+    >("/api/admin/auth/login", { email, password, otp }, { noAuth: true });
     if (res.success) setTokens(res.data.accessToken, res.data.refreshToken);
     return res;
   },
@@ -311,6 +311,9 @@ export const adminAuthApi = {
     await api.post("/api/admin/auth/logout").catch(() => {});
     clearTokens();
   },
+
+  twoFactor: (step: "setup" | "enable" | "disable", body: { password?: string; otp?: string }) =>
+    api.post<Ok<{ secret: string; uri: string }>>(`/api/admin/auth/2fa/${step}`, body),
 
   getMe: () => api.get<Ok<AdminUser>>("/api/admin/auth/me"),
   updateProfile: (

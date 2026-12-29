@@ -25,8 +25,10 @@ inject('../../utils/mailer', { sendMail: async () => {}, buildEmailTemplate: () 
 const app = require('../../app');
 const { signAccessToken } = require('../../utils/jwt');
 
-const tokenFor = (role = 'user', uid = `${role}-1`, collection = role === 'user' ? 'users' : 'admins') =>
-  signAccessToken({ uid, email: `${uid}@example.com`, role, collection });
+const tokenFor = (role = 'user', uid = `${role}-1`, collection = role === 'user' ? 'users' : 'admins') => {
+  fake.seed(collection, uid, { uid, role, status: 'active' });
+  return signAccessToken({ uid, email: `${uid}@example.com`, role, collection });
+};
 const bearer = (role, uid) => ({ Authorization: `Bearer ${tokenFor(role, uid)}` });
 
 module.exports = { app, fake, tokenFor, bearer };

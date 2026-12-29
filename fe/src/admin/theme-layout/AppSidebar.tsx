@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../../config/adminPath';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useSidebar } from '../context/SidebarContext';
@@ -43,26 +44,26 @@ const SliderNavIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 );
 
 const navItems: NavItem[] = [
-  { icon: <GridIcon />, name: 'Dashboard', path: '/admin' },
+  { icon: <GridIcon />, name: 'Dashboard', path: `${ADMIN_PATH}` },
   {
     icon: <BoxCubeIcon />,
     name: 'Products',
     subItems: [
-      { name: 'Products List',       path: '/admin/products' },
-      { name: 'Products Categories', path: '/admin/categories' },
+      { name: 'Products List',       path: `${ADMIN_PATH}/products` },
+      { name: 'Products Categories', path: `${ADMIN_PATH}/categories` },
     ],
   },
-  { icon: <SliderNavIcon />,      name: 'Sliders',       path: '/admin/sliders' },
-  { icon: <TableIcon />,          name: 'Orders',        path: '/admin/orders' },
-  { icon: <UserCircleIcon />,     name: 'Users',         path: '/admin/users' },
-  { icon: <ListIcon />,           name: 'Blogs',         path: '/admin/blogs' },
-  { icon: <TestimonialNavIcon />, name: 'Testimonials',  path: '/admin/testimonials' },
-  { icon: <EnvelopeIcon />,       name: 'Newsletter',    path: '/admin/newsletter' },
-  { icon: <PageIcon />,           name: 'Contacts',      path: '/admin/contacts' },
-  { icon: <HelpCircle />,         name: 'FAQs',          path: '/admin/FAQs' },
-  { icon: <CalenderIcon />,       name: 'Calendar',      path: '/admin/calendar' },
-  { icon: <Ticket />,       name: 'Coupons',      path: '/admin/coupons' },
-  { icon: <Star />,       name: 'Reviews',      path: '/admin/reviews' }
+  { icon: <SliderNavIcon />,      name: 'Sliders',       path: `${ADMIN_PATH}/sliders` },
+  { icon: <TableIcon />,          name: 'Orders',        path: `${ADMIN_PATH}/orders` },
+  { icon: <UserCircleIcon />,     name: 'Users',         path: `${ADMIN_PATH}/users` },
+  { icon: <ListIcon />,           name: 'Blogs',         path: `${ADMIN_PATH}/blogs` },
+  { icon: <TestimonialNavIcon />, name: 'Testimonials',  path: `${ADMIN_PATH}/testimonials` },
+  { icon: <EnvelopeIcon />,       name: 'Newsletter',    path: `${ADMIN_PATH}/newsletter` },
+  { icon: <PageIcon />,           name: 'Contacts',      path: `${ADMIN_PATH}/contacts` },
+  { icon: <HelpCircle />,         name: 'FAQs',          path: `${ADMIN_PATH}/FAQs` },
+  { icon: <CalenderIcon />,       name: 'Calendar',      path: `${ADMIN_PATH}/calendar` },
+  { icon: <Ticket />,       name: 'Coupons',      path: `${ADMIN_PATH}/coupons` },
+  { icon: <Star />,       name: 'Reviews',      path: `${ADMIN_PATH}/reviews` }
 ];
 
 const othersItems: NavItem[] = [
@@ -70,9 +71,9 @@ const othersItems: NavItem[] = [
     icon: <PieChartIcon />,
     name: 'More',
     subItems: [
-      { name: 'Card Details', path: '/admin/cards' },
-      { name: 'Wishlists', path: '/admin/wishlist' },
-      { name: 'Settings', path: '/admin/settings' },
+      { name: 'Card Details', path: `${ADMIN_PATH}/cards` },
+      { name: 'Wishlists', path: `${ADMIN_PATH}/wishlist` },
+      { name: 'Settings', path: `${ADMIN_PATH}/settings` },
     ],
   },
 ];
@@ -86,7 +87,7 @@ const AppSidebar: React.FC = () => {
 
   const isActive = useCallback(
     (path: string) => {
-      if (path === '/admin') return location.pathname === '/admin';
+      if (path === `${ADMIN_PATH}`) return location.pathname === `${ADMIN_PATH}`;
       return location.pathname.startsWith(path);
     },
     [location.pathname]
@@ -151,7 +152,7 @@ const AppSidebar: React.FC = () => {
             nav.path && (
               <NavLink
                 to={nav.path}
-                end={nav.path === '/admin'}
+                end={nav.path === `${ADMIN_PATH}`}
                 className={({ isActive: active }) => `menu-item ${active ? 'menu-item-active' : 'menu-item-inactive'}`}
                 style={{ justifyContent: isShowingFull ? 'flex-start' : 'center' }}
               >

@@ -5,7 +5,7 @@ const { db, FieldValue } = require('../config/firebase');
 const { AppError }       = require('../middleware/errorHandler');
 
 const toMs = (v) => v?.toMillis ? v.toMillis() : new Date(v || 0).getTime();
-const strip = (u) => { const { passwordHash, ...r } = u; return r; };
+const strip = (u) => { const { passwordHash, totpSecret, totpLastStep, failedLogins, lockUntil, tokenVersion, ...r } = u; return r; };
 
 const listUsers = async ({ page = 1, limit = 20, search = '', collection = 'users', status = '', role = '' } = {}) => {
   const snapshot = await db.collection(collection).get();

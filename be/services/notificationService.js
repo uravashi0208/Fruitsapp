@@ -5,6 +5,7 @@
  *
  * Doc shape: { id, type, title, message, read, link, createdAt }
  */
+const ADMIN = '/' + (process.env.ADMIN_PATH || 'vf-control-x7k29q').replace(/^\/+|\/+$/g, '');
 const { v4: uuidv4 }     = require('uuid');
 const { db, FieldValue } = require('../config/firebase');
 
@@ -63,7 +64,7 @@ const notifyNewOrder = async (order) =>
     type:    'order',
     title:   'New Order',
     message: `Order ${order.orderNumber} placed — $${(order.total || 0).toFixed(2)}`,
-    link:    `/admin/orders/${order.id}`,
+    link:    `${ADMIN}/orders/${order.id}`,
   });
 
 // ─── Convenience: low-stock notification ─────────────────────────────────────
@@ -72,7 +73,7 @@ const notifyLowStock = async (product) =>
     type:    'stock',
     title:   'Low Stock Alert',
     message: `"${product.name}" has only ${product.stock} unit(s) left.`,
-    link:    `/admin/products/${product.id}`,
+    link:    `${ADMIN}/products/${product.id}`,
   });
 
 // ─── Convenience: new contact notification ───────────────────────────────────
@@ -81,7 +82,7 @@ const notifyNewContact = async (contact) =>
     type:    'contact',
     title:   'New Contact Message',
     message: `${contact.name || 'Someone'} sent a message: "${(contact.message || '').slice(0, 60)}..."`,
-    link:    '/admin/contacts',
+    link:    `${ADMIN}/contacts`,
   });
 
 module.exports = {

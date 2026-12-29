@@ -159,11 +159,10 @@ router.post(
     // Update the app order to paid (if appOrderId provided)
     if (appOrderId) {
       try {
-        await orderService.updatePaymentStatus(appOrderId, {
-          paymentStatus: "paid",
-          transactionId: capture.id || paypalOrderId,
-          note: "PayPal payment captured",
-        });
+        if (capture.status !== "COMPLETED" || capture.amount?.currency_code !== "USD")
+          throw new Error("Capture not completed or wrong currency");
+        await require("../services/paymentVerify").markPaid(
+          appOrderId, capture.amount.value, capture.id, "PayPal payment captured");
       } catch (e) {
         console.error("[paypal] updatePaymentStatus failed:", e.message);
       }
@@ -189,19 +188,34 @@ router.post(
   "/webhook",
   asyncHandler(async (req, res) => {
     const event = req.body;
+    // Reject anything PayPal did not sign.
+    if (!process.env.PAYPAL_WEBHOOK_ID) throw new AppError("Webhook not configured.", 503);
+    const check = await fetch(`${BASE_URL}/v1/notifications/verify-webhook-signature`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${await getAccessToken()}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        auth_algo: req.headers["paypal-auth-algo"],
+        cert_url: req.headers["paypal-cert-url"],
+        transmission_id: req.headers["paypal-transmission-id"],
+        transmission_sig: req.headers["paypal-transmission-sig"],
+        transmission_time: req.headers["paypal-transmission-time"],
+        webhook_id: process.env.PAYPAL_WEBHOOK_ID,
+        webhook_event: event,
+      }),
+    });
+    if (!check.ok || (await check.json()).verification_status !== "SUCCESS")
+      throw new AppError("Invalid webhook signature.", 401);
     const eventType = event?.event_type;
 
     if (eventType === "PAYMENT.CAPTURE.COMPLETED") {
       const resource = event.resource || {};
-      const customId = event.resource?.purchase_units?.[0]?.custom_id || "";
+      const customId = resource.custom_id || "";
 
       if (customId) {
         try {
-          await orderService.updatePaymentStatus(customId, {
-            paymentStatus: "paid",
-            transactionId: resource.id,
-            note: "PayPal webhook: PAYMENT.CAPTURE.COMPLETED",
-          });
+          if (resource.amount?.currency_code !== "USD") throw new Error("Wrong currency");
+          await require("../services/paymentVerify").markPaid(
+            customId, resource.amount.value, resource.id, "PayPal webhook");
         } catch (e) {
           console.error(
             "[paypal webhook] order update failed:",

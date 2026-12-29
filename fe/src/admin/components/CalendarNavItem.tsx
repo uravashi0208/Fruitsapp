@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../../config/adminPath';
 /**
  * SIDEBAR ADDITION
  * ─────────────────────────────────────────────────────────────
@@ -15,10 +16,10 @@
  *
  * ── If your sidebar renders JSX directly ──────────────────────
  * Find a NavLink entry like:
- *   <NavLink to="/admin/newsletter">Newsletter</NavLink>
+ *   <NavLink to={`${ADMIN_PATH}/newsletter`}>Newsletter</NavLink>
  *
  * And add right after it:
- *   <NavLink to="/admin/calendar">
+ *   <NavLink to={`${ADMIN_PATH}/calendar`}>
  *     <CalendarIcon /> Calendar
  *   </NavLink>
  *
@@ -33,7 +34,7 @@ import { Calendar } from 'lucide-react';
 // Drop-in NavLink item — styled to match your existing sidebar items
 export const CalendarNavItem: React.FC = () => (
   <NavLink
-    to="/admin/calendar"
+    to={`${ADMIN_PATH}/calendar`}
     style={({ isActive }) => ({
       display: 'flex',
       alignItems: 'center',

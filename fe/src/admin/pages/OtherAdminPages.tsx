@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../../config/adminPath';
 /**
  * src/admin/pages/OtherAdminPages.tsx
  * Admin: Users, Orders, Cards, Contacts, Blog — all CRUD list pages in one file.
@@ -1129,7 +1130,7 @@ export const OrdersPage: React.FC = () => {
             </TD>
             <TD
               style={{ cursor: "pointer" }}
-              onClick={() => navigate(`/admin/orders/${o.id}`)}
+              onClick={() => navigate(`${ADMIN_PATH}/orders/${o.id}`)}
             >
               <div style={{ fontWeight: 600 }}>
                 #{o.orderNumber || o.id?.slice(0, 8) || "—"}
@@ -1203,7 +1204,7 @@ export const OrdersPage: React.FC = () => {
                 <MenuItem
                   onClick={() => {
                     closeAllDropdowns();
-                    navigate(`/admin/orders/${o.id}`);
+                    navigate(`${ADMIN_PATH}/orders/${o.id}`);
                   }}
                 >
                   <Eye size={13} /> View Details
@@ -1211,7 +1212,7 @@ export const OrdersPage: React.FC = () => {
                 <MenuItem
                   onClick={() => {
                     closeAllDropdowns();
-                    navigate(`/admin/orders/${o.id}/invoice`);
+                    navigate(`${ADMIN_PATH}/orders/${o.id}/invoice`);
                   }}
                 >
                   <Eye size={13} /> View Invoice
@@ -1476,7 +1477,7 @@ export const CardsPage: React.FC = () => {
                       cursor: "pointer",
                       marginTop: 2,
                     }}
-                    onClick={() => navigate(`/admin/orders/${c.lastOrderId}`)}
+                    onClick={() => navigate(`${ADMIN_PATH}/orders/${c.lastOrderId}`)}
                     title="Go to linked order"
                   >
                     #{c.lastOrderId.slice(0, 8)}…

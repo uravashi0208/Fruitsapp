@@ -18,6 +18,7 @@ import {
 } from '../styles/adminShared';
 import { useAdminDispatch, useAdminSelector, showAdminToast } from '../store';
 import { adminAuthApi } from '../../api/admin';
+import { TwoFactorCard } from '../components/TwoFactorCard';
 import { ApiError } from '../../api/client';
 import { BiLogoFacebook, BiLogoTwitter,BiLogoLinkedin,BiLogoInstagramAlt } from "react-icons/bi";
 
@@ -259,6 +260,7 @@ export const ProfilePage: React.FC = () => {
           </InfoGrid>
         )}
       </Card>
+      <TwoFactorCard />
     </PageWrap>
   );
 };

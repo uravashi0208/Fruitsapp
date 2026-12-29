@@ -41,6 +41,10 @@ const upload = multer({
 
 // ── Upload buffer → Cloudinary, return permanent public URL ──────────────────
 const uploadToCloudinary = (buffer, folder = 'uploads') => {
+  // check the real file content, not just its name / declared type
+  const hex = buffer.subarray(0, 12).toString('hex');
+  if (!/^(ffd8ff|89504e470d0a1a0a|47494638|52494646.{8}57454250)/.test(hex))
+    return Promise.reject(new Error('File content is not a real image'));
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       {

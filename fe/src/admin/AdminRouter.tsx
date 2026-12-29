@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../config/adminPath';
 import React, { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -5,9 +6,7 @@ import { adminStore } from './store';
 import { login } from './store';
 import { AdminLayout } from './components/AdminLayout';
 import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
 import { useAdminSelector } from './store';
-import { getAccessToken } from '../api/client';
 import { adminAuthApi } from '../api/admin';
 
 // ── Lazy pages ────────────────────────────────────────────────
@@ -81,7 +80,7 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   if (!isAuthenticated) {
     // Preserve the intended destination so we can redirect back after login
-    return <Navigate to="/admin/login" state={{ from: location }} replace />;
+    return <Navigate to={`${ADMIN_PATH}/login`} state={{ from: location }} replace />;
   }
 
   return <>{children}</>;
@@ -90,7 +89,7 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 // ── Redirect already-logged-in users away from /login ─────────
 const RedirectIfAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const isAuthenticated = useAdminSelector(s => s.adminAuth.isAuthenticated);
-  if (isAuthenticated) return <Navigate to="/admin" replace />;
+  if (isAuthenticated) return <Navigate to={`${ADMIN_PATH}`} replace />;
   return <>{children}</>;
 };
 
@@ -101,11 +100,6 @@ const useRestoreSession = () => {
 
   useEffect(() => {
     const restore = async () => {
-      const token = getAccessToken();
-      if (!token) {
-        setChecking(false);
-        return;
-      }
 
       try {
         const res = await adminAuthApi.getMe();
@@ -150,14 +144,6 @@ const AdminRouterInner: React.FC = () => {
           </RedirectIfAuth>
         }
       />
-      <Route
-        path="register"
-        element={
-          <RedirectIfAuth>
-            <RegisterPage />
-          </RedirectIfAuth>
-        }
-      />
 
       {/* Invoice — protected but rendered WITHOUT the AdminLayout (no sidebar/topbar) so print is clean */}
       <Route
@@ -194,7 +180,7 @@ const AdminRouterInner: React.FC = () => {
       </Route>
 
       {/* Any unknown /admin/* path → dashboard (which will redirect to login if needed) */}
-      <Route path="*" element={<Navigate to="/admin" replace />} />
+      <Route path="*" element={<Navigate to={`${ADMIN_PATH}`} replace />} />
     </Routes>
   );
 };

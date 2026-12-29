@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from './config/adminPath';
 import React, { lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -47,7 +48,7 @@ const App: React.FC = () => (
       <BrowserRouter>
         <ScrollToTop />
         <Routes>
-          <Route path="/admin/*" element={<AdminRouter />} />
+          <Route path={`${ADMIN_PATH}/*`} element={<AdminRouter />} />
           <Route path="/*" element={
             <AppShell>
               <Routes>{STORE_ROUTES.map(([path, Page]) => <Route key={path} path={path} element={<Page />} />)}</Routes>

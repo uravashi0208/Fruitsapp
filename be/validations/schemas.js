@@ -25,7 +25,10 @@ const registerSchema = Joi.object({
   role: Joi.string().valid("admin", "editor", "viewer").default("viewer"),
 });
 
+const adminPassword = Joi.string().min(12).max(128).pattern(/[a-z]/).pattern(/[A-Z]/).pattern(/[0-9]/);
+
 const loginSchema = Joi.object({
+  otp: Joi.string().allow("").pattern(/^\d{6}$/).optional(),
   email: Joi.string().email().required(),
   password: Joi.string().required(),
 });
@@ -393,6 +396,7 @@ const paginationSchema = Joi.object({
 });
 
 module.exports = {
+  adminPassword,
   validate,
   registerSchema,
   loginSchema,

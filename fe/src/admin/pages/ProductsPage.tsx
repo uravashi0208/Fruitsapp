@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../../config/adminPath';
 /**
  * src/admin/pages/ProductsPage.tsx
  * Admin: product management — full CRUD + bulk actions + restock modal.
@@ -916,7 +917,7 @@ export const ProductsPage: React.FC = () => {
                 <MenuItem
                   onClick={() => {
                     closeAllDropdowns();
-                    navigate(`/admin/products/${p.id}`);
+                    navigate(`${ADMIN_PATH}/products/${p.id}`);
                   }}
                 >
                   <Eye size={14} /> View More

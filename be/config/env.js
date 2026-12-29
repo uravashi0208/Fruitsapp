@@ -15,7 +15,7 @@ module.exports = {
   CORS_ORIGINS: (process.env.CORS_ORIGINS || "http://localhost:3000")
     .split(",").map((s) => s.trim()).filter(Boolean),
   // Preview deployments
-  CORS_ORIGIN_PATTERNS: [/^https:\/\/.*\.vercel\.app$/, /^https:\/\/.*\.netlify\.app$/],
+  CORS_ORIGIN_PATTERNS: [], // list exact domains in CORS_ORIGINS
   JWT_SECRET: required("JWT_SECRET"),
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "7d",
   JWT_REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN || "30d",

@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../../config/adminPath';
 /**
  * src/admin/pages/LoginPage.tsx
  * Admin: sign-in page — email/password login with remember-me and brand panel.
@@ -119,11 +120,12 @@ export const LoginPage: React.FC = () => {
   const dispatch = useAdminDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const from     = (location.state as any)?.from?.pathname || '/admin';
+  const from     = (location.state as any)?.from?.pathname || `${ADMIN_PATH}`;
 
   // 1a. Form fields
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
+  const [otp,      setOtp]      = useState('');
 
   // 1b. UI / loading
   const [showPw,   setShowPw]   = useState(false);
@@ -137,7 +139,7 @@ export const LoginPage: React.FC = () => {
     if (!email || !password) { setError('Please fill in all fields.'); return; }
     setLoading(true);
     try {
-      const res = await adminAuthApi.login(email, password);
+      const res = await adminAuthApi.login(email, password, otp);
       if (res.success) {
         dispatch(login({ id: res.data.user.uid, name: res.data.user.name, email: res.data.user.email, role: res.data.user.role }));
         navigate(from, { replace: true });
@@ -145,7 +147,7 @@ export const LoginPage: React.FC = () => {
     } catch(err) {
       setError(err instanceof ApiError ? err.message : 'Login failed. Please try again.');
     } finally { setLoading(false); }
-  }, [email, password, dispatch, navigate, from]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [email, password, otp, dispatch, navigate, from]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 3. Render
   return (
@@ -173,6 +175,10 @@ export const LoginPage: React.FC = () => {
                   {showPw ? <Eye size={16}/> : <EyeOff size={16}/>}
                 </PwToggle>
               </InputWrap>
+            </Field>
+            <Field>
+              <Label>Authenticator code (if 2FA is on)</Label>
+              <Input inputMode="numeric" maxLength={6} value={otp} onChange={e => setOtp(e.target.value.replace(/\D/g, ''))} autoComplete="one-time-code"/>
             </Field>
             <Row>
               <CheckRow><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)}/> Keep me logged in</CheckRow>

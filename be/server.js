@@ -17,6 +17,7 @@ const {
 startEventReminderCron();
 startCartAbandonmentCron();
 startOrderStatusAutomationCron();
+require("./cron/autoProducts").startAutoProductsCron();
 
 const server = app.listen(PORT, () => {
   logger.info({ port: PORT, env: process.env.NODE_ENV }, `Vegefoods API listening — health: http://localhost:${PORT}/health`);

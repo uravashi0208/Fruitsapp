@@ -43,7 +43,19 @@ userRouter.post(
   asyncHandler(async (req, res) => {
     const data = validate(orderSchema, req.body);
     const userId = req.user?.uid || null;
-    const order = await orderService.createOrder(data, userId);
+    // The browser can claim anything: every order starts unpaid and is confirmed with Stripe.
+    const claimed = data.payment || {};
+    if (data.payment) data.payment = { ...claimed, status: "pending" };
+    let order = await orderService.createOrder(data, userId);
+    const pi = String(claimed.transactionId || "");
+    if (claimed.status === "paid" && pi.startsWith("pi_")) {
+      try {
+        await require("../services/paymentVerify").confirmStripe(order.id, pi);
+        order = await orderService.getOrder(order.id);
+      } catch (e) {
+        console.error("[orders] payment not verified:", e.message);
+      }
+    }
     created(res, order, "Order placed successfully");
   }),
 );
@@ -64,7 +76,7 @@ userRouter.get(
   authenticate,
   asyncHandler(async (req, res) => {
     const order = await orderService.getOrder(req.params.id);
-    if (order.userId && order.userId !== req.user.uid)
+    if (order.userId !== req.user.uid)
       return res
         .status(403)
         .json({ success: false, message: "Access denied." });
@@ -86,8 +98,9 @@ userRouter.post(
 userRouter.get(
   "/lookup",
   orderRateLimiter,
+  authenticate,
   asyncHandler(async (req, res) => {
-    const { email } = req.query;
+    const { email } = req.user; // only your own e-mail
     const orders = await orderService.getOrdersByEmail(email);
     success(res, orders);
   }),

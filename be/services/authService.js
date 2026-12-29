@@ -8,12 +8,13 @@ const { v4: uuidv4 } = require('uuid');
 const { db, FieldValue } = require('../config/firebase');
 const { signAccessToken, signRefreshToken, verifyRefresh } = require('../utils/jwt');
 const { AppError } = require('../middleware/errorHandler');
+const { newSecret, verifyTotp } = require('../utils/totp');
 
 const SALT = 12;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 const safeUser = (u) => {
-  const { passwordHash, ...rest } = u;
+  const { passwordHash, totpSecret, totpLastStep, failedLogins, lockUntil, tokenVersion, ...rest } = u;
   return rest;
 };
 
@@ -45,7 +46,7 @@ const register = async ({ name, email, password, phone = '', role }, collection 
 
   await db.collection(collection).doc(uid).set(doc);
 
-  const payload      = { uid, email, role: finalRole, collection };
+  const payload      = { uid, email, role: finalRole, collection, tv: 0 };
   const accessToken  = signAccessToken(payload);
   const refreshToken = signRefreshToken(payload);
 
@@ -53,19 +54,39 @@ const register = async ({ name, email, password, phone = '', role }, collection 
 };
 
 // ─── LOGIN ────────────────────────────────────────────────────────────────────
-const login = async ({ email, password }, collection = 'users') => {
+// 5 wrong passwords / codes lock the account for 15 minutes, whatever the IP.
+const fail = async (collection, user, message) => {
+  const n = (user.failedLogins || 0) + 1;
+  await db.collection(collection).doc(user.uid).update(n >= 5 ? { failedLogins: 0, lockUntil: Date.now() + 15 * 60000 } : { failedLogins: n });
+  throw new AppError(message, 401);
+};
+
+const login = async ({ email, password, otp }, collection = 'users') => {
   const user = await findByEmail(collection, email);
   if (!user) throw new AppError('Invalid email or password.', 401);
   if (user.status === 'banned') throw new AppError('Account suspended.', 403);
 
+  if (user.lockUntil > Date.now()) throw new AppError('Too many failed attempts. Try again in 15 minutes.', 429);
   const match = await bcrypt.compare(password, user.passwordHash);
-  if (!match) throw new AppError('Invalid email or password.', 401);
+  if (!match) await fail(collection, user, 'Invalid email or password.');
+  let step = user.totpLastStep || 0;
+  if (user.totpEnabled) {
+    if (!otp) throw new AppError('Enter your 6-digit authenticator code.', 401);
+    step = verifyTotp(user.totpSecret, otp, step);
+    if (!step) await fail(collection, user, 'Invalid authenticator code.');
+  }
 
   await db.collection(collection).doc(user.uid).update({
     lastLogin: FieldValue.serverTimestamp(),
+    failedLogins: 0, lockUntil: 0, totpLastStep: step,
   });
+  if (collection === 'admins') {
+    Promise.resolve()
+      .then(() => require('../utils/mailer').sendMail({ to: user.email, subject: 'New admin login', text: `Admin login at ${new Date().toISOString()}. Not you? Change your password now.`, html: `<p>Admin login at ${new Date().toISOString()}. Not you? Change your password now.</p>` }))
+      .catch((e) => console.error('[auth] login alert failed:', e.message));
+  }
 
-  const payload      = { uid: user.uid, email: user.email, role: user.role, collection };
+  const payload      = { uid: user.uid, email: user.email, role: user.role, collection, tv: user.tokenVersion || 0 };
   const accessToken  = signAccessToken(payload);
   const refreshToken = signRefreshToken(payload);
 
@@ -83,9 +104,10 @@ const refreshAccessToken = async (token) => {
   if (!snap.exists) throw new AppError('User not found.', 401);
 
   const user = snap.data();
-  if (user.status === 'banned') throw new AppError('Account suspended.', 403);
+  if (['banned', 'inactive'].includes(user.status)) throw new AppError('Account suspended.', 403);
+  if ((decoded.tv || 0) !== (user.tokenVersion || 0)) throw new AppError('Session revoked.', 401);
 
-  const payload     = { uid: user.uid, email: user.email, role: user.role, collection: col };
+  const payload     = { uid: user.uid, email: user.email, role: user.role, collection: col, tv: user.tokenVersion || 0 };
   const accessToken = signAccessToken(payload);
   return { accessToken };
 };
@@ -107,7 +129,31 @@ const changePassword = async (uid, { currentPassword, newPassword }, collection 
   if (!match) throw new AppError('Current password is incorrect.', 400);
 
   const hash = await bcrypt.hash(newPassword, SALT);
-  await db.collection(collection).doc(uid).update({ passwordHash: hash, updatedAt: FieldValue.serverTimestamp() });
+  await db.collection(collection).doc(uid).update({ passwordHash: hash, tokenVersion: (user.tokenVersion || 0) + 1, updatedAt: FieldValue.serverTimestamp() });
+};
+
+const revokeTokens = async (uid, collection) => {
+  const ref = db.collection(collection).doc(uid);
+  const snap = await ref.get();
+  if (snap.exists) await ref.update({ tokenVersion: (snap.data().tokenVersion || 0) + 1 });
+};
+
+// ─── 2FA ─────────────────────────────────────────────────────
+const setup2fa = async (uid, password) => {
+  const ref = db.collection('admins').doc(uid);
+  const user = (await ref.get()).data();
+  if (user.totpEnabled) throw new AppError('2FA is already enabled.', 400);
+  if (!(await bcrypt.compare(String(password || ''), user.passwordHash))) throw new AppError('Current password is incorrect.', 400);
+  const secret = newSecret();
+  await ref.update({ totpSecret: secret });
+  return { secret, uri: `otpauth://totp/Vegefoods:${encodeURIComponent(user.email)}?secret=${secret}&issuer=Vegefoods` };
+};
+const set2fa = async (uid, otp, enabled) => {
+  const ref = db.collection('admins').doc(uid);
+  const user = (await ref.get()).data();
+  const step = user.totpSecret && verifyTotp(user.totpSecret, otp, user.totpLastStep || 0);
+  if (!step) throw new AppError('Invalid authenticator code.', 400);
+  await ref.update({ totpEnabled: enabled, totpLastStep: step, ...(enabled ? {} : { totpSecret: '' }) });
 };
 
 const updateProfile = async (uid, data, collection = 'users') => {
@@ -126,4 +172,4 @@ const updateProfile = async (uid, data, collection = 'users') => {
   return { ...snap.data(), ...update };
 };
 
-module.exports = { register, login, refreshAccessToken, getProfile, changePassword, updateProfile };
+module.exports = { revokeTokens, setup2fa, set2fa, register, login, refreshAccessToken, getProfile, changePassword, updateProfile };

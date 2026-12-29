@@ -19,9 +19,10 @@ export const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:4000'
 export const getAccessToken  = (): string | null => sessionStorage.getItem('vf_access');
 export const getRefreshToken = (): string | null => localStorage.getItem('vf_refresh');
 
-export const setTokens = (access: string, refresh: string): void => {
+export const setTokens = (access: string, refresh?: string): void => {
   sessionStorage.setItem('vf_access',  access);
-  localStorage.setItem('vf_refresh', refresh);
+  if (refresh) localStorage.setItem('vf_refresh', refresh);
+  else localStorage.removeItem('vf_refresh'); // admin: httpOnly cookie
 };
 
 export const clearTokens = (): void => {
@@ -78,6 +79,7 @@ export async function request<T = unknown>(
   const res = await fetch(`${API_BASE}${method === 'GET' ? withLang(path) : path}`, {
     method,
     headers: reqHeaders,
+    ...(path.startsWith('/api/admin/auth/') ? { credentials: 'include' as const } : {}),
     ...(body !== undefined
       ? { body: isFormData ? (body as FormData) : JSON.stringify(body) }
       : {}),
@@ -86,12 +88,6 @@ export async function request<T = unknown>(
   // Auto-refresh on 401
   if (res.status === 401 && !_retry && !noAuth) {
     const refresh = getRefreshToken();
-    if (!refresh) {
-      clearTokens();
-      window.dispatchEvent(new Event('vf:logout'));
-      throw new ApiError('Session expired. Please log in again.', 401);
-    }
-
     if (_refreshing) {
       return new Promise((resolve, reject) => {
         _queue.push(async (newToken) => {
@@ -110,8 +106,9 @@ export async function request<T = unknown>(
     try {
       const rr   = await fetch(`${API_BASE}/api/admin/auth/refresh`, {
         method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ refreshToken: refresh }),
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'vf' },
+        body:    JSON.stringify(refresh ? { refreshToken: refresh } : {}),
       });
       const rd = await rr.json();
       if (!rr.ok) throw new Error('refresh_failed');
@@ -146,3 +143,15 @@ const api = {
 };
 
 export default api;
+
+// Admin access tokens live 15 minutes and some pages call fetch() directly, so renew early.
+// Only the admin session has no refresh token in localStorage (it is in an httpOnly cookie).
+setInterval(async () => {
+  if (!getAccessToken() || getRefreshToken()) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/auth/refresh`, {
+      method: 'POST', credentials: 'include', headers: { 'X-Requested-With': 'vf' },
+    });
+    if (res.ok) sessionStorage.setItem('vf_access', (await res.json()).data.accessToken);
+  } catch { /* offline: the next request will retry */ }
+}, 10 * 60 * 1000);

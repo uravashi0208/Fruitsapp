@@ -1,3 +1,4 @@
+import { ADMIN_PATH } from '../../../config/adminPath';
 /**
  * src/admin/pages/dashboard/RecentOrders.tsx
  * Last 5 orders table with product thumbnail, badge status, price.
@@ -66,7 +67,7 @@ const RecentOrders: React.FC = () => {
             </CardSubtitle>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <OutlineBtn as={Link as any} to="/admin/orders">
+            <OutlineBtn as={Link as any} to={`${ADMIN_PATH}/orders`}>
               See all
             </OutlineBtn>
           </div>

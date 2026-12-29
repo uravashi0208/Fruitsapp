@@ -12,7 +12,8 @@ const asyncHandler = require('../utils/asyncHandler');
 
 const adminRegisterGuard = asyncHandler(async (req, res, next) => {
   const snap = await db.collection('admins').limit(1).get();
-  if (snap.empty) {
+  const allowed = process.env.NODE_ENV !== 'production' || process.env.ALLOW_ADMIN_BOOTSTRAP === 'true';
+  if (snap.empty && allowed) {
     req.body = { ...(req.body || {}), role: 'admin' };      // first-run bootstrap
     return next();
   }

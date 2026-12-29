@@ -14,7 +14,8 @@ const assert = require('node:assert/strict');
 
 // Fake Firestore: only what the guard needs (db.collection().limit().get() -> { empty })
 let adminsEmpty = true;
-const fakeFirebase = { db: { collection: () => ({ limit: () => ({ get: async () => ({ empty: adminsEmpty }) }) }) } };
+const fakeFirebase = { db: { collection: () => ({ limit: () => ({ get: async () => ({ empty: adminsEmpty }) }),
+  doc: (id) => ({ get: async () => ({ exists: true, data: () => ({ role: id === 'e1' ? 'editor' : 'admin' }) }) }) }) } };
 require.cache[require.resolve('../config/firebase')] = { id: 'fake', filename: 'fake', loaded: true, exports: fakeFirebase };
 
 const { adminRegisterGuard } = require('../middleware/adminRegisterGuard');
