@@ -8,14 +8,17 @@ import { useAuth } from '../../hooks/useAuth';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
 import { Button } from '../common';
 import { Magnetic } from '../motion/Magnetic';
-import AuthModal from '../ui/AuthModal';
+import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from './LanguageSwitcher';
+const AuthModal = React.lazy(() => import('../ui/AuthModal'));
+
 
 const LINKS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/shop', label: 'Shop' },
-  { to: '/about', label: 'About' },
-  { to: '/blog', label: 'Journal' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/', key: 'home', end: true },
+  { to: '/shop', key: 'shop' },
+  { to: '/about', key: 'about' },
+  { to: '/blog', key: 'journal' },
+  { to: '/contact', key: 'contact' },
 ];
 const initials = (name?: string) => (name || 'U').split(' ').map((w) => w[0]).join('').toUpperCase().slice(0, 2);
 
@@ -26,6 +29,7 @@ export const Navbar: React.FC = () => {
   const lastY = useRef(0);
   const dispatch = useAppDispatch();
   const open = useAppSelector((s) => s.ui.mobileMenuOpen);
+  const { t } = useTranslation();
   const { totalItems } = useCart();
   const { pathname } = useLocation();
   const { siteName = 'Vegefoods' } = useSiteSettings();
@@ -48,31 +52,32 @@ export const Navbar: React.FC = () => {
 
   return (
     <header>
-      <nav className={`vf-nav ${scrolled ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''}`} aria-label="Main navigation">
+      <nav className={`vf-nav ${scrolled ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''}`} aria-label={t('nav.main')}>
         <div className="container d-flex align-items-center justify-content-between gap-3">
           <Link to="/" className="navbar-brand" data-cursor="Home">{siteName}<span className="dot">.</span></Link>
 
           <ul className="vf-links d-none d-lg-flex">
-            {LINKS.map((l) => <li key={l.to}><NavLink to={l.to} end={l.end} className={({ isActive }) => (isActive ? 'active' : '')}>{l.label}</NavLink></li>)}
+            {LINKS.map((l) => <li key={l.to}><NavLink to={l.to} end={l.end} className={({ isActive }) => (isActive ? 'active' : '')}>{t(`nav.${l.key}`)}</NavLink></li>)}
           </ul>
 
           <div className="d-flex align-items-center gap-2">
+            <LanguageSwitcher className="d-none d-sm-inline-flex" />
             {isLoggedIn ? (
               <div className="dropdown position-relative">
-                <button className="vf-icon-box sm vf-glass fw-bold small" onClick={() => setUserOpen((v) => !v)} aria-label={`${initials(user?.name)} – account menu`}>{initials(user?.name)}</button>
+                <button className="vf-icon-box sm vf-glass fw-bold small" onClick={() => setUserOpen((v) => !v)} aria-label={t('nav.accountMenu', { initials: initials(user?.name) })}>{initials(user?.name)}</button>
                 <ul className={`dropdown-menu dropdown-menu-end mt-2 ${userOpen ? 'show' : ''}`}>
                   <li className="px-3 py-2 small opacity-75">{user?.name}</li>
-                  <li><Link className="dropdown-item" to="/account"><User size={14} className="me-2" />My Account</Link></li>
-                  <li><Link className="dropdown-item" to="/my-orders"><Package size={14} className="me-2" />My Orders</Link></li>
+                  <li><Link className="dropdown-item" to="/account"><User size={14} className="me-2" />{t('nav.account')}</Link></li>
+                  <li><Link className="dropdown-item" to="/my-orders"><Package size={14} className="me-2" />{t('nav.orders')}</Link></li>
                   <li><hr className="dropdown-divider" /></li>
-                  <li><button className="dropdown-item text-danger" onClick={() => { logout(); setUserOpen(false); }}><LogOut size={14} className="me-2" />Logout</button></li>
+                  <li><button className="dropdown-item text-danger" onClick={() => { logout(); setUserOpen(false); }}><LogOut size={14} className="me-2" />{t('nav.logout')}</button></li>
                 </ul>
               </div>
             ) : (
-              <Button size="sm" variant="glass" pill icon={<User size={14} />} className="d-none d-sm-inline-flex" onClick={() => openAuthModal('login')}>Login</Button>
+              <Button size="sm" variant="glass" pill icon={<User size={14} />} className="d-none d-sm-inline-flex" onClick={() => openAuthModal('login')}>{t('nav.login')}</Button>
             )}
-            <Magnetic><Link to="/cart" className="vf-cart-btn" aria-label={`Cart, ${totalItems} items`} data-cursor="Cart"><ShoppingBag size={16} /><span>{totalItems}</span></Link></Magnetic>
-            <button className="vf-burger d-lg-none" onClick={() => dispatch(toggleMobileMenu())} aria-label="Toggle menu" aria-expanded={open}>{open ? <X size={18} /> : <Menu size={18} />}</button>
+            <Magnetic><Link to="/cart" className="vf-cart-btn" aria-label={t('nav.cart', { count: totalItems })} data-cursor="Cart"><ShoppingBag size={16} /><span>{totalItems}</span></Link></Magnetic>
+            <button className="vf-burger d-lg-none" onClick={() => dispatch(toggleMobileMenu())} aria-label={t('nav.toggleMenu')} aria-expanded={open}>{open ? <X size={18} /> : <Menu size={18} />}</button>
           </div>
         </div>
       </nav>
@@ -80,16 +85,16 @@ export const Navbar: React.FC = () => {
       <div className={`vf-menu d-lg-none ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         <div>
           {LINKS.map((l, i) => (
-            <NavLink key={l.to} to={l.to} end={l.end} style={{ '--i': i } as React.CSSProperties} className={({ isActive }) => `vf-menu-link ${isActive ? 'active' : ''}`}>{l.label}</NavLink>
+            <NavLink key={l.to} to={l.to} end={l.end} style={{ '--i': i } as React.CSSProperties} className={({ isActive }) => `vf-menu-link ${isActive ? 'active' : ''}`}>{t(`nav.${l.key}`)}</NavLink>
           ))}
         </div>
         <div className="d-flex justify-content-between align-items-end text-white">
-          <div className="vf-mono opacity-75">Fresh · Organic · Local</div>
-          {!isLoggedIn && <Button variant="primary" pill onClick={() => { dispatch(closeMobileMenu()); openAuthModal('login'); }}>Login</Button>}
+          <div className="d-flex flex-column gap-2"><LanguageSwitcher className="text-white" /><div className="vf-mono opacity-75">{t('nav.tagline')}</div></div>
+          {!isLoggedIn && <Button variant="primary" pill onClick={() => { dispatch(closeMobileMenu()); openAuthModal('login'); }}>{t('nav.login')}</Button>}
         </div>
       </div>
 
-      <AuthModal isOpen={authModalOpen} initialMode={authModalMode} onClose={closeAuthModal} onSuccess={login} />
+      {authModalOpen && <React.Suspense fallback={null}><AuthModal isOpen={authModalOpen} initialMode={authModalMode} onClose={closeAuthModal} onSuccess={login} /></React.Suspense>}
     </header>
   );
 };

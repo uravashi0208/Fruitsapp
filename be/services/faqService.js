@@ -29,6 +29,7 @@ const createFaq = async (data) => {
   const sortOrder = await resolveSortOrder(COL, data.sortOrder);
   const doc = {
     id,
+    translations: data.translations || {},
     question:  data.question,
     answer:    data.answer,
     category:  data.category || 'General',
@@ -50,6 +51,7 @@ const updateFaq = async (id, data) => {
   if (data.question  !== undefined) update.question  = data.question;
   if (data.answer    !== undefined) update.answer    = data.answer;
   if (data.category  !== undefined) update.category  = data.category;
+  if (data.translations !== undefined) update.translations = data.translations;
   if (data.sortOrder !== undefined) update.sortOrder = Number(data.sortOrder);
   if (data.status    !== undefined) update.status    = data.status;
 

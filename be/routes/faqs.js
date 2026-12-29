@@ -22,7 +22,12 @@ const { authenticate, requireEditor }  = require('../middleware/auth');
 const Joi = require('joi');
 
 // ── Validation schema ─────────────────────────────────────────
+const translationsSchema = Joi.object()
+  .pattern(Joi.string().valid('de', 'pl'), Joi.object().pattern(Joi.string().max(60), Joi.string().allow('').max(20000)))
+  .optional();
+
 const faqSchema = Joi.object({
+  translations: translationsSchema,
   question:  Joi.string().min(3).max(500).required(),
   answer:    Joi.string().min(3).max(5000).required(),
   category:  Joi.string().max(100).allow('').optional(),

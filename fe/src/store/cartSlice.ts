@@ -43,8 +43,25 @@ const cartSlice = createSlice({
     clearCart(state) {
       state.items = [];
     },
+    /** Replace the cart (used when another tab changes it, or on restore). */
+    setCart(state, action: PayloadAction<CartItem[]>) {
+      state.items = action.payload;
+    },
+    /**
+     * Reconcile saved cart lines with the live catalogue: refresh price / name / image / stock,
+     * drop products that no longer exist or can't be bought, and clamp quantities to stock.
+     */
+    syncCartWithCatalog(state, action: PayloadAction<Product[]>) {
+      const byId = new Map(action.payload.map((p) => [String(p.id), p]));
+      state.items = state.items.flatMap((line) => {
+        const live = byId.get(String(line.id));
+        if (!live || !isInStock(live)) return [];
+        const max = live.stock ?? Infinity;
+        return [{ ...line, ...live, quantity: Math.min(line.quantity, max) }];
+      });
+    },
   },
 });
 
-export const { addToCart, removeFromCart, updateQuantity, clearCart } = cartSlice.actions;
+export const { addToCart, removeFromCart, updateQuantity, clearCart, setCart, syncCartWithCatalog } = cartSlice.actions;
 export default cartSlice.reducer;

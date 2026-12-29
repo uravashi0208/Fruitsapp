@@ -54,6 +54,7 @@ const createBlog = async (data, coverUrl = '') => {
   const tags = Array.isArray(data.tags) ? data.tags : (data.tags ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : []);
   const doc  = {
     id, title: data.title, slug, excerpt: data.excerpt || '', content: data.content || '',
+    translations: data.translations || {},
     cover: coverUrl, tags, status: data.status || 'draft',
     author: data.author || data.authorName || 'Admin',
     authorName: data.author || data.authorName || 'Admin',

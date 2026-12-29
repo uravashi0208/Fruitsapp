@@ -4,6 +4,7 @@
  * Each hook exposes { data, loading, error, refetch }.
  */
 
+import { useTranslation } from 'react-i18next';
 import { useState, useEffect, useCallback } from 'react';
 import { productsApi, ApiProduct, slidersApi, ApiSlider, testimonialsApi, ApiTestimonial, blogsApi, ApiBlogPost } from '../api/storefront';
 import { ApiError } from '../api/client';
@@ -13,6 +14,9 @@ export function useFetch<T>(
   fetchFn: () => Promise<{ success: boolean; data: T }>,
   deps: unknown[] = []
 ) {
+  // Translated content (products, FAQ, blog…) must be re-fetched when the language changes.
+  const { i18n } = useTranslation();
+  const lang = i18n.language;
   const [data,    setData]    = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error,   setError]   = useState<string | null>(null);
@@ -29,7 +33,7 @@ export function useFetch<T>(
       setLoading(false);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+  }, [...deps, lang]);
 
   useEffect(() => { fetch(); }, [fetch]);
 

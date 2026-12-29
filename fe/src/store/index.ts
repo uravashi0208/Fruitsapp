@@ -1,16 +1,25 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
-import cartReducer from './cartSlice';
-import wishlistReducer from './wishlistSlice';
+import cartReducer, { setCart } from './cartSlice';
+import wishlistReducer, { setWishlist } from './wishlistSlice';
 import uiReducer from './uiSlice';
+import { loadPersisted, attachPersistence } from './persist';
+
+const canPersist = typeof window !== 'undefined' && process.env.NODE_ENV !== 'test';
+
+const rootReducer = combineReducers({ cart: cartReducer, wishlist: wishlistReducer, ui: uiReducer });
 
 export const store = configureStore({
-  reducer: {
-    cart: cartReducer,
-    wishlist: wishlistReducer,
-    ui: uiReducer,
-  },
+  reducer: rootReducer,
+  preloadedState: canPersist ? (loadPersisted() as any) : undefined,
 });
+
+if (canPersist) {
+  attachPersistence(store, (s) => {
+    if (s.cart) store.dispatch(setCart(s.cart.items));
+    if (s.wishlist) store.dispatch(setWishlist(s.wishlist.items));
+  });
+}
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

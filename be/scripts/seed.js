@@ -19,6 +19,7 @@ const { db, FieldValue } = require('../config/firebase');
 const IMG = (n) => `/images/demo/${n}.jpg`;
 const now = () => FieldValue.serverTimestamp();
 const daysAgo = (d) => new Date(Date.now() - d * 864e5).toISOString();
+const TR = require('./seedTranslations');
 const COLLECTIONS = ['settings', 'sliders', 'categories', 'products', 'testimonials', 'blogs', 'faqs', 'coupons', 'users', 'admins', 'orders', 'reviews', 'meta'];
 
 const categories = [
@@ -48,6 +49,9 @@ const products = [
   ['dried-mango', 'Dried Mango Slices 200g', 'dried', 4.6, 5.4, 85, 4.9, 61, true, false, ['snack', 'tropical'], 'Soft, chewy slices of sun-dried mango. Dangerously snackable.'],
 ];
 
+// product translations also carry the translated category name (shown on cards)
+const withCategory = (t, cat) => Object.fromEntries(Object.entries(t).map(([l, v]) => [l, { ...v, categoryName: TR.categories[cat][l].name }]));
+
 const run = async ({ force = process.argv.includes('--force') } = {}) => {
   const marker = db.collection('meta').doc('seed');
   if ((await marker.get()).exists && !force) { console.log('✔ Demo data already present — nothing to do (use --force to reseed).'); return; }
@@ -68,11 +72,11 @@ const run = async ({ force = process.argv.includes('--force') } = {}) => {
     ['Free shipping over $100', 'Stock up the basket — we’ll carry it.', 'Start shopping', '/shop', 'slide-3'],
   ];
   for (const [i, [title, subtitle, buttonText, buttonLink, img]] of slides.entries())
-    await db.collection('sliders').doc(`slide-${i + 1}`).set({ id: `slide-${i + 1}`, title, subtitle, buttonText, buttonLink, image: IMG(img), sortOrder: i + 1, status: 'active', createdAt: now(), updatedAt: now() });
+    await db.collection('sliders').doc(`slide-${i + 1}`).set({ id: `slide-${i + 1}`, title, subtitle, buttonText, buttonLink, image: IMG(img), sortOrder: i + 1, status: 'active', translations: TR.sliders[i], createdAt: now(), updatedAt: now() });
 
   // Categories
   for (const [i, [slug, name, description, img]] of categories.entries())
-    await db.collection('categories').doc(slug).set({ id: slug, name, slug, description, image: `/images/${img}.jpg`, status: 'active', sortOrder: i + 1, createdAt: now(), updatedAt: now() });
+    await db.collection('categories').doc(slug).set({ id: slug, name, slug, description, image: `/images/${img}.jpg`, status: 'active', sortOrder: i + 1, translations: TR.categories[slug], createdAt: now(), updatedAt: now() });
 
   // Products (newest first by creation order)
   for (const [i, [slug, name, category, price, originalPrice, stock, rating, reviews, isFeatured, isNew, tags, description]] of products.entries()) {
@@ -81,17 +85,17 @@ const run = async ({ force = process.argv.includes('--force') } = {}) => {
       id: slug, name, slug, description, shortDescription: description.split('.')[0] + '.', categoryId: category, categoryName: categories.find((c) => c[0] === category)[1], category,
       price, originalPrice, discount: originalPrice ? Math.round((1 - price / originalPrice) * 100) : null, sku: `VF-${slug.toUpperCase().slice(0, 6)}`,
       stock, unit: 'pcs', thumbnail: IMG(slug), image: IMG(slug), images: [IMG(slug)], tags, isFeatured, isNew, badge: isNew ? 'New' : '', status: stock === 0 ? 'out_of_stock' : 'active',
-      rating, reviews, reviewCount: reviews, createdAt: created, updatedAt: created,
+      rating, reviews, reviewCount: reviews, translations: withCategory(TR.products[slug], category), createdAt: created, updatedAt: created,
     });
   }
 
   // Testimonials, FAQs, blogs, coupons
   [['Asha Patel', 'Home cook', 'The tomatoes taste like my grandmother’s garden. I’ve stopped buying vegetables anywhere else.'], ['Marek Nowak', 'Café owner', 'Reliable, fresh and always on time. Our customers notice the difference in the salads.'], ['Julia Kowalska', 'Busy parent', 'Ordering takes two minutes and the kids actually eat the fruit now.']]
-    .forEach(([name, position, message], i) => db.collection('testimonials').doc(`t${i + 1}`).set({ id: `t${i + 1}`, name, position, message, rating: 5, avatar: '/images/person_1.jpg', status: 'active', createdAt: now(), updatedAt: now() }));
+    .forEach(([name, position, message], i) => db.collection('testimonials').doc(`t${i + 1}`).set({ id: `t${i + 1}`, name, position, message, rating: 5, avatar: '/images/person_1.jpg', translations: TR.testimonials[i], status: 'active', createdAt: now(), updatedAt: now() }));
   [['How fast is delivery?', 'Orders placed before 2 pm arrive the next day in Warsaw; elsewhere in 3–5 days.', 'Shipping'], ['Is shipping free?', 'Yes — on every order over $100. Otherwise it’s $9.99.', 'Shipping'], ['Can I return fresh produce?', 'If something isn’t right, tell us within 24 hours and we’ll refund or replace it.', 'Returns'], ['Which payment methods do you accept?', 'Cards, Apple Pay, Google Pay, PayPal, BLIK and cash on delivery.', 'Payments'], ['Are your products organic?', 'Items tagged “organic” are certified; the rest come from small local farms.', 'Products']]
-    .forEach(([question, answer, category], i) => db.collection('faqs').doc(`f${i + 1}`).set({ id: `f${i + 1}`, question, answer, category, sortOrder: i + 1, status: 'active', createdAt: now(), updatedAt: now() }));
+    .forEach(([question, answer, category], i) => db.collection('faqs').doc(`f${i + 1}`).set({ id: `f${i + 1}`, question, answer, category, sortOrder: i + 1, translations: TR.faqs[i], status: 'active', createdAt: now(), updatedAt: now() }));
   [['Seasonal eating: what to buy in winter', 'Root vegetables, citrus and cabbage are at their best right now.', ['seasonal', 'tips']], ['5 ways to use up a bag of spinach', 'From smoothies to a five-minute pasta sauce.', ['recipes']], ['Why cold-pressed juice tastes different', 'No heat means more flavour — here’s how it works.', ['juice', 'health']]]
-    .forEach(([title, excerpt, tags], i) => db.collection('blogs').doc(`b${i + 1}`).set({ id: `b${i + 1}`, title, slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), excerpt, content: `<p>${excerpt}</p><p>Fresh produce, explained simply. This is demo content seeded for the portfolio build.</p>`, cover: `/images/image_${[1, 2, 3][i]}.jpg`, tags, status: 'published', author: 'Vegefoods Team', authorName: 'Vegefoods Team', category: 'Guides', views: 120 - i * 30, publishedAt: daysAgo(i * 6 + 1), createdAt: now(), updatedAt: now() }));
+    .forEach(([title, excerpt, tags], i) => db.collection('blogs').doc(`b${i + 1}`).set({ id: `b${i + 1}`, title, slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), excerpt, content: `<p>${excerpt}</p><p>Fresh produce, explained simply. This is demo content seeded for the portfolio build.</p>`, cover: `/images/image_${[1, 2, 3][i]}.jpg`, tags, status: 'published', author: 'Vegefoods Team', authorName: 'Vegefoods Team', category: 'Guides', translations: TR.blogs[i], views: 120 - i * 30, publishedAt: daysAgo(i * 6 + 1), createdAt: now(), updatedAt: now() }));
   await db.collection('coupons').doc('welcome10').set({ id: 'welcome10', code: 'WELCOME10', type: 'percent', value: 10, minOrder: 0, maxUses: null, usedCount: 0, expiresAt: null, status: 'active', createdAt: now(), updatedAt: now() });
   await db.collection('coupons').doc('fiver').set({ id: 'fiver', code: 'FIVER', type: 'fixed', value: 5, minOrder: 30, maxUses: null, usedCount: 0, expiresAt: null, status: 'active', createdAt: now(), updatedAt: now() });
 

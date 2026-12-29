@@ -335,22 +335,21 @@ export const paypalApi = {
 // ─── Wishlist ─────────────────────────────────────────────────────────────────
 export interface WishlistEntry {
   id: string;
-  productId: number | string;
-  productName: string;
-  productImage: string;
-  productPrice: number;
-  productCategory: string;
+  productId: string;
+  name: string;
+  price: number;
+  thumbnail: string;
   addedAt: string;
 }
 
 export const wishlistApi = {
   get: () => api.get<ApiOk<WishlistEntry[]>>("/api/wishlist"),
   check: (productId: number | string) =>
-    api.get<ApiOk<{ wishlisted: boolean }>>(`/api/wishlist/check/${productId}`),
-  add: (body: Omit<WishlistEntry, "id" | "addedAt">) =>
-    api.post<ApiOk<WishlistEntry>>("/api/wishlist", body),
+    api.get<ApiOk<{ inWishlist: boolean }>>(`/api/wishlist/check/${productId}`),
+  add: (productId: number | string) =>
+    api.post<ApiOk<WishlistEntry[]>>("/api/wishlist", { productId: String(productId) }),
   remove: (productId: number | string) =>
-    api.delete<ApiOk<{ message: string }>>(`/api/wishlist/${productId}`),
+    api.delete<ApiOk<unknown>>(`/api/wishlist/${productId}`),
 };
 
 // ─── Testimonials ─────────────────────────────────────────────────────────────

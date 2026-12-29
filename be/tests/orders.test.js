@@ -28,13 +28,62 @@ test('a guest can place a COD order: totals are computed and stock is deducted',
 });
 
 test('orders over the threshold ship free', async () => {
-  const res = await request(app).post('/api/orders').send(order({ items: [{ productId: 'p1', name: 'Red Apple', price: 60, quantity: 2 }] }));
+  fake.seed('products', 'p1', { id: 'p1', name: 'Red Apple', price: 60, stock: 5, status: 'active' });
+  const res = await request(app).post('/api/orders').send(order({ items: [{ productId: 'p1', quantity: 2 }] }));
   assert.equal(res.body.data.shipping, 0);
 });
 
-test('stock never goes negative', async () => {
-  await request(app).post('/api/orders').send(order({ items: [{ productId: 'p1', name: 'Red Apple', price: 10, quantity: 99 }] }));
+test('asking for more than the stock is refused (409) and nothing is written', async () => {
+  const res = await request(app).post('/api/orders').send(order({ items: [{ productId: 'p1', quantity: 99 }] }));
+  assert.equal(res.status, 409);
+  assert.match(res.body.message, /Only 5/);
+  assert.equal(fake.dump('products').p1.stock, 5);
+  assert.equal(Object.keys(fake.dump('orders')).length, 0);
+});
+
+test('the server prices the order from the product, ignoring a tampered client price', async () => {
+  const res = await request(app).post('/api/orders').send(order({ items: [{ productId: 'p1', name: 'Free apple!', price: 0.01, quantity: 2 }] }));
+  assert.equal(res.status, 201);
+  assert.equal(res.body.data.items[0].price, 10);
+  assert.equal(res.body.data.items[0].name, 'Red Apple');
+  assert.equal(res.body.data.subtotal, 20);
+});
+
+test('the client does not even need to send a price', async () => {
+  const res = await request(app).post('/api/orders').send(order({ items: [{ productId: 'p1', quantity: 1 }] }));
+  assert.equal(res.status, 201);
+  assert.equal(res.body.data.subtotal, 10);
+});
+
+test('unknown, inactive and id-less items are rejected', async () => {
+  assert.equal((await request(app).post('/api/orders').send(order({ items: [{ productId: 'ghost', quantity: 1 }] }))).status, 409);
+  fake.seed('products', 'p2', { id: 'p2', name: 'Draft', price: 1, stock: 9, status: 'draft' });
+  assert.equal((await request(app).post('/api/orders').send(order({ items: [{ productId: 'p2', quantity: 1 }] }))).status, 409);
+  assert.equal((await request(app).post('/api/orders').send(order({ items: [{ name: 'x', quantity: 1 }] }))).status, 422);
+});
+
+test('duplicate lines for one product are merged before the stock check', async () => {
+  const res = await request(app).post('/api/orders').send(order({ items: [{ productId: 'p1', quantity: 3 }, { productId: 'p1', quantity: 3 }] }));
+  assert.equal(res.status, 409); // 6 > 5 even though each line alone fits
+});
+
+test('oversell: 10 simultaneous checkouts for 5 units → exactly 5 succeed, stock ends at 0', async () => {
+  const results = await Promise.all(
+    Array.from({ length: 10 }, () => request(app).post('/api/orders').send(order({ items: [{ productId: 'p1', quantity: 1 }] }))),
+  );
+  const ok = results.filter((r) => r.status === 201).length;
+  const refused = results.filter((r) => r.status === 409).length;
+  assert.equal(ok, 5);
+  assert.equal(refused, 5);
   assert.equal(fake.dump('products').p1.stock, 0);
+  assert.equal(Object.keys(fake.dump('orders')).length, 5);
+});
+
+test('a multi-item order is all-or-nothing', async () => {
+  fake.seed('products', 'p3', { id: 'p3', name: 'Pear', price: 4, stock: 0, status: 'active' });
+  const res = await request(app).post('/api/orders').send(order({ items: [{ productId: 'p1', quantity: 1 }, { productId: 'p3', quantity: 1 }] }));
+  assert.equal(res.status, 409);
+  assert.equal(fake.dump('products').p1.stock, 5); // p1 untouched
 });
 
 test('invalid orders are rejected (422): empty cart, missing billing, unknown payment method', async () => {

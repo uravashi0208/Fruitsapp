@@ -27,6 +27,7 @@ const createTestimony = async (data, avatarUrl = '') => {
   const doc = {
     id,
     name:     data.name,
+    translations: data.translations || {},
     position: data.position || '',
     message:  data.message,
     rating:   Number(data.rating) || 5,

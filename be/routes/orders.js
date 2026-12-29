@@ -17,6 +17,7 @@
 const { Router } = require("express");
 const orderService = require("../services/orderService");
 const asyncHandler = require("../utils/asyncHandler");
+const { orderRateLimiter } = require("../middleware/rateLimiter");
 const { success, created, paginated, noContent } = require("../utils/response");
 const {
   authenticate,
@@ -37,6 +38,7 @@ const userRouter = Router();
 /** POST /api/orders — place an order (guest or authenticated) */
 userRouter.post(
   "/",
+  orderRateLimiter,
   optionalAuth,
   asyncHandler(async (req, res) => {
     const data = validate(orderSchema, req.body);
@@ -83,6 +85,7 @@ userRouter.post(
 /** GET /api/orders/lookup?email= — guest order lookup */
 userRouter.get(
   "/lookup",
+  orderRateLimiter,
   asyncHandler(async (req, res) => {
     const { email } = req.query;
     const orders = await orderService.getOrdersByEmail(email);
@@ -114,6 +117,29 @@ adminRouter.get(
       limit: result.limit,
       total: result.total,
     });
+  }),
+);
+
+/** GET /api/admin/orders/sales/daily?days=30 — zero-filled daily revenue series for charts */
+adminRouter.get(
+  "/sales/daily",
+  asyncHandler(async (req, res) => {
+    success(res, await orderService.getDailySales({ days: req.query.days }));
+  }),
+);
+
+/** GET /api/admin/orders/export.csv?status&paymentStatus&paymentMethod&search — CSV download */
+adminRouter.get(
+  "/export.csv",
+  asyncHandler(async (req, res) => {
+    const { status = "", paymentStatus = "", paymentMethod = "", search = "" } = req.query;
+    const csv = await orderService.exportOrdersCsv({ status, paymentStatus, paymentMethod, search });
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="orders-${new Date().toISOString().slice(0, 10)}.csv"`,
+    );
+    res.send(csv);
   }),
 );
 

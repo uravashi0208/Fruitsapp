@@ -1,6 +1,7 @@
 require("dotenv").config();
 const app = require("./app");
 const { PORT } = require("./config/env");
+const logger = require("./utils/logger");
 
 // Initialise Firebase on startup
 require("./config/firebase");
@@ -18,16 +19,14 @@ startCartAbandonmentCron();
 startOrderStatusAutomationCron();
 
 const server = app.listen(PORT, () => {
-  console.log(`\n🚀 Vegefoods API running on port ${PORT}`);
-  console.log(`   Environment : ${process.env.NODE_ENV}`);
-  console.log(`   Health check: http://localhost:${PORT}/health\n`);
+  logger.info({ port: PORT, env: process.env.NODE_ENV }, `Vegefoods API listening — health: http://localhost:${PORT}/health`);
 });
 
 // Graceful shutdown
 const shutdown = (signal) => {
-  console.log(`\n${signal} received — shutting down gracefully...`);
+  logger.info(`${signal} received — shutting down gracefully`);
   server.close(() => {
-    console.log("✅ HTTP server closed");
+    logger.info("HTTP server closed");
     process.exit(0);
   });
   setTimeout(() => process.exit(1), 10000);
@@ -37,6 +36,6 @@ process.on("SIGTERM", () => shutdown("SIGTERM"));
 process.on("SIGINT", () => shutdown("SIGINT"));
 
 process.on("unhandledRejection", (reason) => {
-  console.error("Unhandled Rejection:", reason);
+  logger.fatal({ reason }, "Unhandled Rejection");
   server.close(() => process.exit(1));
 });

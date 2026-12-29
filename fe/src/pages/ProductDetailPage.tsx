@@ -16,6 +16,7 @@ import { addToCart, isInStock } from '../store/cartSlice';
 import { showToast } from '../store/uiSlice';
 import { Product } from '../types';
 import { resolveImage } from '../utils/image';
+import { useTranslation } from 'react-i18next';
 
 const LOW_STOCK = 5;
 
@@ -32,6 +33,7 @@ const PERKS = [
 
 /** Gallery with a local fallback image (never a remote placeholder, never an error loop). */
 const Gallery: React.FC<{ images: string[]; name: string; badge?: React.ReactNode }> = ({ images, name, badge }) => {
+  const { t: tt } = useTranslation();
   const [active, setActive] = useState(0);
   const fallback = (e: React.SyntheticEvent<HTMLImageElement>) => {
     const t = e.currentTarget;
@@ -44,7 +46,7 @@ const Gallery: React.FC<{ images: string[]; name: string; badge?: React.ReactNod
         {badge && <span className="position-absolute top-0 start-0 m-3">{badge}</span>}
       </div>
       {images.length > 1 && (
-        <div className="d-flex gap-2 mt-3" role="group" aria-label="Product images">
+        <div className="d-flex gap-2 mt-3" role="group" aria-label={tt('pd.images')}>
           {images.map((src, i) => (
             <button key={src + i} type="button" onClick={() => setActive(i)} aria-label={`Show image ${i + 1}`} aria-pressed={i === active}
               className={`p-0 border-2 vf-rounded overflow-hidden bg-transparent ${i === active ? 'border border-primary' : 'border border-transparent'}`} style={{ width: 76, height: 76 }}>
@@ -58,6 +60,7 @@ const Gallery: React.FC<{ images: string[]; name: string; badge?: React.ReactNod
 };
 
 const ProductDetailPage: React.FC = () => {
+  const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const { data: product, loading, error } = useProduct(id ?? null);
   const { data: allProducts } = useProducts({ limit: 20 });
@@ -70,7 +73,7 @@ const ProductDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div>
-        <PageHero title="Loading…" breadcrumbs={[{ label: 'Shop', to: '/shop' }]} />
+        <PageHero title={t('pd.loading')} breadcrumbs={[{ label: t('pd.shop'), to: '/shop' }]} />
         <Section>
           <div className="row g-5" aria-busy="true">
             <div className="col-md-6"><Skeleton h={420} /></div>
@@ -86,8 +89,8 @@ const ProductDetailPage: React.FC = () => {
   if (error || !product) {
     return (
       <div>
-        <PageHero title="Product not found" breadcrumbs={[{ label: 'Shop', to: '/shop' }]} />
-        <Section><EmptyState icon={<AlertCircle size={32} />} title="We couldn’t find that product" text="It may have been removed or the link is wrong." actionLabel="Back to the shop" actionTo="/shop" /></Section>
+        <PageHero title={t('pd.notFound')} breadcrumbs={[{ label: t('pd.shop'), to: '/shop' }]} />
+        <Section><EmptyState icon={<AlertCircle size={32} />} title={t('pd.notFoundTitle')} text={t('pd.notFoundText')} actionLabel={t('pd.backShop')} actionTo="/shop" /></Section>
       </div>
     );
   }
@@ -102,9 +105,9 @@ const ProductDetailPage: React.FC = () => {
   const gallery = Array.from(new Set([product.image, ...(((product as any).images as string[]) || [])].filter(Boolean)));
   const related = (allProducts ?? []).filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4).map(toCartProduct);
 
-  const badge = !inStock ? <span className="badge text-bg-danger px-3 py-2">Out of stock</span>
-    : lowStock ? <span className="badge text-bg-danger px-3 py-2">Only {stock} left</span>
-    : product.badge || product.isNew ? <span className="badge text-bg-warning px-3 py-2">{product.badge || 'New'}</span> : null;
+  const badge = !inStock ? <span className="badge text-bg-danger px-3 py-2">{t('pd.outOfStock')}</span>
+    : lowStock ? <span className="badge text-bg-danger px-3 py-2">{t('pd.onlyLeft', { n: stock })}</span>
+    : product.badge || product.isNew ? <span className="badge text-bg-warning px-3 py-2">{product.badge || t('pd.new')}</span> : null;
 
   const add = () => {
     const n = Math.min(qty, room);
@@ -121,13 +124,13 @@ const ProductDetailPage: React.FC = () => {
     const url = window.location.href;
     try {
       if (navigator.share) await navigator.share({ title: product.name, url });
-      else { await navigator.clipboard.writeText(url); dispatch(showToast({ message: 'Link copied to clipboard', type: 'success' })); }
+      else { await navigator.clipboard.writeText(url); dispatch(showToast({ message: t('pd.copied'), type: 'success' })); }
     } catch { /* user cancelled */ }
   };
 
   return (
     <div>
-      <PageHero title={product.name} breadcrumbs={[{ label: 'Shop', to: '/shop' }, { label: product.name }]} />
+      <PageHero title={product.name} breadcrumbs={[{ label: t('pd.shop'), to: '/shop' }, { label: product.name }]} />
 
       <Section>
         <div className="row g-5">
@@ -154,12 +157,12 @@ const ProductDetailPage: React.FC = () => {
             <div className="d-flex flex-wrap align-items-center gap-3 mb-4">
               <QuantityStepper value={qty} min={1} max={Math.max(1, room)} onChange={setQty} />
               <Button size="lg" className="flex-grow-1" icon={inStock ? <ShoppingCart size={16} /> : <AlertCircle size={16} />} disabled={!inStock || room < 1} onClick={add}>
-                {!inStock ? 'Out of stock' : room < 1 ? 'Max quantity in cart' : 'Add to cart'}
+                {!inStock ? t('common.outOfStock') : room < 1 ? t('common.maxInCart') : t('common.addToCart')}
               </Button>
               <button type="button" className={`btn btn-outline-primary ${wished ? 'active' : ''}`} aria-pressed={wished} aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'} onClick={() => toggle(cartProduct)}>
                 <Heart size={18} fill={wished ? 'currentColor' : 'none'} />
               </button>
-              <button type="button" className="btn btn-outline-primary" aria-label="Share this product" onClick={share}><Share2 size={18} /></button>
+              <button type="button" className="btn btn-outline-primary" aria-label={t('pd.share')} onClick={share}><Share2 size={18} /></button>
             </div>
             {inCart > 0 && <p className="small text-secondary mt-n2">{inCart} already in your cart.</p>}
 
@@ -171,7 +174,7 @@ const ProductDetailPage: React.FC = () => {
       </Section>
 
       <Section>
-        <h2 className="h3 mb-4">Customer reviews</h2>
+        <h2 className="h3 mb-4">{t('product.reviews')}</h2>
         <div className="row g-4">
           <div className="col-lg-5"><ReviewForm productId={product.id} onSubmitted={() => setReviewKey((k) => k + 1)} /></div>
           <div className="col-lg-7"><ReviewList productId={product.id} refreshKey={reviewKey} /></div>
@@ -180,7 +183,7 @@ const ProductDetailPage: React.FC = () => {
 
       {related.length > 0 && (
         <Section>
-          <h2 className="h3 mb-4">You may also like</h2>
+          <h2 className="h3 mb-4">{t('product.related')}</h2>
           <div className="row g-4">{related.map((p) => <div key={p.id} className="col-6 col-lg-3"><ProductCard product={p} /></div>)}</div>
         </Section>
       )}

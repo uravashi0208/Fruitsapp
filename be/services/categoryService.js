@@ -32,6 +32,7 @@ const createCategory = async (data, imageUrl = '') => {
   if (!existing.empty) throw new AppError('A category with this slug already exists.', 409);
   const sortOrder = await resolveSortOrder(COL, data.sortOrder);
   const doc = {
+    translations: data.translations || {},
     id, name: data.name, slug,
     description: data.description || '',
     image: imageUrl,

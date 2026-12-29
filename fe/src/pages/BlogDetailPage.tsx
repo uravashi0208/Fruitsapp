@@ -9,9 +9,11 @@ import { blogsApi, ApiBlogPost } from '../api/storefront';
 import { useFetch } from '../hooks/useApi';
 import { resolveImage } from '../utils/image';
 import { readMinutes } from './BlogPage';
+import { useTranslation } from 'react-i18next';
+import { dateLocale } from '../utils/locale';
 
 const FALLBACK = '/images/image_1.jpg';
-const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '');
+const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(dateLocale(), { year: 'numeric', month: 'long', day: 'numeric' }) : '');
 
 /** Thin lime bar at the very top that fills as you read. */
 const useReadingProgress = () => {
@@ -27,6 +29,7 @@ const useReadingProgress = () => {
 };
 
 const BlogDetailPage: React.FC = () => {
+  const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const [copied, setCopied] = useState(false);
   useReadingProgress();
@@ -43,8 +46,8 @@ const BlogDetailPage: React.FC = () => {
   if (error || !post) {
     return (
       <div><Section className="text-center vf-min-vh-60 d-flex flex-column justify-content-center align-items-center">
-        <h1 className="vf-h1 mb-3">Story not found</h1><p className="text-secondary">It may have been moved or unpublished.</p>
-        <Button to="/blog" pill icon={<ArrowLeft size={16} />}>Back to the journal</Button>
+        <h1 className="vf-h1 mb-3">{t('blog.notFound')}</h1><p className="text-secondary">{t('blog.notFoundText')}</p>
+        <Button to="/blog" pill icon={<ArrowLeft size={16} />}>{t('blog.back')}</Button>
       </Section></div>
     );
   }
@@ -63,10 +66,10 @@ const BlogDetailPage: React.FC = () => {
         <div className="position-absolute top-0 start-0 w-100 h-100" style={{ background: 'var(--vf-grad-scrim)' }} />
         <Fx tint grain vignette />
         <div className="container position-relative pb-5 pt-5" style={{ zIndex: 2, paddingTop: '9rem !important' }}>
-          <Link to="/blog" className="vf-mono text-white text-decoration-none d-inline-flex align-items-center gap-2 mb-4 opacity-75" data-cursor="Back"><ArrowLeft size={14} /> The Journal</Link>
+          <Link to="/blog" className="vf-mono text-white text-decoration-none d-inline-flex align-items-center gap-2 mb-4 opacity-75" data-cursor="Back"><ArrowLeft size={14} /> {t('blog.journal')}</Link>
           <div className="d-flex flex-wrap gap-3 vf-mono mb-4 text-white">
             <span className="badge text-bg-warning">{post.category}</span><span>{fmt(post.publishedAt || post.createdAt)}</span>
-            <span className="d-inline-flex align-items-center gap-1"><Clock size={12} />{readMinutes(post.content)} min read</span><span>By {post.author}</span>
+            <span className="d-inline-flex align-items-center gap-1"><Clock size={12} />{t('blog.minRead', { n: readMinutes(post.content) })}</span><span>{t('blog.by', { author: post.author })}</span>
           </div>
           <SplitText as="h1" className="vf-h1 text-white mb-0" style={{ maxWidth: 1100 }}>{post.title}</SplitText>
         </div>
@@ -80,8 +83,8 @@ const BlogDetailPage: React.FC = () => {
             <article className="vf-prose">{paragraphs.map((p, i) => <p key={i}>{p}</p>)}</article>
 
             <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-4 mt-5 border-top" style={{ borderColor: 'var(--vf-border)' }}>
-              <div className="d-flex flex-wrap gap-2">{(post.tags ?? []).map((t) => <span key={t} className="vf-pill border" style={{ borderColor: 'var(--vf-border)' }}>#{t}</span>)}</div>
-              <Button variant="outline-primary" pill size="sm" icon={copied ? <Check size={14} /> : <Link2 size={14} />} onClick={copy}>{copied ? 'Link copied' : 'Share story'}</Button>
+              <div className="d-flex flex-wrap gap-2">{(post.tags ?? []).map((tag) => <span key={tag} className="vf-pill border" style={{ borderColor: 'var(--vf-border)' }}>#{tag}</span>)}</div>
+              <Button variant="outline-primary" pill size="sm" icon={copied ? <Check size={14} /> : <Link2 size={14} />} onClick={copy}>{copied ? t('blog.copied') : t('blog.share')}</Button>
             </div>
           </div>
         </div>
@@ -90,7 +93,7 @@ const BlogDetailPage: React.FC = () => {
       {/* read next */}
       {more && more.length > 0 && (
         <Section className="pt-0">
-          <span className="vf-eyebrow">Read next</span>
+          <span className="vf-eyebrow">{t('blog.next')}</span>
           <div className="row g-4">
             {more.map((p, i) => (
               <div key={p.id} className="col-md-4">
@@ -99,7 +102,7 @@ const BlogDetailPage: React.FC = () => {
                     <div className="vf-bcard-media vf-zoom"><img src={resolveImage(p.cover, FALLBACK)} alt="" loading="lazy" onError={(e) => { (e.target as HTMLImageElement).src = FALLBACK; }} /></div>
                     <div className="vf-mono vf-accent mt-3">{p.category}</div>
                     <h3 className="fs-4">{p.title}</h3>
-                    <span className="vf-link-arrow">Read <ArrowUpRight size={15} /></span>
+                    <span className="vf-link-arrow">{t('blog.read')} <ArrowUpRight size={15} /></span>
                   </Link>
                 </Reveal>
               </div>

@@ -10,6 +10,7 @@
 import React, { Suspense } from 'react';
 import EcommerceMetrics from './dashboard/EcommerceMetrics';
 import MonthlySalesChart from './dashboard/MonthlySalesChart';
+import DailySalesChart from './dashboard/DailySalesChart';
 import StatisticsChart from './dashboard/StatisticsChart';
 import MonthlyTarget from './dashboard/MonthlyTarget';
 import RecentOrders from './dashboard/RecentOrders';
@@ -36,6 +37,11 @@ export const DashboardPage: React.FC = () => {
         {/* Right column: radial target  (5 cols on xl, full on smaller) */}
         <div style={{ gridColumn: 'span 12' }} className="xl-col-5">
           <MonthlyTarget />
+        </div>
+
+        {/* Full-width: sales per day */}
+        <div style={{ gridColumn: 'span 12' }}>
+          <DailySalesChart />
         </div>
 
         {/* Full-width: area statistics chart */}

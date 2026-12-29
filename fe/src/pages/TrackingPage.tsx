@@ -5,6 +5,8 @@
  * (Poppins · #399573 primary · white/light bg · 30px pill radii)
  */
 
+import { dateLocale } from '../utils/locale';
+import { useTranslation } from 'react-i18next';
 import React, { useState, useRef, useEffect } from "react";
 import styled, { css } from "styled-components";
 import { fadeUp, spin, pulse, bounceIn as bounce } from "../styles/animations";
@@ -279,12 +281,12 @@ const TrackCodeVal = styled.div`
 
 // ── Progress steps ────────────────────────────────────────────────────────────
 const STEPS = [
-  { key: "pending", Icon: ClipboardList, label: "Placed" },
-  { key: "confirmed", Icon: CheckCircle2, label: "Confirmed" },
-  { key: "processing", Icon: Package, label: "Preparing" },
-  { key: "shipped", Icon: Truck, label: "On the Way" },
-  { key: "delivered", Icon: PartyPopper, label: "Delivered" },
-  { key: "complete", Icon: CheckCircle2, label: "Complete" },
+  { key: "pending", Icon: ClipboardList, label: "track.stepPlaced" },
+  { key: "confirmed", Icon: CheckCircle2, label: "track.stepConfirmed" },
+  { key: "processing", Icon: Package, label: "track.stepPreparing" },
+  { key: "shipped", Icon: Truck, label: "track.stepWay" },
+  { key: "delivered", Icon: PartyPopper, label: "track.stepDelivered" },
+  { key: "complete", Icon: CheckCircle2, label: "track.stepComplete" },
 ];
 
 const StepRow = styled.div`
@@ -574,7 +576,7 @@ const Strip = styled.div`
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 const fmtDate = (s: string) =>
-  new Date(s).toLocaleString("en-US", {
+  new Date(s).toLocaleString(dateLocale(), {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -582,7 +584,7 @@ const fmtDate = (s: string) =>
     minute: "2-digit",
   });
 const fmtDelivery = (s: string) =>
-  new Date(s).toLocaleDateString("en-US", {
+  new Date(s).toLocaleDateString(dateLocale(), {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -590,6 +592,7 @@ const fmtDelivery = (s: string) =>
 
 // ── Component ─────────────────────────────────────────────────────────────────
 export const TrackingPage: React.FC = () => {
+  const { t: tr } = useTranslation();
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -619,7 +622,7 @@ export const TrackingPage: React.FC = () => {
     const raw = (overrideCode || input).trim();
     const code = raw.toUpperCase();
     if (!code) {
-      setError("Please enter your Order Number (e.g. ORD-1A2B-3C4D).");
+      setError(tr('track.enter'));
       return;
     }
     setLoading(true);
@@ -630,12 +633,10 @@ export const TrackingPage: React.FC = () => {
       if (res.success && res.data) {
         setResult(res.data);
       } else {
-        setError(
-          "No order found for this order number. Please double-check and try again.",
-        );
+        setError(tr('track.notFound'));
       }
     } catch (e: any) {
-      setError(e?.message || "Tracking lookup failed. Please try again.");
+      setError(e?.message || tr('track.failed'));
     } finally {
       setLoading(false);
     }
@@ -653,24 +654,20 @@ export const TrackingPage: React.FC = () => {
 
   return (
     <>
-      <PageHero title="Track Order" breadcrumbs={[{ label: "Track Order" }]} />
+      <PageHero title={tr('pages.track.title')} breadcrumbs={[{ label: tr('pages.track.crumb') }]} />
 
       {/* ── Search card ── */}
       {!result && !loading && (
         <SearchSection>
           <Container>
             <SearchCard>
-              <SearchTitle>Track Your Order</SearchTitle>
-              <SearchSub>
-                Enter your Order Number to get real-time delivery updates. Your
-                order number was sent to your email when you placed the order
-                (e.g. ORD-1A2B-3C4D).
-              </SearchSub>
-              <InputLabel>Order Number</InputLabel>
+              <SearchTitle>{tr('track.title')}</SearchTitle>
+              <SearchSub>{tr('track.sub')}</SearchSub>
+              <InputLabel>{tr('track.orderNumber')}</InputLabel>
               <InputRow>
                 <TrackInput
                   ref={inputRef}
-                  placeholder="e.g. ORD-1A2B-3C4D"
+                  placeholder={tr('track.placeholder')}
                   value={input}
                   onChange={(e) => setInput(e.target.value.toUpperCase())}
                   onKeyDown={onKeyDown}
@@ -680,7 +677,7 @@ export const TrackingPage: React.FC = () => {
                   disabled={loading || !input.trim()}
                 >
                   <Search size={15} />
-                  {loading ? "Searching…" : "Track Order"}
+                  {loading ? tr('track.searching') : tr('track.trackOrder')}
                 </TrackBtn>
               </InputRow>
             </SearchCard>
@@ -715,14 +712,14 @@ export const TrackingPage: React.FC = () => {
                 <Card $noPad>
                   <OrderHeader>
                     <div>
-                      <OrderNumLabel>Order Number</OrderNumLabel>
+                      <OrderNumLabel>{tr('track.orderNumber')}</OrderNumLabel>
                       <OrderStatusText
                         $color={
                           cancelled ? t.colors.danger : STATUS_COLORS[status]
                         }
                       >
                         {result.statusLabels?.[status]?.icon || "●"}&nbsp;
-                        {result.statusLabels?.[status]?.label || status}
+                        {tr(`status.${status}`, { defaultValue: result.statusLabels?.[status]?.label || status })}
                       </OrderStatusText>
                     </div>
                     <div
@@ -745,7 +742,7 @@ export const TrackingPage: React.FC = () => {
                       {result.trackingCode && (
                         <TrackCodeBox>
                           <div>
-                            <TrackCodeLabel>Tracking Code</TrackCodeLabel>
+                            <TrackCodeLabel>{tr('track.trackingCode')}</TrackCodeLabel>
                             <TrackCodeVal>{result.trackingCode}</TrackCodeVal>
                           </div>
                         </TrackCodeBox>
@@ -758,7 +755,7 @@ export const TrackingPage: React.FC = () => {
                     {result.estimatedDelivery && !cancelled && !completed && (
                       <DeliveryBanner>
                         <span style={{ fontSize: "1.1rem" }}>📅</span>
-                        Estimated Delivery:&nbsp;
+                        {tr('track.estDelivery')}&nbsp;
                         <strong>{fmtDelivery(result.estimatedDelivery)}</strong>
                       </DeliveryBanner>
                     )}
@@ -771,15 +768,13 @@ export const TrackingPage: React.FC = () => {
                         }}
                       >
                         <span style={{ fontSize: "1.1rem" }}>✅</span>
-                        Your order has been completed. Thank you for shopping
-                        with us!
+                        {tr('track.completed')}
                       </DeliveryBanner>
                     )}
                     {cancelled && (
                       <CancelledBanner>
                         <span style={{ fontSize: "1.1rem" }}>❌</span>
-                        This order has been cancelled. Please contact support if
-                        you have questions.
+                        {tr('track.cancelled')}
                       </CancelledBanner>
                     )}
 
@@ -791,7 +786,7 @@ export const TrackingPage: React.FC = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          🔗 Track on {result.carrierInfo.label} website ↗
+                          {tr('track.trackOn', { carrier: result.carrierInfo.label })}
                         </CarrierLink>
                       </div>
                     )}
@@ -809,8 +804,8 @@ export const TrackingPage: React.FC = () => {
                             marginBottom: 16,
                           }}
                         >
-                          Order Progress
-                        </div>
+{tr('track.progress')}
+</div>
                         <StepRow>
                           {STEPS.map((s, i) => (
                             <React.Fragment key={s.key}>
@@ -821,7 +816,7 @@ export const TrackingPage: React.FC = () => {
                                 <div className="step-circle">
                                   <s.Icon size={18} strokeWidth={2} />
                                 </div>
-                                <div className="step-label">{s.label}</div>
+                                <div className="step-label">{tr(s.label)}</div>
                               </StepItem>
                               {i < STEPS.length - 1 && (
                                 <StepLine $done={i < activeIdx} />
@@ -843,8 +838,8 @@ export const TrackingPage: React.FC = () => {
                         marginBottom: 16,
                       }}
                     >
-                      Delivery Updates
-                    </div>
+{tr('track.updates')}
+</div>
                     {tl.length === 0 ? (
                       <div
                         style={{
@@ -854,7 +849,7 @@ export const TrackingPage: React.FC = () => {
                           fontSize: t.fontSizes.base,
                         }}
                       >
-                        No tracking events yet — check back soon!
+                        {tr('track.noEvents')}
                       </div>
                     ) : (
                       <TL>
@@ -880,7 +875,7 @@ export const TrackingPage: React.FC = () => {
                                 </TLTime>
                                 {ev.status && ev.status !== "update" && (
                                   <TLTag $color={color}>
-                                    {result.statusLabels?.[ev.status]?.label ||
+                                    {tr(`status.${ev.status}`, { defaultValue: result.statusLabels?.[ev.status]?.label }) ||
                                       ev.status}
                                   </TLTag>
                                 )}
@@ -902,8 +897,8 @@ export const TrackingPage: React.FC = () => {
                   <CardHead>
                     <CardTitle>
                       <Package size={15} />
-                      Order Details
-                    </CardTitle>
+{tr('track.details')}
+</CardTitle>
                   </CardHead>
                   <CardBody>
                     <InfoRow>
@@ -912,7 +907,7 @@ export const TrackingPage: React.FC = () => {
                           <Hash size={16} />
                         </InfoIcon>
                         <div>
-                          <InfoLabel>Order Number</InfoLabel>
+                          <InfoLabel>{tr('track.orderNumber')}</InfoLabel>
                           <InfoValue
                             style={{
                               fontFamily: t.fonts.mono,
@@ -929,7 +924,7 @@ export const TrackingPage: React.FC = () => {
                             <Package size={16} />
                           </InfoIcon>
                           <div>
-                            <InfoLabel>Tracking Code</InfoLabel>
+                            <InfoLabel>{tr('track.trackingCode')}</InfoLabel>
                             <InfoValue
                               style={{
                                 fontFamily: t.fonts.mono,
@@ -947,7 +942,7 @@ export const TrackingPage: React.FC = () => {
                           <Truck size={16} />
                         </InfoIcon>
                         <div>
-                          <InfoLabel>Current Status</InfoLabel>
+                          <InfoLabel>{tr('track.currentStatus')}</InfoLabel>
                           <InfoValue>
                             <StatusBadge
                               $color={
@@ -956,7 +951,7 @@ export const TrackingPage: React.FC = () => {
                                   : STATUS_COLORS[status] || t.colors.primary
                               }
                             >
-                              {result.statusLabels?.[status]?.label || status}
+                              {tr(`status.${status}`, { defaultValue: result.statusLabels?.[status]?.label || status })}
                             </StatusBadge>
                           </InfoValue>
                         </div>
@@ -967,7 +962,7 @@ export const TrackingPage: React.FC = () => {
                             <Clock size={16} />
                           </InfoIcon>
                           <div>
-                            <InfoLabel>Est. Delivery</InfoLabel>
+                            <InfoLabel>{tr('track.estDeliveryShort')}</InfoLabel>
                             <InfoValue>
                               {fmtDelivery(result.estimatedDelivery)}
                             </InfoValue>
@@ -980,7 +975,7 @@ export const TrackingPage: React.FC = () => {
                             <Truck size={16} />
                           </InfoIcon>
                           <div>
-                            <InfoLabel>Carrier</InfoLabel>
+                            <InfoLabel>{tr('track.carrier')}</InfoLabel>
                             <InfoValue>{result.carrierInfo.label}</InfoValue>
                           </div>
                         </InfoItem>
@@ -1015,8 +1010,8 @@ export const TrackingPage: React.FC = () => {
                         fontSize: t.fontSizes.base,
                       }}
                     >
-                      Need Help?
-                    </div>
+{tr('track.needHelp')}
+</div>
                     <div
                       style={{
                         fontSize: t.fontSizes.sm,
@@ -1025,8 +1020,7 @@ export const TrackingPage: React.FC = () => {
                         lineHeight: 1.6,
                       }}
                     >
-                      Can't find your order or have questions about your
-                      delivery?
+                      {tr('track.needHelpText')}
                     </div>
                     <Button
                       as="a"
@@ -1034,8 +1028,8 @@ export const TrackingPage: React.FC = () => {
                       $variant="outline"
                       style={{ fontSize: t.fontSizes.sm, padding: "9px 22px" }}
                     >
-                      Contact Support
-                    </Button>
+{tr('track.contactSupport')}
+</Button>
                   </div>
                 </Card>
               </div>
@@ -1058,8 +1052,8 @@ export const TrackingPage: React.FC = () => {
                   letterSpacing: "3px",
                 }}
               >
-                Helpful Tips
-              </span>
+{tr('track.tipsLabel')}
+</span>
               <h2
                 style={{
                   fontFamily: t.fonts.body,
@@ -1069,48 +1063,44 @@ export const TrackingPage: React.FC = () => {
                   margin: "8px 0 0",
                 }}
               >
-                How to Track Your Order
-              </h2>
+{tr('track.tipsTitle')}
+</h2>
             </div>
             <TipsGrid>
               <TipCard>
                 <TipIconWrap>
                   <Mail size={22} />
                 </TipIconWrap>
-                <TipTitle>Check Your Email</TipTitle>
+                <TipTitle>{tr('track.tip1')}</TipTitle>
                 <TipText>
-                  Your tracking code was emailed to you when your order was
-                  shipped.
+                  {tr('track.tip1t')}
                 </TipText>
               </TipCard>
               <TipCard>
                 <TipIconWrap>
                   <Hash size={22} />
                 </TipIconWrap>
-                <TipTitle>Use Order Number</TipTitle>
+                <TipTitle>{tr('track.tip2')}</TipTitle>
                 <TipText>
-                  You can also enter your order number (e.g. ORD-1A2B) to look
-                  up your shipment.
+                  {tr('track.tip2t')}
                 </TipText>
               </TipCard>
               <TipCard>
                 <TipIconWrap>
                   <Clock size={22} />
                 </TipIconWrap>
-                <TipTitle>Processing Time</TipTitle>
+                <TipTitle>{tr('track.tip3')}</TipTitle>
                 <TipText>
-                  Orders are typically processed and dispatched within 24 hours
-                  of placement.
+                  {tr('track.tip3t')}
                 </TipText>
               </TipCard>
               <TipCard>
                 <TipIconWrap>
                   <HeadphonesIcon size={22} />
                 </TipIconWrap>
-                <TipTitle>Need Help?</TipTitle>
+                <TipTitle>{tr('track.tip4')}</TipTitle>
                 <TipText>
-                  Contact our support team if you have trouble locating your
-                  order.
+                  {tr('track.tip4t')}
                 </TipText>
               </TipCard>
             </TipsGrid>

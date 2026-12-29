@@ -8,6 +8,7 @@ const clone = (v) => (v === undefined ? v : structuredCloneSafe(v));
 function structuredCloneSafe(v) {
   if (v === null || typeof v !== 'object') return v;
   if (typeof v.toMillis === 'function') return v; // fake Timestamp is immutable
+  if (v instanceof Date) return new Date(v.getTime()); // real Firestore stores Dates as Timestamps
   if (Array.isArray(v)) return v.map(structuredCloneSafe);
   const out = {};
   for (const [k, val] of Object.entries(v)) out[k] = structuredCloneSafe(val);
@@ -19,6 +20,9 @@ class FakeTimestamp {
   toMillis() { return this._ms; }
   toDate() { return new Date(this._ms); }
 }
+
+// Firestore compares array elements by deep equality, not identity.
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 const SENTINEL = Symbol('fieldValue');
 const FieldValue = {
@@ -50,8 +54,8 @@ const resolve = (current, v) => {
   switch (v[SENTINEL]) {
     case 'ts': return new FakeTimestamp();
     case 'inc': return (Number(current) || 0) + v.n;
-    case 'union': return [...(Array.isArray(current) ? current : []), ...v.items.filter((i) => !(current || []).includes(i))];
-    case 'remove': return (Array.isArray(current) ? current : []).filter((i) => !v.items.includes(i));
+    case 'union': return [...(Array.isArray(current) ? current : []), ...v.items.filter((i) => !(current || []).some((c) => same(c, i)))];
+    case 'remove': return (Array.isArray(current) ? current : []).filter((i) => !v.items.some((r) => same(r, i)));
     default: return undefined;
   }
 };
@@ -85,6 +89,7 @@ const OPS = {
 };
 
 function createFakeFirestore() {
+  let txQueue = Promise.resolve();
   const store = new Map(); // collection -> Map(id -> data)
   const col = (name) => { if (!store.has(name)) store.set(name, new Map()); return store.get(name); };
 
@@ -142,7 +147,10 @@ function createFakeFirestore() {
         commit: async () => { for (const op of ops) await op(); },
       };
     },
-    runTransaction: async (fn) => {
+    // Firestore transactions are serializable; model that with a queue so concurrent
+    // callers cannot both read the same stale value (this is what makes oversell tests meaningful).
+    runTransaction: (fn) => {
+      const run = async () => {
       const ops = [];
       const tx = {
         get: (ref) => ref.get(),
@@ -153,6 +161,10 @@ function createFakeFirestore() {
       const out = await fn(tx);
       for (const op of ops) await op();
       return out;
+      };
+      const next = txQueue.then(run, run);
+      txQueue = next.catch(() => {});
+      return next;
     },
   };
 

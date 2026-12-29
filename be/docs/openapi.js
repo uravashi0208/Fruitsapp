@@ -27,7 +27,7 @@ const schemas = {
     properties: { id: { type: 'string' }, name: { type: 'string' }, slug: { type: 'string' }, description: { type: 'string' }, category: { type: 'string' }, price: { type: 'number' }, originalPrice: { type: 'number', nullable: true }, stock: { type: 'integer' }, sku: { type: 'string' }, status: { type: 'string', enum: ['active', 'inactive', 'draft'] }, isFeatured: { type: 'boolean' }, rating: { type: 'number' }, reviewCount: { type: 'integer' }, tags: { type: 'array', items: { type: 'string' } }, thumbnail: { type: 'string' }, images: { type: 'array', items: { type: 'string' } } },
   },
   ProductInput: { type: 'object', required: ['name', 'price'], properties: { name: { type: 'string' }, price: { type: 'number', minimum: 0 }, stock: { type: 'integer', minimum: 0 }, category: { type: 'string' }, description: { type: 'string' }, status: { type: 'string', enum: ['active', 'inactive', 'draft'] }, isFeatured: { type: 'boolean' } } },
-  OrderItem: { type: 'object', required: ['price'], properties: { productId: { type: 'string' }, name: { type: 'string' }, price: { type: 'number' }, quantity: { type: 'integer', minimum: 1 } } },
+  OrderItem: { type: 'object', required: ['productId'], description: 'Only productId and quantity are trusted; name and price are looked up on the server.', properties: { productId: { type: 'string' }, name: { type: 'string', readOnly: true }, price: { type: 'number', readOnly: true }, quantity: { type: 'integer', minimum: 1 } } },
   OrderRequest: {
     type: 'object', required: ['items', 'billing', 'payment'],
     properties: {
@@ -43,11 +43,18 @@ const schemas = {
 };
 
 // ── Hand-written operation detail, keyed "METHOD /openapi/path" ───────────────
+const langParam = { name: 'lang', in: 'query', schema: { type: 'string', enum: ['en', 'de', 'pl'] }, description: 'Return database text (names, descriptions…) in this language; falls back to English per field' };
 const productQuery = [
+  langParam,
   { name: 'category', in: 'query', schema: { type: 'string' } },
   { name: 'search', in: 'query', schema: { type: 'string' } },
   { name: 'featured', in: 'query', schema: { type: 'boolean' } },
-  { name: 'limit', in: 'query', schema: { type: 'integer', default: 50 } },
+  { name: 'minPrice', in: 'query', schema: { type: 'number' } },
+  { name: 'maxPrice', in: 'query', schema: { type: 'number' } },
+  { name: 'inStock', in: 'query', schema: { type: 'boolean' }, description: 'Hide sold-out products' },
+  { name: 'sort', in: 'query', schema: { type: 'string', enum: ['newest', 'price_asc', 'price_desc', 'rating', 'name'], default: 'newest' } },
+  { name: 'page', in: 'query', schema: { type: 'integer', default: 1 } },
+  { name: 'limit', in: 'query', schema: { type: 'integer', default: 50, maximum: 200 }, description: 'Total matches are returned in the X-Total-Count header' },
 ];
 const detail = {
   'GET /health': { summary: 'Health check', responses: { 200: ok({ type: 'object', properties: { status: { type: 'string', example: 'ok' } } }) } },
@@ -64,11 +71,14 @@ const detail = {
   'POST /api/admin/products': { summary: 'Create a product (JSON, or multipart with thumbnail + images)', requestBody: json(ref('ProductInput')), responses: { 201: ok(envelope(ref('Product'))), 422: ok(ref('Error'), 'Validation error') } },
   'PUT /api/admin/products/{id}': { summary: 'Update a product', requestBody: json(ref('ProductInput')) },
   'PATCH /api/admin/products/{id}/status': { summary: 'Set product status', requestBody: json({ type: 'object', required: ['status'], properties: { status: { type: 'string', enum: ['active', 'inactive'] } } }) },
-  'POST /api/orders': { summary: 'Place an order (guest or logged in)', description: 'Totals are computed on the server: free shipping over 100, otherwise 9.99; 8 % tax. Stock is deducted in a transaction.', requestBody: json(ref('OrderRequest')), responses: { 201: ok(envelope(ref('Order'))), 422: ok(ref('Error'), 'Validation error') } },
+  'POST /api/orders': { summary: 'Place an order (guest or logged in)', description: 'Totals are computed on the server: free shipping over 100, otherwise 9.99; 8 % tax. Prices come from the product database, never from the client. Stock is checked and deducted in one transaction (409 if not enough).', requestBody: json(ref('OrderRequest')), responses: { 201: ok(envelope(ref('Order'))), 409: ok(ref('Error'), 'Out of stock / unavailable'), 429: ok(ref('Error'), 'Rate limited'), 422: ok(ref('Error'), 'Validation error') } },
   'GET /api/orders/my': { summary: 'My orders', responses: { 200: ok(envelope({ type: 'array', items: ref('Order') })) } },
   'GET /api/orders/lookup': { summary: 'Look up orders by e-mail', parameters: [{ name: 'email', in: 'query', required: true, schema: { type: 'string', format: 'email' } }] },
   'POST /api/orders/my/{id}/cancel': { summary: 'Cancel my order' },
   'GET /api/admin/orders': { summary: 'List all orders (admin/editor)' },
+  'GET /api/admin/orders/sales/daily': { summary: 'Daily revenue series (zero-filled) for charts', parameters: [{ name: 'days', in: 'query', schema: { type: 'integer', default: 30, maximum: 366 } }] },
+  'GET /api/admin/orders/export.csv': { summary: 'Download orders as CSV (honours status / paymentStatus / paymentMethod / search filters)', responses: { 200: { description: 'CSV file', content: { 'text/csv': { schema: { type: 'string' } } } } } },
+  'GET /health/ready': { summary: 'Readiness probe (checks Firestore)' },
   'PATCH /api/admin/orders/{id}/status': { summary: 'Advance an order through its lifecycle' },
   'POST /api/coupons/apply': { summary: 'Validate a coupon against an order total', requestBody: json({ type: 'object', required: ['code'], properties: { code: { type: 'string', example: 'WELCOME10' }, orderTotal: { type: 'number' } } }) },
   'POST /api/contact': { summary: 'Send a contact-form message', requestBody: json({ type: 'object', required: ['name', 'email', 'message'], properties: { name: { type: 'string' }, email: { type: 'string', format: 'email' }, subject: { type: 'string' }, message: { type: 'string' } } }) },

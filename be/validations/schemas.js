@@ -59,7 +59,13 @@ const updateUserSchema = Joi.object({
 });
 
 // ── Product Category ──────────────────────────────────────────────────────────
+// Optional per-language overrides of the text fields: { de: { name: "…" }, pl: { … } }
+const translationsSchema = Joi.object()
+  .pattern(Joi.string().valid("de", "pl"), Joi.object().pattern(Joi.string().max(60), Joi.string().allow("").max(20000)))
+  .optional();
+
 const categorySchema = Joi.object({
+  translations: translationsSchema,
   name: Joi.string().min(1).max(100).required(),
   description: Joi.string().max(500).allow("").optional(),
   slug: Joi.string().lowercase().optional(),
@@ -73,6 +79,7 @@ const updateCategorySchema = categorySchema.fork(["name"], (field) =>
 
 // ── Product ───────────────────────────────────────────────────────────────────
 const productSchema = Joi.object({
+  translations: translationsSchema,
   name: Joi.string().min(1).max(200).required(),
   slug: Joi.string().lowercase().optional(),
   description: Joi.string().max(5000).allow("").optional(),
@@ -110,6 +117,7 @@ const updateProductSchema = productSchema
 
 // ── Hero Slider ───────────────────────────────────────────────────────────────
 const sliderSchema = Joi.object({
+  translations: translationsSchema,
   title: Joi.string().min(1).max(200).required(),
   subtitle: Joi.string().max(300).allow("").optional(),
   buttonText: Joi.string().max(100).allow("").optional(),
@@ -120,6 +128,7 @@ const sliderSchema = Joi.object({
 
 // ── Testimonial ───────────────────────────────────────────────────────────────
 const testimonySchema = Joi.object({
+  translations: translationsSchema,
   name: Joi.string().min(1).max(100).required(),
   position: Joi.string().max(100).allow("").optional(),
   message: Joi.string().min(1).max(1000).required(),
@@ -186,6 +195,7 @@ const settingsSchema = Joi.object({
 
 // ── Blog ──────────────────────────────────────────────────────────────────────
 const blogSchema = Joi.object({
+  translations: translationsSchema,
   title: Joi.string().min(1).max(300).optional(),
   slug: Joi.string().lowercase().optional(),
   excerpt: Joi.string().max(500).allow("").optional(),
@@ -238,7 +248,7 @@ const orderSchema = Joi.object({
           .optional(),
         productName: Joi.string().allow("").optional(),
         name: Joi.string().allow("").optional(),
-        price: Joi.number().min(0).required(),
+        price: Joi.number().min(0).optional(), // ignored: the server prices from the product
         qty: Joi.number().integer().min(1).optional(),
         quantity: Joi.number().integer().min(1).optional(),
         image: Joi.string().allow("").optional(),

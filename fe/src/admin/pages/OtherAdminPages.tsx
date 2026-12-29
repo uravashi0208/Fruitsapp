@@ -889,6 +889,7 @@ const PM_LABELS: Record<string, string> = {
 const pmLabel = (m: string) => `${PM_ICONS[m] ?? "💰"} ${PM_LABELS[m] ?? m}`;
 
 export const OrdersPage: React.FC = () => {
+  const [csvBusy, setCsvBusy] = useState(false);
   const dispatch = useAdminDispatch();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
@@ -976,6 +977,19 @@ export const OrdersPage: React.FC = () => {
         subtitle="All orders with payment & card details"
         actions={
           <>
+            <button
+              type="button"
+              disabled={csvBusy}
+              onClick={async () => {
+                setCsvBusy(true);
+                try { await adminOrdersApi.exportCsv(query as any); }
+                catch (e: any) { window.alert(e?.message || "CSV download failed"); }
+                finally { setCsvBusy(false); }
+              }}
+              style={{ border: "1px solid #c0dad0", background: "#fff", borderRadius: 8, padding: "8px 14px", fontSize: 14, cursor: csvBusy ? "wait" : "pointer", color: "#2a4a3d" }}
+            >
+              {csvBusy ? "Preparing…" : "Download all (CSV)"}
+            </button>
             <ExportDropdown
               loading={exportLoading}
               onExport={async (fmt) => {

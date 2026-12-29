@@ -3,6 +3,7 @@ import { Section, Reveal, Button, Fx } from '../common';
 import { SplitText } from '../motion/SplitText';
 import { Magnetic } from '../motion/Magnetic';
 import { Parallax } from '../motion/Parallax';
+import { useTranslation } from 'react-i18next';
 
 const useCountdown = (daysAhead = 3) => {
   const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -25,11 +26,14 @@ const useCountdown = (daysAhead = 3) => {
 interface Props { bg?: string; productName?: string; originalPrice?: string; dealPrice?: string; description?: string }
 
 export const DealOfTheDay: React.FC<Props> = ({
-  bg = '/images/image_6.jpg', productName = 'The Harvest Bowl', originalPrice = '$10', dealPrice = '$5',
-  description = 'Fresh, organic produce at unbeatable prices — only for a limited time.',
+  bg = '/images/image_6.jpg', productName, originalPrice = '$10', dealPrice = '$5',
+  description,
 }) => {
+  const { t: tr } = useTranslation();
   const t = useCountdown();
-  const units = [['Days', t.days], ['Hours', t.hours], ['Min', t.minutes], ['Sec', t.seconds]] as const;
+  const units = [['days', t.days], ['hours', t.hours], ['min', t.minutes], ['sec', t.seconds]] as const;
+  const name = productName ?? tr('home.deal.name');
+  const desc = description ?? tr('home.deal.description');
 
   return (
     <section className="vf-dark position-relative overflow-hidden" style={{ background: 'var(--vf-ink)' }}>
@@ -42,17 +46,17 @@ export const DealOfTheDay: React.FC<Props> = ({
         <div className="row align-items-center">
           <div className="col-lg-7">
             <Reveal>
-              <span className="vf-eyebrow">Deal of the day</span>
+              <span className="vf-eyebrow">{tr('home.deal.eyebrow')}</span>
               <div className="vf-display text-white vf-outline mb-0" style={{ fontSize: 'clamp(6rem, 22vw, 17rem)', lineHeight: .8 }}>50%</div>
-              <SplitText as="h2" className="vf-title text-white mt-4 mb-3">{`${productName.split(' ').slice(0, -1).join(' ')} *${productName.split(' ').slice(-1)}*`}</SplitText>
-              <p className="text-white opacity-75 mb-4" style={{ maxWidth: 440 }}>{description}</p>
+              <SplitText as="h2" className="vf-title text-white mt-4 mb-3">{`${name.split(' ').slice(0, -1).join(' ')} *${name.split(' ').slice(-1)}*`}</SplitText>
+              <p className="text-white opacity-75 mb-4" style={{ maxWidth: 440 }}>{desc}</p>
               <p className="mb-4 d-flex align-items-baseline gap-3 text-white">
                 <span className="vf-stat-num">{dealPrice}</span><del className="opacity-50 fs-4">{originalPrice}</del>
               </p>
               <div className="d-flex flex-wrap gap-2 mb-5">
-                {units.map(([label, n]) => <div key={label} className="vf-glass vf-timer-unit text-white"><b>{String(n).padStart(2, '0')}</b><small>{label}</small></div>)}
+                {units.map(([label, n]) => <div key={label} className="vf-glass vf-timer-unit text-white"><b>{String(n).padStart(2, '0')}</b><small>{tr(`home.deal.${label}`)}</small></div>)}
               </div>
-              <Magnetic><Button to="/shop" size="lg" data-cursor="Grab">Grab the deal</Button></Magnetic>
+              <Magnetic><Button to="/shop" size="lg" data-cursor="Grab">{tr('home.deal.grab')}</Button></Magnetic>
             </Reveal>
           </div>
         </div>

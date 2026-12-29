@@ -9,3 +9,4 @@ window.matchMedia = window.matchMedia || ((q: string) => ({
   addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false,
 })) as any;
 window.scrollTo = (() => {}) as any;
+import './i18n';

@@ -26,9 +26,15 @@ const { productSchema, updateProductSchema, paginationSchema, validate } = requi
 const publicRouter = Router();
 
 publicRouter.get('/', asyncHandler(async (req, res) => {
-  const { category, limit = 50, search = '', featured } = req.query;
-  const products = await productService.listActiveProducts({ category, limit, search, featured: featured === 'true' });
-  success(res, products);
+  const { category, limit = 50, page = 1, search = '', featured, minPrice, maxPrice, inStock, sort } = req.query;
+  const result = await productService.searchActiveProducts({
+    category, limit, page, search, minPrice, maxPrice, sort,
+    featured: featured === 'true', inStock: inStock === 'true',
+  });
+  // Plain array (as before) so existing clients keep working; pagination travels in headers.
+  res.set('X-Total-Count', String(result.total)).set('X-Page', String(result.page)).set('X-Limit', String(result.limit));
+  res.set('Access-Control-Expose-Headers', 'X-Total-Count, X-Page, X-Limit');
+  success(res, result.products);
 }));
 
 publicRouter.get('/:id', asyncHandler(async (req, res) => {

@@ -12,6 +12,7 @@ const asyncHandler    = require('../utils/asyncHandler');
 const { success }     = require('../utils/response');
 const { AppError }    = require('../middleware/errorHandler');
 const { optionalAuth }    = require('../middleware/auth');
+const { db }          = require('../config/firebase');
 const stripeService   = require('../services/stripeService');
 const orderService    = require('../services/orderService');
 const cardService     = require('../services/cardService');
@@ -118,6 +119,10 @@ router.post(
       return res.status(400).send('Webhook Error: ' + err.message);
     }
 
+    // Stripe retries deliveries (and may send the same event twice): process each event id once.
+    const seen = db.collection('stripe_events').doc(event.id);
+    if ((await seen.get()).exists) return res.json({ received: true, duplicate: true });
+
     switch (event.type) {
       case 'payment_intent.succeeded': {
         const intent  = event.data.object;
@@ -176,10 +181,27 @@ router.post(
         break;
       }
 
+      case 'charge.refunded': {
+        const charge   = event.data.object;
+        const orderId  = charge.metadata?.orderId;
+        if (orderId && charge.refunded) {  // full refunds only
+          try {
+            await orderService.updatePaymentStatus(orderId, {
+              paymentStatus: 'refunded',
+              note: 'Stripe refund recorded via webhook',
+            });
+          } catch (e) {
+            console.error('Webhook: refund update failed', orderId, e.message);
+          }
+        }
+        break;
+      }
+
       default:
         break;
     }
 
+    await seen.set({ type: event.type, receivedAt: new Date().toISOString() });
     res.json({ received: true });
   })
 );

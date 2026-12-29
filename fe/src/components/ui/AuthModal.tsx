@@ -6,6 +6,7 @@
  * - After success: JWT saved, user state updated, modal closes
  * - No separate /login page needed — stays on current page
  */
+import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react';
 import styled, { keyframes, css } from 'styled-components';
 import { X, Eye, EyeOff, Loader, User, Lock, Mail, Phone } from 'lucide-react';
@@ -272,6 +273,7 @@ async function apiAuth(endpoint: string, body: object): Promise<{ accessToken: s
 
 // ─── Component ────────────────────────────────────────────────
 const AuthModal: React.FC<Props> = ({ isOpen, initialMode = 'login', onClose, onSuccess }) => {
+  const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [loading, setLoading] = useState(false);
@@ -293,9 +295,9 @@ const AuthModal: React.FC<Props> = ({ isOpen, initialMode = 'login', onClose, on
 
   const validate = (): boolean => {
     const errs: Record<string, string> = {};
-    if (mode === 'register' && !form.name.trim()) errs.name = 'Name is required';
-    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) errs.email = 'Valid email required';
-    if (!form.password || form.password.length < 6) errs.password = 'Min 6 characters';
+    if (mode === 'register' && !form.name.trim()) errs.name = t('auth.nameReq');
+    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) errs.email = t('auth.emailReq');
+    if (!form.password || form.password.length < 6) errs.password = t('auth.passMin');
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -311,11 +313,11 @@ const AuthModal: React.FC<Props> = ({ isOpen, initialMode = 'login', onClose, on
 
       const result = await apiAuth(mode, payload);
       setTokens(result.accessToken, result.refreshToken);
-      dispatch(showToast({ message: mode === 'login' ? `Welcome back, ${result.user.name?.split(' ')[0]}!` : `Account created! Welcome, ${result.user.name?.split(' ')[0]}!`, type: 'success' }));
+      dispatch(showToast({ message: t(mode === 'login' ? 'auth.welcomeBack' : 'auth.created', { name: result.user.name?.split(' ')[0] }), type: 'success' }));
       onSuccess(result.user);
       onClose();
     } catch (err: any) {
-      dispatch(showToast({ message: err.message || 'Authentication failed', type: 'error' }));
+      dispatch(showToast({ message: err.message || t('auth.failed'), type: 'error' }));
       setErrors({ form: err.message });
     } finally {
       setLoading(false);
@@ -333,12 +335,12 @@ const AuthModal: React.FC<Props> = ({ isOpen, initialMode = 'login', onClose, on
         <Header>
           <CloseBtn onClick={onClose}><X size={15} /></CloseBtn>
           <Logo>🌿 Vegefoods</Logo>
-          <Subtitle>{mode === 'login' ? 'Sign in to your account' : 'Create a free account'}</Subtitle>
+          <Subtitle>{mode === 'login' ? t('auth.signInSub') : t('auth.registerSub')}</Subtitle>
         </Header>
 
         <TabRow>
-          <Tab $active={mode === 'login'} onClick={() => { setMode('login'); setErrors({}); }}>Sign In</Tab>
-          <Tab $active={mode === 'register'} onClick={() => { setMode('register'); setErrors({}); }}>Create Account</Tab>
+          <Tab $active={mode === 'login'} onClick={() => { setMode('login'); setErrors({}); }}>{t('auth.signIn')}</Tab>
+          <Tab $active={mode === 'register'} onClick={() => { setMode('register'); setErrors({}); }}>{t('auth.createAccount')}</Tab>
         </TabRow>
 
         <Body>
@@ -347,17 +349,17 @@ const AuthModal: React.FC<Props> = ({ isOpen, initialMode = 'login', onClose, on
           <form onSubmit={handleSubmit} noValidate>
             {mode === 'register' && (
               <Field>
-                <Label>Full Name</Label>
+                <Label>{t('auth.fullName')}</Label>
                 <InputWrap>
                   <InputIcon><User size={15} /></InputIcon>
-                  <StyledInput placeholder="Your full name" value={form.name} onChange={set('name')} $hasError={!!errors.name} />
+                  <StyledInput placeholder={t('auth.fullNamePh')} value={form.name} onChange={set('name')} $hasError={!!errors.name} />
                 </InputWrap>
                 {errors.name && <ErrorMsg>{errors.name}</ErrorMsg>}
               </Field>
             )}
 
             <Field>
-              <Label>Email Address</Label>
+              <Label>{t('auth.email')}</Label>
               <InputWrap>
                 <InputIcon><Mail size={15} /></InputIcon>
                 <StyledInput type="email" placeholder="you@example.com" value={form.email} onChange={set('email')} $hasError={!!errors.email} />
@@ -367,7 +369,7 @@ const AuthModal: React.FC<Props> = ({ isOpen, initialMode = 'login', onClose, on
 
             {mode === 'register' && (
               <Field>
-                <Label>Phone <span style={{ fontWeight: 400, textTransform: 'none', letterSpacing: 0 }}>(optional)</span></Label>
+                <Label>{t('auth.phone')} <span style={{ fontWeight: 400, textTransform: 'none', letterSpacing: 0 }}>{t('auth.optional')}</span></Label>
                 <InputWrap>
                   <InputIcon><Phone size={15} /></InputIcon>
                   <StyledInput placeholder="+1 555 000 0000" value={form.phone} onChange={set('phone')} />
@@ -376,10 +378,10 @@ const AuthModal: React.FC<Props> = ({ isOpen, initialMode = 'login', onClose, on
             )}
 
             <Field>
-              <Label>Password</Label>
+              <Label>{t('auth.password')}</Label>
               <InputWrap>
                 <InputIcon><Lock size={15} /></InputIcon>
-                <StyledInput type={showPass ? 'text' : 'password'} placeholder={mode === 'register' ? 'Min 6 characters' : 'Your password'} value={form.password} onChange={set('password')} $hasError={!!errors.password} />
+                <StyledInput type={showPass ? 'text' : 'password'} placeholder={mode === 'register' ? t('auth.minPh') : t('auth.passPh')} value={form.password} onChange={set('password')} $hasError={!!errors.password} />
                 <ToggleEye type="button" onClick={() => setShowPass(s => !s)}>
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </ToggleEye>
@@ -389,26 +391,26 @@ const AuthModal: React.FC<Props> = ({ isOpen, initialMode = 'login', onClose, on
 
             <SubmitBtn type="submit" $loading={loading} disabled={loading}>
               {loading && <Loader size={16} style={{ animation: 'spin 0.8s linear infinite' }} />}
-              {mode === 'login' ? 'Sign In' : 'Create Account'}
+              {mode === 'login' ? t('auth.signIn') : t('auth.createAccount')}
             </SubmitBtn>
           </form>
 
           {mode === 'register' && (
             <>
-              <Divider>Members get</Divider>
+              <Divider>{t('auth.membersGet')}</Divider>
               <BenefitsList>
-                <BenefitItem>Order history & tracking</BenefitItem>
-                <BenefitItem>Loyalty points (1pt per $1 spent)</BenefitItem>
-                <BenefitItem>Faster checkout — saved address</BenefitItem>
-                <BenefitItem>Wishlist saved to your account</BenefitItem>
+                <BenefitItem>{t('auth.b1')}</BenefitItem>
+                <BenefitItem>{t('auth.b2')}</BenefitItem>
+                <BenefitItem>{t('auth.b3')}</BenefitItem>
+                <BenefitItem>{t('auth.b4')}</BenefitItem>
               </BenefitsList>
             </>
           )}
 
           <p style={{ textAlign: 'center', marginTop: 16, fontSize: 13, color: theme.colors.text }}>
-            {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
+            {mode === 'login' ? t('auth.noAccount') : t('auth.haveAccount')}
             <SwitchLink type="button" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setErrors({}); }}>
-              {mode === 'login' ? 'Sign up free' : 'Sign in'}
+              {mode === 'login' ? t('auth.signUpFree') : t('auth.signInLink')}
             </SwitchLink>
           </p>
         </Body>

@@ -4,6 +4,7 @@ import { Button, IconBox, Fx } from '../common';
 import { SplitText } from '../motion/SplitText';
 import { Magnetic } from '../motion/Magnetic';
 import { resolveImage } from '../../utils/image';
+import { useTranslation } from 'react-i18next';
 
 export interface SlideData {
   id?: string; image?: string; bg?: string; title: string;
@@ -15,6 +16,7 @@ interface Props { slides: SlideData[]; loading?: boolean; interval?: number }
 const accentLast = (t: string) => t.replace(/(\S+)\s*$/, '*$1*');
 
 export const HeroSlider: React.FC<Props> = ({ slides, loading = false, interval = 6500 }) => {
+  const { t } = useTranslation();
   const [index, setIndex] = useState(0);
   const go = (n: number) => setIndex((n + slides.length) % slides.length);
 
@@ -46,34 +48,34 @@ export const HeroSlider: React.FC<Props> = ({ slides, loading = false, interval 
           {sub && <span className="vf-eyebrow vf-rise">{sub}</span>}
           <SplitText as="h1" className="vf-display text-white mb-5">{accentLast(current.title)}</SplitText>
           <div className="d-flex flex-wrap align-items-center gap-3 vf-rise" style={{ '--vf-delay': '600ms' } as React.CSSProperties}>
-            <Magnetic><Button to={current.buttonLink || '/shop'} size="lg" variant="primary" data-cursor="Go">{current.buttonText || 'Shop the harvest'}</Button></Magnetic>
-            <Magnetic><Button to="/about" size="lg" variant="glass">Our story</Button></Magnetic>
+            <Magnetic><Button to={current.buttonLink || '/shop'} size="lg" variant="primary" data-cursor="Go">{current.buttonText || t('hero.shopHarvest')}</Button></Magnetic>
+            <Magnetic><Button to="/about" size="lg" variant="glass">{t('hero.ourStory')}</Button></Magnetic>
           </div>
         </div>
       </div>
 
       <div className="vf-hero-chip vf-glass d-none d-lg-flex align-items-center gap-3 text-white vf-rise" style={{ '--vf-delay': '900ms' } as React.CSSProperties}>
         <span className="vf-icon-box brand sm"><Truck size={16} /></span>
-        <div className="lh-sm"><b className="d-block">Free delivery</b><small className="opacity-75">on orders over $100</small></div>
+        <div className="lh-sm"><b className="d-block">{t('hero.freeDelivery')}</b><small className="opacity-75">{t('hero.freeDeliveryText')}</small></div>
       </div>
 
       <div className="vf-hero-foot">
         <div className="container d-flex align-items-end justify-content-between gap-4">
           <div className="d-flex align-items-center gap-4">
-            <span className="vf-scroll-cue d-none d-md-inline-flex"><i /> Scroll</span>
+            <span className="vf-scroll-cue d-none d-md-inline-flex"><i /> {t('hero.scroll')}</span>
             {slides.length > 1 && (
               <div className="d-flex align-items-center gap-3 text-white">
                 <span className="vf-mono">{pad(index + 1)} <span style={{ color: 'var(--vf-lime)' }}>/</span> {pad(slides.length)}</span>
                 <div className="vf-progress" style={{ '--vf-interval': `${interval}ms` } as React.CSSProperties}>
-                  {slides.map((_, i) => <button key={`${i}-${i === index ? index : ''}`} className={i === index ? 'is-active' : i < index ? 'is-done' : ''} onClick={() => setIndex(i)} aria-label={`Go to slide ${i + 1}`} />)}
+                  {slides.map((_, i) => <button key={`${i}-${i === index ? index : ''}`} className={i === index ? 'is-active' : i < index ? 'is-done' : ''} onClick={() => setIndex(i)} aria-label={t('hero.goToSlide', { n: i + 1 })} />)}
                 </div>
               </div>
             )}
           </div>
           {slides.length > 1 && (
             <div className="d-none d-md-flex gap-2">
-              <IconBox onClick={() => go(index - 1)} label="Previous slide" className="vf-glass"><ChevronLeft size={20} /></IconBox>
-              <IconBox onClick={() => go(index + 1)} label="Next slide" className="vf-glass"><ChevronRight size={20} /></IconBox>
+              <IconBox onClick={() => go(index - 1)} label={t('hero.prev')} className="vf-glass"><ChevronLeft size={20} /></IconBox>
+              <IconBox onClick={() => go(index + 1)} label={t('hero.next')} className="vf-glass"><ChevronRight size={20} /></IconBox>
             </div>
           )}
         </div>

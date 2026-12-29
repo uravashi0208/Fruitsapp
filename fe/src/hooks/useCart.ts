@@ -1,9 +1,12 @@
-import { useCallback } from 'react';
+import { useCallback, useContext } from 'react';
+import { AuthContext } from './useAuth';
+import { wishlistApi } from '../api/storefront';
 import { useAppDispatch, useAppSelector } from '../store';
 import { addToCart, removeFromCart, updateQuantity, isInStock } from '../store/cartSlice';
 import { toggleWishlist } from '../store/wishlistSlice';
 import { showToast } from '../store/uiSlice';
 import { Product } from '../types';
+import i18n from '../i18n';
 
 // ── Cart Hook ────────────────────────────────────────────────
 export const useCart = () => {
@@ -18,7 +21,7 @@ export const useCart = () => {
   const addItem = useCallback(
     (product: Product) => {
       if (!isInStock(product)) {
-        dispatch(showToast({ message: `${product.name} is out of stock`, type: 'error' }));
+        dispatch(showToast({ message: i18n.t('toast.outOfStock', { name: product.name }), type: 'error' }));
         return;
       }
       // Check if adding would exceed available stock
@@ -27,13 +30,13 @@ export const useCart = () => {
       const maxStock = product.stock ?? Infinity;
       if (currentQty >= maxStock) {
         dispatch(showToast({
-          message: `Only ${maxStock} unit${maxStock === 1 ? '' : 's'} available for ${product.name}`,
+          message: i18n.t('toast.onlyUnits', { count: maxStock, name: product.name }),
           type: 'error',
         }));
         return;
       }
       dispatch(addToCart(product));
-      dispatch(showToast({ message: `${product.name} added to cart!`, type: 'success' }));
+      dispatch(showToast({ message: i18n.t('toast.added', { name: product.name }), type: 'success' }));
     },
     [dispatch, items]
   );
@@ -59,6 +62,7 @@ export const useCart = () => {
 export const useWishlist = () => {
   const dispatch = useAppDispatch();
   const items = useAppSelector((s) => s.wishlist.items);
+  const { isLoggedIn } = useContext(AuthContext);
 
   const isWishlisted = useCallback(
     (id: number) => items.some((i) => i.id === id),
@@ -69,16 +73,23 @@ export const useWishlist = () => {
     (product: Product) => {
       const already = items.some((i) => i.id === product.id);
       dispatch(toggleWishlist(product));
+      if (isLoggedIn) {
+        // optimistic UI; roll back if the server refuses
+        (already ? wishlistApi.remove(product.id) : wishlistApi.add(product.id)).catch(() => {
+          dispatch(toggleWishlist(product));
+          dispatch(showToast({ message: i18n.t('toast.wishFail'), type: 'error' }));
+        });
+      }
       dispatch(
         showToast({
           message: already
-            ? `${product.name} removed from wishlist`
-            : `${product.name} added to wishlist ♥`,
+            ? i18n.t('toast.wishRemoved', { name: product.name })
+            : i18n.t('toast.wishAdded', { name: product.name }),
           type: already ? 'info' : 'success',
         })
       );
     },
-    [dispatch, items]
+    [dispatch, items, isLoggedIn]
   );
 
   return { items, isWishlisted, toggle, count: items.length };

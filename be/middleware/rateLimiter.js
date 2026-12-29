@@ -17,4 +17,13 @@ const authRateLimiter = rateLimit({
   message: { success: false, message: 'Too many auth attempts. Please wait before trying again.' },
 });
 
-module.exports = { globalRateLimiter, authRateLimiter };
+// Checkout and guest order look-up: cheap to abuse (stock holds, e-mail enumeration).
+const orderRateLimiter = rateLimit({
+  windowMs: RATE_LIMIT_WINDOW_MS,
+  max:      Number(process.env.ORDER_RATE_LIMIT_MAX) || 30,
+  standardHeaders: true,
+  legacyHeaders:   false,
+  message: { success: false, message: 'Too many order requests. Please try again later.' },
+});
+
+module.exports = { globalRateLimiter, authRateLimiter, orderRateLimiter };

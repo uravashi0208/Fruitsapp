@@ -3,6 +3,7 @@ import { Send, Star, MessageSquareText } from 'lucide-react';
 import { Button, Input, TextArea, Rating, Skeleton, Pagination } from '../common';
 import { reviewsApi, ApiReview } from '../../api/storefront';
 import { getAccessToken } from '../../api/client';
+import { dateLocale } from '../../utils/locale';
 
 const PER_PAGE = 5;
 
@@ -66,7 +67,7 @@ export const ReviewForm: React.FC<{ productId: string; onSubmitted: () => void }
 };
 
 const ReviewItem: React.FC<{ review: ApiReview }> = ({ review }) => {
-  const date = review.createdAt ? new Date(review.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+  const date = review.createdAt ? new Date(review.createdAt).toLocaleDateString(dateLocale(), { year: 'numeric', month: 'short', day: 'numeric' }) : '';
   return (
     <li className="card p-3">
       <div className="d-flex align-items-center gap-3">

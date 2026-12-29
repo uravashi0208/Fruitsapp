@@ -4,7 +4,7 @@
  * contacts, wishlist.
  */
 
-import api, { setTokens, clearTokens } from "./client";
+import api, { setTokens, clearTokens, API_BASE, getAccessToken } from "./client";
 
 // ─── Generic wrappers ─────────────────────────────────────────
 interface Ok<T> {
@@ -418,7 +418,34 @@ export interface OrderQuery {
   sortDir?: string;
 }
 
+export interface DailySales {
+  days: number;
+  series: { date: string; revenue: number; orders: number }[];
+  totals: { revenue: number; orders: number };
+}
+
+/** Authenticated file download (an <a href> cannot send the Bearer token). */
+export const downloadAuthed = async (path: string, filename: string): Promise<void> => {
+  const res = await fetch(`${API_BASE}${path}`, { headers: { Authorization: `Bearer ${getAccessToken() ?? ""}` } });
+  if (!res.ok) throw new Error(res.status === 401 ? "Session expired. Please sign in again." : `Download failed (${res.status})`);
+  const url = URL.createObjectURL(await res.blob());
+  const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
 export const adminOrdersApi = {
+  dailySales: (days = 30) =>
+    api.get<Ok<DailySales>>(`/api/admin/orders/sales/daily?days=${days}`),
+
+  exportCsv: (query: OrderQuery = {}) =>
+    downloadAuthed(
+      `/api/admin/orders/export.csv?${qs({ status: query.status, paymentStatus: query.paymentStatus, search: query.search } as Record<string, unknown>)}`,
+      `orders-${new Date().toISOString().slice(0, 10)}.csv`,
+    ),
+
   list: (query: OrderQuery = {}) =>
     api.get<Paginated<Order>>(
       `/api/admin/orders?${qs(query as Record<string, unknown>)}`,

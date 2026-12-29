@@ -1,3 +1,6 @@
+const logger = require('../utils/logger');
+const { captureException } = require('../utils/sentry');
+
 class AppError extends Error {
   constructor(message, statusCode = 500, code = null) {
     super(message);
@@ -23,6 +26,10 @@ const errorHandler = (err, req, res, _next) => {
   if (err.code === 'LIMIT_FILE_SIZE')    return res.status(413).json({ success: false, message: 'File too large. Max 5 MB.' });
 
   const statusCode = err.statusCode || 500;
+  if (statusCode >= 500) {
+    (req.log || logger).error({ err, reqId: req.id }, 'unhandled error');
+    captureException(err, { requestId: req.id, url: req.originalUrl });
+  }
   const message    = err.isOperational ? err.message : 'Internal server error';
 
   res.status(statusCode).json({

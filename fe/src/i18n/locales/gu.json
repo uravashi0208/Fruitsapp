@@ -1,0 +1,43 @@
+{
+  "lang": { "label": "ભાષા" },
+  "nav": {
+    "home": "હોમ", "shop": "દુકાન", "about": "અમારા વિશે", "journal": "બ્લોગ", "contact": "સંપર્ક",
+    "login": "લૉગિન", "account": "મારું ખાતું", "orders": "મારા ઓર્ડર", "logout": "લૉગઆઉટ",
+    "accountMenu": "{{initials}} – ખાતાનું મેનુ", "cart_one": "કાર્ટ, {{count}} વસ્તુ", "cart_other": "કાર્ટ, {{count}} વસ્તુઓ",
+    "toggleMenu": "મેનુ ખોલો/બંધ કરો", "tagline": "તાજું · ઓર્ગેનિક · સ્થાનિક", "main": "મુખ્ય નેવિગેશન"
+  },
+  "common": {
+    "free": "મફત", "subtotal": "પેટા-કુલ", "shipping": "શિપિંગ", "total": "કુલ", "remove": "કાઢી નાખો",
+    "continueShopping": "ખરીદી ચાલુ રાખો", "addToCart": "કાર્ટમાં ઉમેરો", "outOfStock": "સ્ટોકમાં નથી",
+    "maxInCart": "કાર્ટમાં મહત્તમ જથ્થો", "signIn": "સાઇન ઇન", "createAccount": "ખાતું બનાવો"
+  },
+  "shop": {
+    "eyebrow": "દુકાન", "title": "તાજી *લણણી*", "inSeason": "સિઝનના ઉત્પાદનો",
+    "search": "શોધો…", "searchLabel": "ઉત્પાદનો શોધો", "price": "કિંમત", "priceRange": "કિંમત શ્રેણી",
+    "min": "ઓછામાં ઓછું $", "max": "વધુમાં વધુ $", "clear": "સાફ કરો", "sortLabel": "ઉત્પાદનો ગોઠવો", "categories": "શ્રેણીઓ",
+    "inStockOnly": "ફક્ત સ્ટોકમાં", "nothing": "કંઈ મળ્યું નહીં", "nothingText": "બીજી શ્રેણી અજમાવો અથવા ફિલ્ટર સાફ કરો.",
+    "reset": "ફિલ્ટર રીસેટ કરો", "loadMore": "વધુ બતાવો", "showing": "{{total}} માંથી {{shown}} બતાવ્યા",
+    "cat": { "All": "બધું", "Vegetables": "શાકભાજી", "Fruits": "ફળો", "Juice": "જ્યૂસ", "Dried": "સૂકો મેવો" },
+    "sort": { "Default": "ડિફૉલ્ટ", "Price: Low to High": "કિંમત: ઓછીથી વધુ", "Price: High to Low": "કિંમત: વધુથી ઓછી", "Highest Rated": "સૌથી વધુ રેટિંગ" }
+  },
+  "cart": {
+    "title": "મારી કાર્ટ", "empty": "તમારી કાર્ટ ખાલી છે", "emptyText": "તમે હજી કોઈ ઉત્પાદન ઉમેર્યું નથી.",
+    "summary": "ઓર્ડર સારાંશ", "subtotalItems_one": "પેટા-કુલ ({{count}} વસ્તુ)", "subtotalItems_other": "પેટા-કુલ ({{count}} વસ્તુઓ)",
+    "coupon": "કૂપન ({{code}})", "haveCoupon": "કૂપન છે?", "addMore": "મફત શિપિંગ માટે {{amount}} વધુ ઉમેરો",
+    "checkout": "ચેકઆઉટ પર જાઓ", "removeToCheckout": "ચેકઆઉટ માટે સ્ટોકમાં ન હોય તે વસ્તુઓ કાઢી નાખો",
+    "removeOos": "સ્ટોકમાં ન હોય તે વસ્તુઓ કાઢો",
+    "oos_one": "{{count}} વસ્તુ સ્ટોકમાં નથી અને ચેકઆઉટ થઈ શકશે નહીં. આગળ વધવા તેને કાઢી નાખો.",
+    "oos_other": "{{count}} વસ્તુઓ સ્ટોકમાં નથી અને ચેકઆઉટ થઈ શકશે નહીં. આગળ વધવા તેમને કાઢી નાખો."
+  },
+  "checkout": {
+    "title": "ચેકઆઉટ", "shippingInfo": "શિપિંગ માહિતી", "paymentMethod": "ચુકવણી પદ્ધતિ", "yourOrder": "તમારો ઓર્ડર",
+    "placeOrder": "ઓર્ડર આપો", "payPaypal": "PayPal થી ચૂકવો", "signInTitle": "ચેકઆઉટ માટે સાઇન ઇન કરો",
+    "signInText": "ઓર્ડર આપવા, ડિલિવરી ટ્રેક કરવા અને લૉયલ્ટી પૉઇન્ટ મેળવવા મફત ખાતું બનાવો અથવા સાઇન ઇન કરો.",
+    "emptyText": "ચેકઆઉટ પહેલાં કંઈક તાજું ઉમેરો.", "browse": "દુકાન જુઓ",
+    "confirmedTitle": "ઓર્ડર પાક્કો થયો", "thanks": "આભાર, {{name}}!", "orderNo": "ઓર્ડર",
+    "confirmationSent": "{{email}} પર પુષ્ટિ મોકલાઈ રહી છે. તમારું તાજું ઉત્પાદન 3–5 કામકાજના દિવસમાં પહોંચશે.",
+    "myOrders": "મારા ઓર્ડર"
+  },
+  "wishlist": { "title": "મારી વિશલિસ્ટ", "empty": "તમારી વિશલિસ્ટ ખાલી છે", "emptyText": "ગમતાં ઉત્પાદનો સાચવો.", "browse": "ઉત્પાદનો જુઓ", "add": "કાર્ટમાં ઉમેરો" },
+  "product": { "reviews": "ગ્રાહક સમીક્ષાઓ", "related": "આ પણ ગમશે" }
+}

@@ -86,6 +86,8 @@ const path = require("path");
 
 const { CLIENT_URL, CORS_ORIGINS, CORS_ORIGIN_PATTERNS } = require("./config/env");
 const { globalRateLimiter } = require("./middleware/rateLimiter");
+const { requestLogger, metrics, snapshot } = require("./middleware/observability");
+const { localizeResponses } = require("./utils/localize");
 const { errorHandler, notFoundHandler } = require("./middleware/errorHandler");
 
 // ── Route modules ─────────────────────────────────────────────────────────────
@@ -185,17 +187,35 @@ app.use(
 // ── Body parsing ──────────────────────────────────────────────────────────────
 // Stripe signs the RAW request body, so the webhook must get a Buffer. This has to be registered
 // BEFORE express.json(): otherwise the stream is already consumed and the webhook request hangs.
+app.use(requestLogger);
+app.use(metrics);
 app.use("/api/stripe/webhook", express.raw({ type: "application/json", limit: "1mb" }));
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 // ── Rate limiting ─────────────────────────────────────────────────────────────
 app.use(globalRateLimiter);
+app.use(localizeResponses); // translated DB content for public GETs (?lang=de|pl)
 
 // ── Health check ──────────────────────────────────────────────────────────────
 app.get("/health", (req, res) =>
-  res.json({ status: "ok", env: process.env.NODE_ENV, ts: Date.now() }),
+  res.json({ status: "ok", env: process.env.NODE_ENV, ts: Date.now(), version: process.env.GIT_SHA || "dev", ...snapshot() }),
 );
+
+// Readiness: can we actually reach the database? (use this for load-balancer / k8s probes)
+app.get("/health/ready", async (req, res) => {
+  const t0 = Date.now();
+  try {
+    const { db } = require("./config/firebase");
+    await Promise.race([
+      db.collection("_health").doc("ping").get(),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 3000)),
+    ]);
+    res.json({ status: "ready", checks: { firestore: { ok: true, ms: Date.now() - t0 } } });
+  } catch (err) {
+    res.status(503).json({ status: "unavailable", checks: { firestore: { ok: false, error: err.message } } });
+  }
+});
 
 // ── Apple Pay domain verification ─────────────────────────────────────────────
 // Required for Apple Pay to work on a custom domain.

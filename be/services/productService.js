@@ -12,28 +12,52 @@ const makeSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replac
 
 const toMs = (v) => v?.toMillis ? v.toMillis() : new Date(v || 0).getTime();
 
-const listActiveProducts = async ({ category = '', limit = 50, search = '', featured = false } = {}) => {
+const SORTS = {
+  newest:     (a, b) => toMs(b.createdAt) - toMs(a.createdAt),
+  price_asc:  (a, b) => a.price - b.price,
+  price_desc: (a, b) => b.price - a.price,
+  rating:     (a, b) => (b.rating || 0) - (a.rating || 0),
+  name:       (a, b) => String(a.name).localeCompare(String(b.name)),
+};
+
+/**
+ * Storefront product search. Everything is optional:
+ *   category, search (name/description/tags), minPrice, maxPrice, inStock, featured,
+ *   sort = newest | price_asc | price_desc | rating | name,   page + limit
+ * Returns { products, total, page, limit } so the UI can paginate on the server.
+ */
+const searchActiveProducts = async ({
+  category = '', search = '', featured = false, minPrice, maxPrice, inStock = false,
+  sort = 'newest', page = 1, limit = 50,
+} = {}) => {
   const snap = await db.collection(COL).get();
-  let products = snap.docs.map(d => d.data());
-  products = products.filter(p => p.status === 'active' && !p.deleted);
+  let products = snap.docs.map(d => d.data()).filter(p => p.status === 'active' && !p.deleted);
   if (category) {
-    const cat = category.toLowerCase();
+    const cat = String(category).toLowerCase();
     products = products.filter(p =>
-      (p.categoryId || '').toLowerCase() === cat ||
-      (p.category   || '').toLowerCase() === cat
-    );
+      (p.categoryId || '').toLowerCase() === cat || (p.category || '').toLowerCase() === cat);
   }
   if (featured) products = products.filter(p => p.isFeatured === true);
   if (search) {
-    const s = search.toLowerCase();
+    const s = String(search).toLowerCase();
     products = products.filter(p =>
       p.name?.toLowerCase().includes(s) || p.description?.toLowerCase().includes(s) ||
-      p.tags?.some(t => t.toLowerCase().includes(s))
-    );
+      p.tags?.some(t => t.toLowerCase().includes(s)));
   }
-  products.sort((a, b) => toMs(b.createdAt) - toMs(a.createdAt));
-  return products.slice(0, Number(limit));
+  const lo = minPrice === undefined || minPrice === '' ? null : Number(minPrice);
+  const hi = maxPrice === undefined || maxPrice === '' ? null : Number(maxPrice);
+  if (lo !== null && !Number.isNaN(lo)) products = products.filter(p => p.price >= lo);
+  if (hi !== null && !Number.isNaN(hi)) products = products.filter(p => p.price <= hi);
+  if (inStock) products = products.filter(p => !(Number(p.stock) <= 0));
+
+  products.sort(SORTS[sort] || SORTS.newest);
+
+  const lim = Math.min(Math.max(Number(limit) || 50, 1), 200);
+  const pg  = Math.max(Number(page) || 1, 1);
+  return { products: products.slice((pg - 1) * lim, pg * lim), total: products.length, page: pg, limit: lim };
 };
+
+const listActiveProducts = async (opts = {}) => (await searchActiveProducts({ ...opts, page: 1 })).products;
 
 const listProducts = async ({ page = 1, limit = 20, search = '', category = '', status = '', sortBy = 'createdAt', sortDir = 'desc' } = {}) => {
   const snap = await db.collection(COL).get();
@@ -88,6 +112,7 @@ const createProduct = async (data, thumbnailUrl = '', imageUrls = []) => {
     sku: data.sku || `SKU-${id.slice(0, 8).toUpperCase()}`,
     stock: Number(data.stock) || 0, unit: data.unit || 'pcs',
     thumbnail: thumbnailUrl, image: thumbnailUrl, images: imageUrls,
+    translations: data.translations || {},
     tags: Array.isArray(data.tags) ? data.tags : (data.tags ? data.tags.split(',').map(t => t.trim()) : []),
     isFeatured: data.isFeatured === true || data.isFeatured === 'true',
     isNew: data.isNew === true || data.isNew === 'true',
@@ -177,4 +202,5 @@ const softDeleteProducts = async (ids) => {
   return { deleted: ids.length };
 };
 
-module.exports = { listActiveProducts, listProducts, getProduct, createProduct, updateProduct, removeProductImage, updateProductStatus, deleteProduct, bulkUpdateStatus, softDeleteProducts };
+module.exports = {
+  searchActiveProducts, listActiveProducts, listProducts, getProduct, createProduct, updateProduct, removeProductImage, updateProductStatus, deleteProduct, bulkUpdateStatus, softDeleteProducts };

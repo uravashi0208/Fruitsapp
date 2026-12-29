@@ -2,6 +2,8 @@
  * src/pages/MyOrdersPage.tsx
  * Guest order lookup by Order Number — no login required
  */
+import { dateLocale } from '../utils/locale';
+import { useTranslation } from 'react-i18next';
 import React, { useState } from "react";
 import styled from "styled-components";
 import {
@@ -193,15 +195,6 @@ const statusIcon = (s: string) =>
     cancelled: <XCircle size={11} />,
   })[s] || <Package size={11} />;
 
-const STATUS_LABEL: Record<string, string> = {
-  pending: "Order Placed",
-  confirmed: "Confirmed",
-  processing: "Being Prepared",
-  shipped: "Out for Delivery",
-  delivered: "Delivered",
-  complete: "Completed",
-  cancelled: "Cancelled",
-};
 
 const HintText = styled.p`
   font-size: 12px;
@@ -219,6 +212,7 @@ const EmptyState = styled.div`
 `;
 
 const MyOrdersPage: React.FC = () => {
+  const { t: tr } = useTranslation();
   const [orderNum, setOrderNum] = useState("");
   const [result, setResult] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
@@ -248,7 +242,7 @@ const MyOrdersPage: React.FC = () => {
       ) {
         setNotFound(true);
       } else {
-        setError(err.message || "Something went wrong. Please try again.");
+        setError(err.message || tr('myOrders.error'));
       }
     } finally {
       setLoading(false);
@@ -264,8 +258,8 @@ const MyOrdersPage: React.FC = () => {
   return (
     <div>
       <PageHero
-        title="Track My Orders"
-        breadcrumbs={[{ label: "My Orders" }]}
+        title={tr('pages.orders.title')}
+        breadcrumbs={[{ label: tr('pages.orders.crumb') }]}
       />
       <Section>
         <Container>
@@ -275,11 +269,9 @@ const MyOrdersPage: React.FC = () => {
                 <Icon>
                   <Package size={32} />
                 </Icon>
-                <Title>Find Your Order</Title>
+                <Title>{tr('myOrders.find')}</Title>
                 <Sub>
-                  Enter your Order Number to check your order status and track
-                  delivery. Your order number was emailed to you when you placed
-                  the order.
+                  {tr('myOrders.intro')}
                 </Sub>
 
                 <form onSubmit={handleSearch}>
@@ -288,13 +280,13 @@ const MyOrdersPage: React.FC = () => {
                       size={11}
                       style={{ display: "inline", marginRight: 4 }}
                     />
-                    Order Number
+                    {tr('myOrders.orderNumber')}
                   </InputLabel>
                   <InputRow>
                     <input
                       id="order-lookup"
                       type="text"
-                      placeholder="e.g. ORD-MNBX-VTT1"
+                      placeholder={tr('myOrders.placeholder')}
                       value={orderNum}
                       onChange={(e) =>
                         setOrderNum(e.target.value.toUpperCase())
@@ -306,12 +298,11 @@ const MyOrdersPage: React.FC = () => {
                       type="submit"
                       disabled={loading || !orderNum.trim()}
                     >
-                      <Search size={16} /> {loading ? "Searching…" : "Look Up"}
+                      <Search size={16} /> {loading ? tr('myOrders.searching') : tr('myOrders.lookUp')}
                     </button>
                   </InputRow>
                   <HintText>
-                    💡 Check your confirmation email for your order number (e.g.
-                    ORD-XXXX-XXXX)
+                    {tr('myOrders.hint')}
                   </HintText>
                 </form>
 
@@ -332,11 +323,11 @@ const MyOrdersPage: React.FC = () => {
                   style={{ marginBottom: 12 }}
                 />
                 <p style={{ fontWeight: 600, marginBottom: 6 }}>
-                  Order Not Found
+                  {tr('myOrders.notFound')}
                 </p>
                 <p style={{ fontSize: 13 }}>
-                  No order found for <strong>{orderNum}</strong>.<br />
-                  Please double-check your order number and try again.
+                  {tr('myOrders.notFoundText')} <strong>{orderNum}</strong>.<br />
+                  {tr('myOrders.notFoundHint')}
                 </p>
                 <Button
                   as={Link as any}
@@ -348,7 +339,7 @@ const MyOrdersPage: React.FC = () => {
                     fontSize: 13,
                   }}
                 >
-                  Contact Support
+                  {tr('myOrders.contactSupport')}
                 </Button>
               </EmptyState>
             )}
@@ -363,7 +354,7 @@ const MyOrdersPage: React.FC = () => {
                     marginBottom: 12,
                   }}
                 >
-                  Order found — here's your current status:
+                  {tr('myOrders.found')}
                 </p>
                 <ResultCard>
                   <ResultHeader>
@@ -377,22 +368,20 @@ const MyOrdersPage: React.FC = () => {
                           marginBottom: 3,
                         }}
                       >
-                        Order Number
+                        {tr('myOrders.orderNumber')}
                       </div>
                       <OrderNum>{result.orderNumber}</OrderNum>
                     </div>
                     <StatusBadge $s={result.status || "pending"}>
                       {statusIcon(result.status || "pending")}
-                      {STATUS_LABEL[result.status] ||
-                        result.status ||
-                        "Pending"}
+                      {tr(`status.${result.status || "pending"}`, { defaultValue: result.status })}
                     </StatusBadge>
                   </ResultHeader>
 
                   <ResultBody>
                     {result.trackingCode && (
                       <div style={{ fontSize: 13, color: theme.colors.text }}>
-                        Tracking Code:{" "}
+                        {tr('myOrders.trackingCode')}{" "}
                         <span
                           style={{
                             fontFamily: "monospace",
@@ -410,11 +399,11 @@ const MyOrdersPage: React.FC = () => {
                         result.status,
                       ) && (
                         <div style={{ fontSize: 13, color: theme.colors.text }}>
-                          Est. Delivery:{" "}
+                          {tr('myOrders.estDelivery')}{" "}
                           <strong>
                             {new Date(
                               result.estimatedDelivery,
-                            ).toLocaleDateString("en-US", {
+                            ).toLocaleDateString(dateLocale(), {
                               weekday: "short",
                               month: "short",
                               day: "numeric",
@@ -438,7 +427,7 @@ const MyOrdersPage: React.FC = () => {
                         fontFamily: theme.fonts.body,
                       }}
                     >
-                      Full Tracking Details <ChevronRight size={14} />
+                      {tr('myOrders.fullDetails')} <ChevronRight size={14} />
                     </button>
                   </ResultBody>
                 </ResultCard>

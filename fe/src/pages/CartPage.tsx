@@ -7,10 +7,12 @@ import { NewsletterSection } from '../components/sections/NewsletterSection';
 import { useCart } from '../hooks/useCart';
 import { isInStock } from '../store/cartSlice';
 import { CouponResult } from '../api/storefront';
+import { useTranslation } from 'react-i18next';
 
 const FREE_SHIPPING_FROM = 100;
 
 const CartPage: React.FC = () => {
+  const { t } = useTranslation();
   const { items, subtotal, shipping, total, removeItem, changeQty } = useCart();
   const [coupon, setCoupon] = useState<CouponResult | null>(null);
 
@@ -22,20 +24,20 @@ const CartPage: React.FC = () => {
   if (!items.length) {
     return (
       <>
-        <PageHero title="My Cart" breadcrumbs={[{ label: 'Cart' }]} />
-        <Section><EmptyState icon={<ShoppingBag size={32} />} title="Your cart is empty" text="Looks like you haven't added any products yet." actionLabel="Continue Shopping" actionTo="/shop" /></Section>
+        <PageHero title={t('cart.title')} breadcrumbs={[{ label: t('cart.title') }]} />
+        <Section><EmptyState icon={<ShoppingBag size={32} />} title={t('cart.empty')} text={t('cart.emptyText')} actionLabel={t('common.continueShopping')} actionTo="/shop" /></Section>
       </>
     );
   }
 
   return (
     <>
-      <PageHero title="My Cart" breadcrumbs={[{ label: 'Cart' }]} />
+      <PageHero title={t('cart.title')} breadcrumbs={[{ label: t('cart.title') }]} />
       <Section>
         {blocked && (
           <div className="alert alert-warning d-flex align-items-start gap-2" role="alert">
             <AlertTriangle size={16} className="mt-1 flex-shrink-0" />
-            <span><b>{unavailable.length} item{unavailable.length > 1 ? 's' : ''} out of stock</b> and cannot be checked out. Please remove {unavailable.length > 1 ? 'them' : 'it'} to proceed.</span>
+            <span>{t('cart.oos', { count: unavailable.length })}</span>
           </div>
         )}
 
@@ -45,27 +47,27 @@ const CartPage: React.FC = () => {
               {items.map((item) => <CartRow key={item.id} item={item} onQty={changeQty} onRemove={removeItem} />)}
             </div>
             <div className="d-flex flex-wrap justify-content-between gap-2 mt-4">
-              <Button to="/shop" variant="outline-primary">← Continue Shopping</Button>
-              {blocked && <Button variant="danger" icon={<Trash2 size={14} />} onClick={() => unavailable.forEach((i) => removeItem(i.id))}>Remove out-of-stock items</Button>}
+              <Button to="/shop" variant="outline-primary">← {t('common.continueShopping')}</Button>
+              {blocked && <Button variant="danger" icon={<Trash2 size={14} />} onClick={() => unavailable.forEach((i) => removeItem(i.id))}>{t('cart.removeOos')}</Button>}
             </div>
           </div>
 
           <aside className="col-lg-4">
             <div className="card p-4 vf-sticky-top-nav">
-              <h2 className="h5 mb-3">Order Summary</h2>
+              <h2 className="h5 mb-3">{t('cart.summary')}</h2>
               <dl className="mb-0">
-                <div className="d-flex justify-content-between"><dt className="fw-normal">Subtotal ({availableCount} items)</dt><dd>{formatMoney(subtotal)}</dd></div>
-                <div className="d-flex justify-content-between"><dt className="fw-normal">Shipping</dt><dd className={shipping === 0 ? 'vf-accent' : ''}>{shipping === 0 ? 'Free' : formatMoney(shipping)}</dd></div>
-                {coupon && <div className="d-flex justify-content-between vf-accent"><dt className="fw-normal">Coupon ({coupon.code})</dt><dd>−{formatMoney(coupon.discount)}</dd></div>}
-                <div className="d-flex justify-content-between fs-5 fw-bold border-top pt-3 mt-2"><dt>Total</dt><dd className="mb-0 vf-price">{formatMoney(grandTotal)}</dd></div>
+                <div className="d-flex justify-content-between"><dt className="fw-normal">{t('cart.subtotalItems', { count: availableCount })}</dt><dd>{formatMoney(subtotal)}</dd></div>
+                <div className="d-flex justify-content-between"><dt className="fw-normal">{t('common.shipping')}</dt><dd className={shipping === 0 ? 'vf-accent' : ''}>{shipping === 0 ? t('common.free') : formatMoney(shipping)}</dd></div>
+                {coupon && <div className="d-flex justify-content-between vf-accent"><dt className="fw-normal">{t('cart.coupon', { code: coupon.code })}</dt><dd>−{formatMoney(coupon.discount)}</dd></div>}
+                <div className="d-flex justify-content-between fs-5 fw-bold border-top pt-3 mt-2"><dt>{t('common.total')}</dt><dd className="mb-0 vf-price">{formatMoney(grandTotal)}</dd></div>
               </dl>
-              {shipping > 0 && <small className="text-secondary d-block my-2">Add {formatMoney(FREE_SHIPPING_FROM - subtotal)} more for free shipping</small>}
+              {shipping > 0 && <small className="text-secondary d-block my-2">{t('cart.addMore', { amount: formatMoney(FREE_SHIPPING_FROM - subtotal) })}</small>}
 
-              <p className="small text-secondary mt-3 mb-2">Have a coupon?</p>
+              <p className="small text-secondary mt-3 mb-2">{t('cart.haveCoupon')}</p>
               <CouponBox subtotal={subtotal} applied={coupon} onChange={setCoupon} />
 
-              <Button to="/checkout" block size="lg" className={`mt-4 ${blocked ? 'disabled' : ''}`} icon={<ArrowRight size={16} />} aria-disabled={blocked}>Proceed to Checkout</Button>
-              {blocked && <small className="text-danger text-center d-block mt-2">Remove out-of-stock items to checkout</small>}
+              <Button to="/checkout" block size="lg" className={`mt-4 ${blocked ? 'disabled' : ''}`} icon={<ArrowRight size={16} />} aria-disabled={blocked}>{t('cart.checkout')}</Button>
+              {blocked && <small className="text-danger text-center d-block mt-2">{t('cart.removeToCheckout')}</small>}
             </div>
           </aside>
         </div>

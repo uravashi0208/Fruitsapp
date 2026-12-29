@@ -3,6 +3,9 @@
  * User account dashboard — Orders, Wishlist, Profile, Loyalty Points
  * Uses existing BE endpoints: /api/orders/my, /api/wishlist, /api/auth/me
  */
+import { formatMoney } from '../utils/currency';
+import { dateLocale } from '../utils/locale';
+import { useTranslation, Trans } from 'react-i18next';
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import styled from "styled-components";
@@ -292,6 +295,7 @@ const EmptyMsg = styled.div`
 type Tab = "orders" | "wishlist" | "loyalty" | "profile";
 
 const AccountPage: React.FC = () => {
+  const { t: tr } = useTranslation();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const wishItems = useAppSelector((s) => s.wishlist.items);
@@ -340,7 +344,7 @@ const AccountPage: React.FC = () => {
       } catch {
         dispatch(
           showToast({
-            message: "Please log in to view your account",
+            message: tr('acct.loginFirst'),
             type: "error",
           }),
         );
@@ -351,10 +355,10 @@ const AccountPage: React.FC = () => {
       }
     };
     load();
-  }, [navigate, dispatch, openAuthModal]);
+  }, [navigate, dispatch, openAuthModal, tr]);
 
   const handleCancel = async (orderId: string) => {
-    if (!window.confirm("Cancel this order?")) return;
+    if (!window.confirm(tr('acct.confirmCancel'))) return;
     setCancelling(orderId);
     try {
       await cancelOrder(orderId);
@@ -362,12 +366,12 @@ const AccountPage: React.FC = () => {
         prev.map((o) => (o.id === orderId ? { ...o, status: "cancelled" } : o)),
       );
       dispatch(
-        showToast({ message: "Order cancelled successfully", type: "success" }),
+        showToast({ message: tr('acct.cancelOk'), type: "success" }),
       );
     } catch (e: any) {
       dispatch(
         showToast({
-          message: e.message || "Could not cancel order",
+          message: e.message || tr('acct.cancelFail'),
           type: "error",
         }),
       );
@@ -387,7 +391,7 @@ const AccountPage: React.FC = () => {
   if (loading)
     return (
       <div>
-        <PageHero title="My Account" breadcrumbs={[{ label: "Account" }]} />
+        <PageHero title={tr('pages.account.title')} breadcrumbs={[{ label: tr('pages.account.crumb') }]} />
         <Section>
           <Container>
             <div
@@ -406,7 +410,7 @@ const AccountPage: React.FC = () => {
 
   return (
     <div>
-      <PageHero title="My Account" breadcrumbs={[{ label: "Account" }]} />
+      <PageHero title={tr('pages.account.title')} breadcrumbs={[{ label: tr('pages.account.crumb') }]} />
       <Section>
         <Container>
           <Layout>
@@ -427,22 +431,22 @@ const AccountPage: React.FC = () => {
                     {
                       id: "orders",
                       icon: <ShoppingBag size={16} />,
-                      label: "My Orders",
+                      label: tr('acct.navOrders'),
                     },
                     {
                       id: "wishlist",
                       icon: <Heart size={16} />,
-                      label: "Wishlist",
+                      label: tr('acct.navWishlist'),
                     },
                     {
                       id: "loyalty",
                       icon: <Star size={16} />,
-                      label: "Loyalty Points",
+                      label: tr('acct.navLoyalty'),
                     },
                     {
                       id: "profile",
                       icon: <User size={16} />,
-                      label: "Profile",
+                      label: tr('acct.navProfile'),
                     },
                   ] as { id: Tab; icon: React.ReactNode; label: string }[]
                 ).map((item) => (
@@ -457,7 +461,7 @@ const AccountPage: React.FC = () => {
                     to="/tracking"
                     style={{ display: "flex", alignItems: "center", gap: 10 }}
                   >
-                    <Truck size={16} /> Track Order
+                    <Truck size={16} /> {tr('acct.trackOrder')}
                   </Link>
                 </NavItem>
               </NavList>
@@ -469,7 +473,7 @@ const AccountPage: React.FC = () => {
               {tab === "orders" && (
                 <Card>
                   <CardTitle>
-                    <ShoppingBag size={18} /> My Orders ({orders.length})
+                    <ShoppingBag size={18} /> {tr('acct.myOrders', { count: orders.length })}
                   </CardTitle>
                   {orders.length === 0 ? (
                     <EmptyMsg>
@@ -478,10 +482,8 @@ const AccountPage: React.FC = () => {
                         color="#dee6e3"
                         style={{ margin: "0 auto 12px" }}
                       />
-                      <p>You haven't placed any orders yet.</p>
-                      <Button as={Link as any} to="/shop">
-                        Start Shopping
-                      </Button>
+                      <p>{tr('acct.noOrders')}</p>
+                      <Button as={Link as any} to="/shop">{tr('acct.startShopping')}</Button>
                     </EmptyMsg>
                   ) : (
                     orders.map((order) => (
@@ -491,13 +493,13 @@ const AccountPage: React.FC = () => {
                           <span>
                             {new Date(
                               order.createdAt as string,
-                            ).toLocaleDateString()}{" "}
-                            · {order.items?.length ?? 0} item(s)
+                            ).toLocaleDateString(dateLocale())}{" "}
+· {tr('acct.items', { count: order.items?.length ?? 0 })}
                           </span>
                         </OrderNum>
                         <StatusBadge $status={order.status || "pending"}>
                           {statusIcon(order.status || "pending")}{" "}
-                          {order.status || "pending"}
+                          {tr(`status.${order.status || 'pending'}`, { defaultValue: order.status || 'pending' })}
                         </StatusBadge>
                         <div
                           style={{
@@ -506,7 +508,7 @@ const AccountPage: React.FC = () => {
                             fontSize: 14,
                           }}
                         >
-                          ${((order as any).total ?? 0).toFixed(2)}
+                          {formatMoney((order as any).total ?? 0)}
                         </div>
                         <div
                           style={{
@@ -525,7 +527,7 @@ const AccountPage: React.FC = () => {
                               gap: 3,
                             }}
                           >
-                            Track <ChevronRight size={12} />
+                            {tr('acct.track')} <ChevronRight size={12} />
                           </Link>
                           {![
                             "shipped",
@@ -537,7 +539,7 @@ const AccountPage: React.FC = () => {
                               onClick={() => handleCancel(order.id!)}
                               disabled={cancelling === order.id}
                             >
-                              {cancelling === order.id ? "…" : "Cancel"}
+                              {cancelling === order.id ? "…" : tr('acct.cancel')}
                             </CancelBtn>
                           )}
                         </div>
@@ -551,7 +553,7 @@ const AccountPage: React.FC = () => {
               {tab === "wishlist" && (
                 <Card>
                   <CardTitle>
-                    <Heart size={18} /> My Wishlist ({wishItems.length})
+                    <Heart size={18} /> {tr('acct.myWishlist', { count: wishItems.length })}
                   </CardTitle>
                   {wishItems.length === 0 ? (
                     <EmptyMsg>
@@ -560,10 +562,8 @@ const AccountPage: React.FC = () => {
                         color="#dee6e3"
                         style={{ margin: "0 auto 12px" }}
                       />
-                      <p>Your wishlist is empty.</p>
-                      <Button as={Link as any} to="/shop">
-                        Browse Products
-                      </Button>
+                      <p>{tr('acct.wishEmpty')}</p>
+                      <Button as={Link as any} to="/shop">{tr('acct.browse')}</Button>
                     </EmptyMsg>
                   ) : (
                     <WishGrid>
@@ -586,7 +586,7 @@ const AccountPage: React.FC = () => {
                                 marginTop: 4,
                               }}
                             >
-                              ${item.price.toFixed(2)}
+                              {formatMoney(item.price)}
                             </div>
                           </div>
                         </WishCard>
@@ -600,7 +600,7 @@ const AccountPage: React.FC = () => {
               {tab === "loyalty" && (
                 <Card>
                   <CardTitle>
-                    <Star size={18} /> Loyalty Points
+                    <Star size={18} /> {tr('acct.loyalty')}
                   </CardTitle>
                   <PointsBadge>
                     <Star size={16} /> {points} Points
@@ -612,10 +612,8 @@ const AccountPage: React.FC = () => {
                       marginBottom: 20,
                     }}
                   >
-                    You earn <strong>1 point per $1</strong> spent on delivered
-                    orders. Redeem <strong>100 points = $1 discount</strong> at
-                    checkout.
-                  </p>
+                    <Trans i18nKey="acct.earn" components={{ strong: <strong /> }} />
+</p>
                   <div
                     style={{
                       background: "#f7f5ef",
@@ -632,9 +630,9 @@ const AccountPage: React.FC = () => {
                         marginBottom: 8,
                       }}
                     >
-                      <span>Current balance</span>
+                      <span>{tr('acct.balance')}</span>
                       <strong style={{ color: theme.colors.primary }}>
-                        {points} pts
+                        {tr('acct.pts', { n: points })}
                       </strong>
                     </div>
                     <div
@@ -644,8 +642,8 @@ const AccountPage: React.FC = () => {
                         marginBottom: 8,
                       }}
                     >
-                      <span>Estimated value</span>
-                      <strong>${(points * 0.01).toFixed(2)}</strong>
+                      <span>{tr('acct.value')}</span>
+                      <strong>{formatMoney(points * 0.01)}</strong>
                     </div>
                     <div
                       style={{
@@ -653,9 +651,9 @@ const AccountPage: React.FC = () => {
                         justifyContent: "space-between",
                       }}
                     >
-                      <span>Next reward at</span>
+                      <span>{tr('acct.nextReward')}</span>
                       <strong>
-                        {Math.max(0, 100 - (points % 100))} pts away
+                        {tr('acct.ptsAway', { n: Math.max(0, 100 - (points % 100)) })}
                       </strong>
                     </div>
                   </div>
@@ -668,12 +666,12 @@ const AccountPage: React.FC = () => {
                         color: theme.colors.textDark,
                       }}
                     >
-                      How it works
-                    </div>
+{tr('acct.how')}
+</div>
                     {[
-                      ["🛒", "Shop & earn 1pt per $1 on every delivered order"],
-                      ["⭐", "Accumulate 100+ points to redeem"],
-                      ["💸", "Apply points at checkout for instant discount"],
+                      ["🛒", tr('acct.how1')],
+                      ["⭐", tr('acct.how2')],
+                      ["💸", tr('acct.how3')],
                     ].map(([icon, text]) => (
                       <div
                         key={text}
@@ -697,19 +695,19 @@ const AccountPage: React.FC = () => {
               {tab === "profile" && (
                 <Card>
                   <CardTitle>
-                    <User size={18} /> My Profile
+                    <User size={18} /> {tr('acct.profile')}
                   </CardTitle>
                   <FormGrid>
                     <FormGroup>
-                      <label>Full Name</label>
+                      <label>{tr('acct.fullName')}</label>
                       <input defaultValue={user?.name || ""} readOnly />
                     </FormGroup>
                     <FormGroup>
-                      <label>Email</label>
+                      <label>{tr('acct.email')}</label>
                       <input defaultValue={user?.email || ""} readOnly />
                     </FormGroup>
                     <FormGroup>
-                      <label>Phone</label>
+                      <label>{tr('acct.phone')}</label>
                       <input
                         defaultValue={(user as any)?.phone || ""}
                         readOnly
@@ -723,7 +721,7 @@ const AccountPage: React.FC = () => {
                       marginTop: 12,
                     }}
                   >
-                    To update your profile details, please contact support.
+                    {tr('acct.contactSupport')}
                   </p>
                   <div
                     style={{
@@ -745,14 +743,14 @@ const AccountPage: React.FC = () => {
                         logout();
                         dispatch(
                           showToast({
-                            message: "Logged out successfully",
+                            message: tr('acct.loggedOut'),
                             type: "info",
                           }),
                         );
                         navigate("/");
                       }}
                     >
-                      <LogOut size={14} /> Logout
+                      <LogOut size={14} /> {tr('acct.logout')}
                     </Button>
                   </div>
                 </Card>
@@ -765,9 +763,7 @@ const AccountPage: React.FC = () => {
                   to="/shop"
                   $variant="outline"
                   style={{ fontSize: 13 }}
-                >
-                  Continue Shopping
-                </Button>
+                >{tr('acct.continue')}</Button>
                 <Button
                   as={Link as any}
                   to="/tracking"

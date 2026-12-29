@@ -19,11 +19,14 @@ const wishlistSlice = createSlice({
         state.items.push(action.payload);
       }
     },
+    setWishlist(state, action: PayloadAction<Product[]>) {
+      state.items = action.payload;
+    },
     removeFromWishlist(state, action: PayloadAction<number>) {
       state.items = state.items.filter((i) => i.id !== action.payload);
     },
   },
 });
 
-export const { toggleWishlist, removeFromWishlist } = wishlistSlice.actions;
+export const { toggleWishlist, removeFromWishlist, setWishlist } = wishlistSlice.actions;
 export default wishlistSlice.reducer;

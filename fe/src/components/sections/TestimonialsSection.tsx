@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useTestimonials } from '../../hooks/useApi';
 import { Section, SectionHeader, Rating, Skeleton } from '../common';
 import { resolveImage } from '../../utils/image';
+import { useTranslation } from 'react-i18next';
 
 export const TestimonialsSection: React.FC<{ count?: number }> = ({ count = 3 }) => {
+  const { t: tr } = useTranslation();
   const { data, loading } = useTestimonials();
   const items = (data ?? []).slice(0, count);
   const [i, setI] = useState(0);
@@ -16,7 +18,7 @@ export const TestimonialsSection: React.FC<{ count?: number }> = ({ count = 3 })
 
   return (
     <Section className="vf-dark">
-      <SectionHeader eyebrow="Kind words" title="Loved by *people* who care what they eat" center={false} />
+      <SectionHeader eyebrow={tr('home.testimonials.eyebrow')} title={tr('home.testimonials.title')} center={false} />
       {loading || !items.length ? <Skeleton h={260} /> : (
         <div className="row g-5 align-items-end">
           <div className="col-lg-8">

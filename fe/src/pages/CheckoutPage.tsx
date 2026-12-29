@@ -4,6 +4,7 @@
  * The payment processors themselves live in components/checkout/payments.tsx:
  *   PayPal → @paypal/react-paypal-js · Google Pay → native API · COD → direct order · everything else → Stripe Elements
  */
+import { currencyFor } from '../utils/currency';
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { CreditCard, Truck, CheckCircle2, Lock, ShoppingBag, LogIn, ShieldCheck } from 'lucide-react';
 import { Elements } from '@stripe/react-stripe-js';
@@ -25,6 +26,7 @@ import { showToast } from '../store/uiSlice';
 import { ordersApi } from '../api/storefront';
 import { ApiError } from '../api/client';
 import { resolveImage } from '../utils/image';
+import { useTranslation, Trans } from 'react-i18next';
 
 const COUNTRIES: [string, string][] = [
   ['PL', 'Poland'], ['DE', 'Germany'], ['FR', 'France'], ['NL', 'Netherlands'], ['BE', 'Belgium'], ['AT', 'Austria'],
@@ -49,6 +51,7 @@ const Alert: React.FC<{ tone?: 'info' | 'warning' | 'success'; children: React.R
 );
 
 const CheckoutPage: React.FC = () => {
+  const { t } = useTranslation();
   const { items, subtotal, shipping, total } = useCart();
   const dispatch = useAppDispatch();
   const { isLoggedIn, loading: authLoading, openAuthModal } = useAuth();
@@ -64,10 +67,10 @@ const CheckoutPage: React.FC = () => {
   useEffect(() => { setApplePay(isApplePayAvailable()); }, []);
   useEffect(() => {
     if (!authLoading && !isLoggedIn) {
-      dispatch(showToast({ message: 'Please sign in to continue to checkout', type: 'info' }));
+      dispatch(showToast({ message: t('co.signIn'), type: 'info' }));
       openAuthModal('login');
     }
-  }, [authLoading, isLoggedIn, openAuthModal, dispatch]);
+  }, [authLoading, isLoggedIn, openAuthModal, dispatch, t]);
 
   const set = (k: keyof BillingForm) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -84,7 +87,7 @@ const CheckoutPage: React.FC = () => {
     const first = Object.keys(e)[0];
     if (first) {
       document.getElementById(`co-${first}`)?.focus();
-      dispatch(showToast({ message: 'Please fix the highlighted shipping fields', type: 'error' }));
+      dispatch(showToast({ message: t('co.fix'), type: 'error' }));
       return false;
     }
     return true;
@@ -101,7 +104,7 @@ const CheckoutPage: React.FC = () => {
       });
       if (res.success) {
         dispatch(clearCart());
-        dispatch(showToast({ message: 'Order placed! Pay on delivery.', type: 'success' }));
+        dispatch(showToast({ message: t('co.cod'), type: 'success' }));
         handleSuccess((res.data as any)?.orderNumber || '', form.firstName, form.email);
       }
     } catch (err) {
@@ -118,12 +121,12 @@ const CheckoutPage: React.FC = () => {
   if (!authLoading && !isLoggedIn) {
     return (
       <div>
-        <PageHero title="Checkout" breadcrumbs={[{ label: 'Checkout' }]} />
+        <PageHero title={t('checkout.title')} breadcrumbs={[{ label: t('checkout.title') }]} />
         <Section>
-          <EmptyState icon={<LogIn size={32} />} title="Sign in to check out" text="Create a free account or sign in to place your order, track deliveries and earn loyalty points." />
+          <EmptyState icon={<LogIn size={32} />} title={t('checkout.signInTitle')} text={t('checkout.signInText')} />
           <div className="d-flex gap-2 justify-content-center">
-            <Button onClick={() => openAuthModal('login')}>Sign in</Button>
-            <Button variant="outline-primary" onClick={() => openAuthModal('register')}>Create account</Button>
+            <Button onClick={() => openAuthModal('login')}>{t('common.signIn')}</Button>
+            <Button variant="outline-primary" onClick={() => openAuthModal('register')}>{t('common.createAccount')}</Button>
           </div>
         </Section>
       </div>
@@ -134,16 +137,16 @@ const CheckoutPage: React.FC = () => {
   if (done) {
     return (
       <div>
-        <PageHero title="Order confirmed" breadcrumbs={[{ label: 'Checkout' }]} />
+        <PageHero title={t('checkout.confirmedTitle')} breadcrumbs={[{ label: t('checkout.title') }]} />
         <Section>
           <div className="card p-5 text-center vf-narrow mx-auto" role="status">
             <div className="vf-icon-box lg mb-3 mx-auto"><CheckCircle2 size={36} /></div>
-            <h2 className="h3">Thank you, {done.firstName}!</h2>
-            {done.orderNum && <p className="text-secondary mb-2">Order <b>#{done.orderNum}</b></p>}
-            <p className="text-secondary">A confirmation is on its way to <b>{done.email}</b>. Your fresh produce arrives in 3–5 business days.</p>
+            <h2 className="h3">{t('checkout.thanks', { name: done.firstName })}</h2>
+            {done.orderNum && <p className="text-secondary mb-2">{t('checkout.orderNo')} <b>#{done.orderNum}</b></p>}
+            <p className="text-secondary">{t('checkout.confirmationSent', { email: done.email })}</p>
             <div className="d-flex gap-2 justify-content-center mt-2">
-              <Button to="/shop">Continue shopping</Button>
-              <Button to="/my-orders" variant="outline-primary">My orders</Button>
+              <Button to="/shop">{t('common.continueShopping')}</Button>
+              <Button to="/my-orders" variant="outline-primary">{t('checkout.myOrders')}</Button>
             </div>
           </div>
         </Section>
@@ -155,8 +158,8 @@ const CheckoutPage: React.FC = () => {
   if (!items.length) {
     return (
       <div>
-        <PageHero title="Checkout" breadcrumbs={[{ label: 'Checkout' }]} />
-        <Section><EmptyState icon={<ShoppingBag size={32} />} title="Your cart is empty" text="Add something fresh before checking out." actionLabel="Browse the shop" actionTo="/shop" /></Section>
+        <PageHero title={t('checkout.title')} breadcrumbs={[{ label: t('checkout.title') }]} />
+        <Section><EmptyState icon={<ShoppingBag size={32} />} title={t('cart.empty')} text={t('checkout.emptyText')} actionLabel={t('checkout.browse')} actionTo="/shop" /></Section>
       </div>
     );
   }
@@ -178,14 +181,14 @@ const CheckoutPage: React.FC = () => {
       <p className="small text-secondary d-flex align-items-center gap-2 mb-3"><Lock size={14} className="vf-accent" /> {selected.info}</p>
       {stripeTestBanner && (
         <Alert tone="warning">
-          <b>Stripe test mode</b> — no real charges. {payMethod === 'blik' ? <>Use BLIK code <b>000000</b>.</> : <>Use card <b>4242 4242 4242 4242</b>, any future expiry, any CVC.</>}
+          <b>{t('co.stripeTest')}</b> {t('co.noCharges')} <Trans i18nKey={payMethod === 'blik' ? 'co.useBlik' : 'co.useCard'} components={{ b: <b /> }} />
         </Alert>
       )}
       {payMethod === 'apple_pay' && (
         <Alert>
-          {applePay === true && <>Apple Pay detected — use the button below with Face ID / Touch ID.</>}
-          {applePay === false && <>Apple Pay needs <b>Safari</b> on macOS/iOS with a card in Wallet. A card form is shown instead.</>}
-          {applePay === null && <>Checking Apple Pay availability…</>}
+          {applePay === true && <>{t('co.apple1')}</>}
+          {applePay === false && <Trans i18nKey="co.apple2" components={{ b: <b /> }} />}
+          {applePay === null && <>{t('co.apple3')}</>}
         </Alert>
       )}
       {payMethod === 'google_pay' ? (
@@ -194,7 +197,7 @@ const CheckoutPage: React.FC = () => {
       ) : payMethod === 'paypal' ? (
         <PayPalSection billing={form} total={total} items={items} onSuccess={handleSuccess} onError={handleError} triggerRef={paypalTriggerRef} />
       ) : payMethod === 'cod' ? (
-        <Alert tone="success">You pay in cash when the order arrives. Press <b>Place order</b> in the summary to confirm.</Alert>
+        <Alert tone="success"><Trans i18nKey="co.codInfo" components={{ b: <b /> }} /></Alert>
       ) : payMethod === 'blik' ? (
         <Elements stripe={stripePromise} options={elementsOptions} key="blik">
           <BlikPaymentForm billing={form} total={total} items={items} onSuccess={handleSuccess} onError={handleError} />
@@ -210,13 +213,13 @@ const CheckoutPage: React.FC = () => {
   return (
     <PayPalScriptProvider options={{ clientId: process.env.REACT_APP_PAYPAL_CLIENT_ID || 'sb', currency: 'USD', intent: 'capture', commit: true }}>
       <div>
-        <PageHero title="Checkout" breadcrumbs={[{ label: 'Cart', to: '/cart' }, { label: 'Checkout' }]} />
+        <PageHero title={t('checkout.title')} breadcrumbs={[{ label: t('cart.title'), to: '/cart' }, { label: t('checkout.title') }]} />
         <Section>
           <div className="row g-4">
             <div className="col-lg-8 d-grid gap-4 align-content-start">
               {/* Shipping */}
               <section className="card p-4" aria-labelledby="co-ship">
-                <h2 id="co-ship" className="h5 d-flex align-items-center gap-2 mb-3"><Truck size={18} className="vf-accent" /> Shipping information</h2>
+                <h2 id="co-ship" className="h5 d-flex align-items-center gap-2 mb-3"><Truck size={18} className="vf-accent" /> {t('checkout.shippingInfo')}</h2>
                 <div className="row g-0 column-gap-0">
                   <div className="col-md-6 pe-md-2"><Input id="co-firstName" label="First name *" autoComplete="given-name" value={form.firstName} onChange={set('firstName')} error={errors.firstName} aria-invalid={!!errors.firstName} placeholder="Jan" /></div>
                   <div className="col-md-6 ps-md-2"><Input id="co-lastName" label="Last name *" autoComplete="family-name" value={form.lastName} onChange={set('lastName')} error={errors.lastName} aria-invalid={!!errors.lastName} placeholder="Kowalski" /></div>
@@ -232,7 +235,7 @@ const CheckoutPage: React.FC = () => {
 
               {/* Payment */}
               <section className="card p-4" aria-labelledby="co-pay">
-                <h2 id="co-pay" className="h5 d-flex align-items-center gap-2 mb-3"><CreditCard size={18} className="vf-accent" /> Payment method</h2>
+                <h2 id="co-pay" className="h5 d-flex align-items-center gap-2 mb-3"><CreditCard size={18} className="vf-accent" /> {t('checkout.paymentMethod')}</h2>
                 <div role="radiogroup" aria-labelledby="co-pay" className="d-grid gap-2">
                   {GROUP_ORDER.map((group) => {
                     const methods = METHODS.filter((m) => m.group === group);
@@ -264,9 +267,9 @@ const CheckoutPage: React.FC = () => {
             </div>
 
             {/* Summary */}
-            <aside className="col-lg-4" aria-label="Order summary">
+            <aside className="col-lg-4" aria-label={t('co.summary')}>
               <div className="card p-4 vf-sticky-top-nav">
-                <h2 className="h5 mb-3">Your order</h2>
+                <h2 className="h5 mb-3">{t('checkout.yourOrder')}</h2>
                 <ul className="list-unstyled d-grid gap-3 mb-3">
                   {items.map((i) => (
                     <li key={i.id} className="d-flex align-items-center gap-3">
@@ -278,13 +281,14 @@ const CheckoutPage: React.FC = () => {
                   ))}
                 </ul>
                 <dl className="mb-0 border-top pt-3">
-                  <div className="d-flex justify-content-between"><dt className="fw-normal">Subtotal</dt><dd>{formatMoney(subtotal)}</dd></div>
-                  <div className="d-flex justify-content-between"><dt className="fw-normal">Shipping</dt><dd className={shipping === 0 ? 'vf-accent' : ''}>{shipping === 0 ? 'Free' : formatMoney(shipping)}</dd></div>
-                  <div className="d-flex justify-content-between fs-5 fw-semibold border-top pt-2"><dt>Total</dt><dd className="mb-0">{formatMoney(total)}</dd></div>
+                  <div className="d-flex justify-content-between"><dt className="fw-normal">{t('common.subtotal')}</dt><dd>{formatMoney(subtotal)}</dd></div>
+                  <div className="d-flex justify-content-between"><dt className="fw-normal">{t('common.shipping')}</dt><dd className={shipping === 0 ? 'vf-accent' : ''}>{shipping === 0 ? t('common.free') : formatMoney(shipping)}</dd></div>
+                  <div className="d-flex justify-content-between fs-5 fw-semibold border-top pt-2"><dt>{t('co.total')}</dt><dd className="mb-0">{formatMoney(total)}</dd></div>
                 </dl>
+                {currencyFor() !== 'USD' && <small className="text-secondary d-block mt-2">{t('co.usdNote', { usd: formatMoney(total, 'en') })}</small>}
                 {needsSummaryButton && (
                   <Button block size="lg" className="mt-3" icon={<ShoppingBag size={16} />} loading={placing} onClick={onPlaceOrder}>
-                    {payMethod === 'paypal' ? 'Pay with PayPal' : 'Place order'}
+                    {payMethod === 'paypal' ? t('checkout.payPaypal') : t('checkout.placeOrder')}
                   </Button>
                 )}
                 <p className="small text-secondary d-flex align-items-center gap-2 mt-3 mb-0">

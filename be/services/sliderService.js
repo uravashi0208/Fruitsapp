@@ -30,6 +30,7 @@ const createSlider = async (data, imageUrl = '') => {
   const sortOrder = await resolveSortOrder(COL, data.sortOrder);
   const doc = {
     id,
+    translations: data.translations || {},
     title:      data.title,
     subtitle:   data.subtitle   || '',
     buttonText: data.buttonText || 'View Details',

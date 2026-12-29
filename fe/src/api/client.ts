@@ -3,6 +3,16 @@
  * Core fetch wrapper — auto JWT refresh, consistent errors, typed responses.
  */
 
+import i18n from '../i18n';
+
+/** Public content that the API can return translated (?lang=de|pl). */
+const TRANSLATABLE = /^\/api\/(products|categories|sliders|testimonials|faqs|blogs)(\/|\?|$)/;
+export const withLang = (path: string, lang: string = i18n.language): string => {
+  const code = (lang || 'en').slice(0, 2);
+  if (code === 'en' || !TRANSLATABLE.test(path) || /[?&]lang=/.test(path)) return path;
+  return path + (path.includes('?') ? '&' : '?') + 'lang=' + code;
+};
+
 export const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:4000';
 
 // ── Token helpers ─────────────────────────────────────────────
@@ -65,7 +75,7 @@ export async function request<T = unknown>(
   };
   if (!noAuth && token) reqHeaders['Authorization'] = `Bearer ${token}`;
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(`${API_BASE}${method === 'GET' ? withLang(path) : path}`, {
     method,
     headers: reqHeaders,
     ...(body !== undefined

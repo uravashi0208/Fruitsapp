@@ -246,75 +246,136 @@ const deductStock = async (productId, quantity) => {
   return result; // null means product not found
 };
 
+// ─── Trusted line items ───────────────────────────────────────────────────────
+// The client only tells us WHAT and HOW MANY. Name, price and image always come from the
+// product document, so a tampered cart (price: 0.01) cannot change what the customer pays.
+const FREE_SHIPPING_OVER = 100;
+const SHIPPING_FLAT = 9.99;
+const TAX_RATE = 0.08;
+
+const mergeRequestedItems = (items) => {
+  const wanted = new Map();
+  for (const i of items) {
+    const pid = String(i.productId || i.id || "");
+    if (!pid) throw new AppError("Every cart item needs a productId.", 422);
+    const qty = Number(i.qty || i.quantity || 1);
+    wanted.set(pid, (wanted.get(pid) || 0) + qty);
+  }
+  return wanted;
+};
+
+/**
+ * Atomically: read every product, verify it is sellable and in stock, take the price from the
+ * database, write the order and (when payment is settled) deduct stock. One Firestore
+ * transaction, so two checkouts racing for the last unit cannot both succeed.
+ */
+const placeOrderAtomically = async ({ orderRef, buildDoc, wanted, deductNow }) => {
+  let doc;
+  const alerts = [];
+  await db.runTransaction(async (tx) => {
+    alerts.length = 0;
+    const refs = [...wanted.keys()].map((pid) => db.collection("products").doc(pid));
+    const snaps = await Promise.all(refs.map((r) => tx.get(r)));
+
+    const lines = [];
+    snaps.forEach((snap, idx) => {
+      const pid = refs[idx].id;
+      const qty = wanted.get(pid);
+      const p = snap.exists ? snap.data() : null;
+      if (!p || p.deleted || p.status === "inactive" || p.status === "draft")
+        throw new AppError(`Product ${pid} is not available.`, 409);
+      const stock = Number(p.stock);
+      if (Number.isFinite(stock) && stock < qty)
+        throw new AppError(
+          stock <= 0 ? `"${p.name}" is out of stock.` : `Only ${stock} of "${p.name}" left in stock.`,
+          409,
+        );
+      lines.push({ pid, qty, p, stock });
+    });
+
+    doc = buildDoc(
+      lines.map(({ pid, qty, p }) => ({
+        productId: pid,
+        name: p.name || "",
+        price: Number(p.price),
+        quantity: qty,
+        image: (Array.isArray(p.images) && p.images[0]) || p.image || p.thumbnail || "",
+      })),
+    );
+    tx.set(orderRef, doc);
+
+    if (deductNow) {
+      lines.forEach(({ pid, qty, p, stock }, idx) => {
+        if (!Number.isFinite(stock)) return; // untracked inventory
+        const left = stock - qty;
+        tx.update(refs[idx], {
+          stock: left,
+          status: p.status === "out_of_stock" ? "active" : p.status,
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+        if (stock > 0 && left <= 0)
+          alerts.push({ productName: p.name, productId: pid, sku: p.sku || "", newStock: left });
+      });
+    }
+  });
+  return { doc, alerts: [...alerts] };
+};
+
 // ─── Create order ─────────────────────────────────────────────────────────────
 const createOrder = async (data, userId = null) => {
   const id = uuidv4();
   const orderNumber = generateOrderNumber();
 
-  const subtotal = data.items.reduce(
-    (s, i) => s + i.price * (i.qty || i.quantity || 1),
-    0,
-  );
-  const shipping = subtotal > 100 ? 0 : 9.99;
-  const tax = subtotal * 0.08;
-  const total = subtotal + shipping + tax;
-
   const paymentDetails = extractPaymentDetails(data.payment);
+  const deductNow = paymentDetails.status === "paid" || paymentDetails.method === "cod";
+  const wanted = mergeRequestedItems(data.items);
 
-  const doc = {
-    id,
-    orderNumber,
-    userId: userId || null,
-    sessionId: data.sessionId || "",
-
-    items: data.items.map((i) => ({
-      productId: String(i.productId || i.id || ""),
-      name: i.name || i.productName || "",
-      price: Number(i.price),
-      quantity: Number(i.qty || i.quantity || 1),
-      image: i.image || i.thumbnail || "",
-    })),
-
-    address: data.billing || data.address || {},
-    userName: data.billing?.firstName
-      ? `${data.billing.firstName} ${data.billing.lastName || ""}`.trim()
-      : data.userName || "",
-    userEmail: data.billing?.email || data.userEmail || "",
-
-    paymentMethod: paymentDetails.method,
-    paymentMethodLabel:
-      PAYMENT_LABELS[paymentDetails.method] || paymentDetails.method,
-    paymentStatus: paymentDetails.status,
-    paid: paymentDetails.status === "paid",
-    paymentDetails,
-
-    status: "pending",
-    subtotal: +subtotal.toFixed(2),
-    shipping: +shipping.toFixed(2),
-    tax: +tax.toFixed(2),
-    total: +total.toFixed(2),
-
-    notes: data.notes || "",
-    trackingCode: "",
-    adminNote: "",
-    statusHistory: [
-      {
-        status: "pending",
-        note: "Order placed",
-        timestamp: new Date().toISOString(),
-      },
-    ],
-
-    createdAt: FieldValue.serverTimestamp(),
-    updatedAt: FieldValue.serverTimestamp(),
+  const buildDoc = (items) => {
+    const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
+    const shipping = subtotal > FREE_SHIPPING_OVER ? 0 : SHIPPING_FLAT;
+    const tax = subtotal * TAX_RATE;
+    const total = subtotal + shipping + tax;
+    return {
+      id,
+      orderNumber,
+      userId: userId || null,
+      sessionId: data.sessionId || "",
+      items,
+      address: data.billing || data.address || {},
+      userName: data.billing?.firstName
+        ? `${data.billing.firstName} ${data.billing.lastName || ""}`.trim()
+        : data.userName || "",
+      userEmail: data.billing?.email || data.userEmail || "",
+      paymentMethod: paymentDetails.method,
+      paymentMethodLabel: PAYMENT_LABELS[paymentDetails.method] || paymentDetails.method,
+      paymentStatus: paymentDetails.status,
+      paid: paymentDetails.status === "paid",
+      paymentDetails,
+      status: "pending",
+      subtotal: +subtotal.toFixed(2),
+      shipping: +shipping.toFixed(2),
+      tax: +tax.toFixed(2),
+      total: +total.toFixed(2),
+      notes: data.notes || "",
+      trackingCode: "",
+      adminNote: "",
+      statusHistory: [
+        { status: "pending", note: "Order placed", timestamp: new Date().toISOString() },
+      ],
+      createdAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    };
   };
 
-  // ── 1. Save the order first ───────────────────────────────────────────────
-  await db.collection(COL).doc(id).set(doc);
+  // ── 1. Validate + price + save + (maybe) deduct stock: one atomic step ────
+  const { doc, alerts: outOfStockAlerts } = await placeOrderAtomically({
+    orderRef: db.collection(COL).doc(id),
+    buildDoc,
+    wanted,
+    deductNow,
+  });
 
   // ── 1b. Auto-save card to 'cards' collection if full card details present ──
-  //   This populates the admin Cards page without any extra FE call.
-  //   We only save when last4 is present (i.e. real Stripe data, not empty).
   const pd = doc.paymentDetails;
   if (pd?.last4 && ["card", "apple_pay", "google_pay"].includes(pd.method)) {
     setImmediate(async () => {
@@ -337,36 +398,8 @@ const createOrder = async (data, userId = null) => {
     });
   }
 
-  // ── 2. Deduct stock ONLY when payment is confirmed ───────────────────────
-  //   - COD: deduct immediately (payment happens at door, order is committed)
-  //   - paid: deduct immediately (Stripe/Google Pay already charged)
-  //   - pending (PayPal, BLIK etc.): do NOT deduct yet — wait for capture/webhook
-  //   - Stock is deducted via updatePaymentStatus() when status changes to 'paid'
-  const shouldDeductNow =
-    paymentDetails.status === "paid" || paymentDetails.method === "cod";
-
-  const outOfStockAlerts = [];
-
-  if (shouldDeductNow) {
-    for (const item of doc.items) {
-      if (!item.productId) continue;
-      try {
-        const result = await deductStock(item.productId, item.quantity);
-        if (result?.wasOutOfStock) {
-          outOfStockAlerts.push(result);
-        }
-      } catch (err) {
-        console.error(
-          `[orderService] Stock deduction failed for productId="${item.productId}":`,
-          err.message,
-        );
-      }
-    }
-  } else {
-    console.log(
-      `[orderService] Stock deduction deferred — order ${id} paymentStatus="${paymentDetails.status}" method="${paymentDetails.method}"`,
-    );
-  }
+  // Stock for async methods (PayPal, BLIK, …) is deducted by updatePaymentStatus()
+  // when the payment is confirmed.
 
   // ── 3. Send out-of-stock emails OUTSIDE transactions ─────────────────────
   for (const alert of outOfStockAlerts) {
@@ -461,6 +494,36 @@ const getOrder = async (id) => {
   return snap.data();
 };
 
+// ─── Customer status e-mail (fire-and-forget; never blocks or fails the request) ─────
+const STATUS_COPY = {
+  confirmed: ["Order confirmed", "We have confirmed your order and are getting it ready."],
+  processing: ["Being prepared", "Your order is being packed."],
+  shipped: ["On its way", "Your order has been handed to the carrier."],
+  delivered: ["Delivered", "Your order was delivered. Enjoy!"],
+  complete: ["Complete", "Your order is complete. Thank you!"],
+  cancelled: ["Cancelled", "Your order has been cancelled."],
+};
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const sendStatusEmail = async (order, note = "") => {
+  try {
+    const copy = STATUS_COPY[order.status];
+    if (!copy || !order.userEmail) return;
+    const base = process.env.CLIENT_URL || "http://localhost:3000";
+    const link = `${base}/tracking/${encodeURIComponent(order.trackingCode || order.orderNumber)}`;
+    const subject = `Order ${order.orderNumber}: ${copy[0]}`;
+    const body = `
+      <h2 style="margin:0 0 12px;">${esc(copy[0])}</h2>
+      <p>Hi ${esc(order.userName || "there")}, ${esc(copy[1])}</p>
+      ${note ? `<p style="color:#555;">Note: ${esc(note)}</p>` : ""}
+      <p><strong>Order:</strong> ${esc(order.orderNumber)}</p>
+      <p><a href="${esc(link)}" style="display:inline-block;background:#2f7d3b;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;">Track your order</a></p>`;
+    await require("../utils/mailer").sendMail({ to: order.userEmail, subject, html: buildEmailTemplate({ subject, body }) });
+  } catch (err) {
+    console.error("[orderService] status email failed:", err.message);
+  }
+};
+
 // ─── Update order status ──────────────────────────────────────────────────────
 const updateOrderStatus = async (id, data) => {
   const snap = await db.collection(COL).doc(id).get();
@@ -488,6 +551,10 @@ const updateOrderStatus = async (id, data) => {
     update.estimatedDelivery = data.estimatedDelivery;
 
   await db.collection(COL).doc(id).update(update);
+
+  if (data.status !== old.status) {
+    setImmediate(() => sendStatusEmail({ ...old, ...update }, data.note));
+  }
 
   // ── Admin cancel: restore stock if it was previously deducted ─────────────
   if (data.status === "cancelled" && old.status !== "cancelled") {
@@ -613,6 +680,67 @@ const getOrderStats = async () => {
     revenueByMethod,
     countByMethod,
   };
+};
+
+// ─── Daily sales (admin chart) ────────────────────────────────────────────────
+// One bucket per calendar day (UTC) for the last `days` days, zero-filled so the chart has no gaps.
+// Cancelled and refunded orders do not count as revenue.
+const getDailySales = async ({ days = 30 } = {}) => {
+  const n = Math.min(Math.max(parseInt(days, 10) || 30, 1), 366);
+  const snap = await db.collection(COL).get();
+  const day = (ms) => (Number.isFinite(ms) ? new Date(ms).toISOString().slice(0, 10) : "");
+
+  const buckets = new Map();
+  const today = Date.now();
+  for (let i = n - 1; i >= 0; i--) buckets.set(day(today - i * 86400000), { date: day(today - i * 86400000), revenue: 0, orders: 0 });
+
+  for (const o of snap.docs.map((d) => d.data())) {
+    const b = buckets.get(day(toMs(o.createdAt)));
+    if (!b || o.status === "cancelled" || o.paymentStatus === "refunded") continue;
+    b.revenue += o.total || 0;
+    b.orders += 1;
+  }
+  const series = [...buckets.values()].map((b) => ({ ...b, revenue: +b.revenue.toFixed(2) }));
+  return {
+    days: n,
+    series,
+    totals: {
+      revenue: +series.reduce((s, b) => s + b.revenue, 0).toFixed(2),
+      orders: series.reduce((s, b) => s + b.orders, 0),
+    },
+  };
+};
+
+// ─── CSV export (admin) ───────────────────────────────────────────────────────
+// Cells starting with = + - @ are prefixed with ' so Excel/Sheets never run them as formulas
+// (CSV injection: a customer could otherwise put =HYPERLINK(...) in their name).
+const csvCell = (v) => {
+  let t = v === null || v === undefined ? "" : String(v);
+  if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+  return /[",\r\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+};
+
+const CSV_COLUMNS = [
+  ["Order #", (o) => o.orderNumber],
+  ["Date", (o) => (Number.isFinite(toMs(o.createdAt)) ? new Date(toMs(o.createdAt)).toISOString() : "")],
+  ["Customer", (o) => o.userName],
+  ["Email", (o) => o.userEmail],
+  ["Status", (o) => o.status],
+  ["Payment method", (o) => o.paymentMethod],
+  ["Payment status", (o) => o.paymentStatus],
+  ["Items", (o) => (o.items || []).reduce((s, i) => s + (i.quantity || 0), 0)],
+  ["Subtotal", (o) => o.subtotal],
+  ["Shipping", (o) => o.shipping],
+  ["Tax", (o) => o.tax],
+  ["Total", (o) => o.total],
+  ["Tracking code", (o) => o.trackingCode],
+];
+
+const exportOrdersCsv = async (filters = {}) => {
+  const { orders } = await listOrders({ ...filters, page: 1, limit: 1000000 });
+  const lines = [CSV_COLUMNS.map(([h]) => csvCell(h)).join(",")];
+  for (const o of orders) lines.push(CSV_COLUMNS.map(([, f]) => csvCell(f(o))).join(","));
+  return "\uFEFF" + lines.join("\r\n") + "\r\n";
 };
 
 // ─── Enrich order with card details (called after Stripe PM retrieval) ────────
@@ -760,6 +888,10 @@ const getOrdersByEmail = async (email) => {
 };
 
 module.exports = {
+  sendStatusEmail,
+  getDailySales,
+  exportOrdersCsv,
+  csvCell,
   createOrder,
   listOrders,
   getUserOrders,

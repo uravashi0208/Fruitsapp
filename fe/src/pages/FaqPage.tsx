@@ -2,6 +2,7 @@
  * src/pages/FaqPage.tsx
  * Public-facing FAQ page with category filtering and accordion UI
  */
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState, useMemo } from 'react';
 import styled from 'styled-components';
 import { fadeIn } from '../styles/animations';
@@ -250,6 +251,7 @@ const CtaBtn = styled.a`
 
 // ── Component ──────────────────────────────────────────────────────────────────
 export const FaqPage: React.FC = () => {
+  const { t: tr } = useTranslation();
   const [faqs,     setFaqs]     = useState<ApiFaq[]>([]);
   const [loading,  setLoading]  = useState(true);
   const [search,   setSearch]   = useState('');
@@ -306,8 +308,8 @@ export const FaqPage: React.FC = () => {
   return (
     <div>
       <PageHero
-        title="Frequently Asked Questions"
-        breadcrumbs={[{ label: 'FAQs' }]}
+        title={tr('pages.faq.title')}
+        breadcrumbs={[{ label: tr('pages.faq.crumb') }]}
       />
 
       <FaqSection>
@@ -318,17 +320,17 @@ export const FaqPage: React.FC = () => {
               <SearchWrap>
                 <Search size={15} />
                 <SearchInput
-                  placeholder="Search FAQs…"
+                  placeholder={tr('pages.faq.search')}
                   value={search}
                   onChange={e => { setSearch(e.target.value); setExpanded(null); }}
                 />
               </SearchWrap>
 
-              <SidebarTitle>Categories</SidebarTitle>
+              <SidebarTitle>{tr('faqPage.categories')}</SidebarTitle>
               <CategoryList>
                 <CategoryItem $active={catFilter === ''}>
                   <button onClick={() => { setCatFilter(''); setExpanded(null); }}>
-                    <span>All Questions</span>
+                    <span>{tr('faqPage.all')}</span>
                     <CountBadge $active={catFilter === ''}>{faqs.length}</CountBadge>
                   </button>
                 </CategoryItem>
@@ -344,9 +346,9 @@ export const FaqPage: React.FC = () => {
 
               <ContactCta>
                 <HelpCircle size={32} style={{ color: theme.colors.primary, marginBottom: 12 }} />
-                <CtaTitle>Still need help?</CtaTitle>
-                <CtaText>Our support team is ready to answer your questions.</CtaText>
-                <CtaBtn href="/contact">Contact Us</CtaBtn>
+                <CtaTitle>{tr('faqPage.needHelp')}</CtaTitle>
+                <CtaText>{tr('faqPage.needHelpText')}</CtaText>
+                <CtaBtn href="/contact">{tr('faqPage.contactUs')}</CtaBtn>
               </ContactCta>
             </Sidebar>
 
@@ -360,10 +362,10 @@ export const FaqPage: React.FC = () => {
                 <EmptyState>
                   <HelpCircle size={48} style={{ color: theme.colors.textMuted, marginBottom: 16 }} />
                   <h3 style={{ fontSize: 18, marginBottom: 8, color: theme.colors.textDark }}>
-                    {search ? 'No results found' : 'No FAQs yet'}
+                    {search ? tr('faqPage.noResults') : tr('faqPage.noFaqs')}
                   </h3>
                   <p style={{ color: theme.colors.text, fontSize: 14 }}>
-                    {search ? `Try a different search term` : 'Check back soon.'}
+                    {search ? tr('faqPage.tryOther') : tr('faqPage.soon')}
                   </p>
                 </EmptyState>
               ) : (
