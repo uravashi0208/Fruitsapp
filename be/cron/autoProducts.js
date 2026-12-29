@@ -59,15 +59,39 @@ const PER_RUN = 5;
 const GAP_MS = 48 * 3600 * 1000;
 const headers = { 'User-Agent': `VegefoodsShop/1.0 (${process.env.MAIL_USER || process.env.CLIENT_URL || 'shop'})` };
 
+const isWikimedia = (u) => /^https:\/\/[a-z]+\.wikimedia\.org\//.test(u || '');
+
+/** Tries two Wikipedia APIs; the error says what each one answered. */
+const findPhotoUrl = async (title) => {
+  const t = encodeURIComponent(title);
+  const sources = [
+    [`https://en.wikipedia.org/api/rest_v1/page/summary/${t}`,
+      (j) => j.thumbnail?.source || j.originalimage?.source],
+    [`https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=960&titles=${t}`,
+      (j) => j.query?.pages?.[0]?.thumbnail?.source],
+  ];
+  const problems = [];
+  for (const [url, pick] of sources) {
+    try {
+      const res = await fetch(url, { headers });
+      if (!res.ok) { problems.push(`HTTP ${res.status}`); continue; }
+      const src = pick(await res.json());
+      if (isWikimedia(src)) return src;
+      problems.push(src ? `unexpected image address ${String(src).slice(0, 60)}` : 'no image in reply');
+    } catch (e) {
+      problems.push(e.message);
+    }
+  }
+  throw new Error(`No photo for "${title}": ${problems.join(' / ')}`);
+};
+
 const fetchPhoto = async (title) => {
-  const page = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`, { headers });
-  if (!page.ok) throw new Error(`Wikipedia ${page.status}`);
-  const src = (await page.json()).thumbnail?.source;
-  if (!src?.startsWith('https://upload.wikimedia.org/')) throw new Error('No photo');
+  const src = await findPhotoUrl(title);
   let img = await fetch(src.replace(/\/\d+px-/, '/960px-'), { headers });
   if (!img.ok) img = await fetch(src, { headers });
-  if (!img.ok) throw new Error(`Photo ${img.status}`);
-  const file = src.includes('/thumb/') ? src.split('/').slice(-2)[0] : src.split('/').pop();
+  if (!img.ok) throw new Error(`Photo download HTTP ${img.status}`);
+  const parts = src.split('?')[0].split('/');
+  const file = src.includes('/thumb/') ? parts[parts.length - 2] : parts[parts.length - 1];
   return { buffer: Buffer.from(await img.arrayBuffer()), credit: `https://commons.wikimedia.org/wiki/File:${file}` };
 };
 
