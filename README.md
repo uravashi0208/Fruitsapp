@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🥬 Harvestly
+# 🥬 Vegefoods
 
 ### Full-stack organic grocery platform — storefront, admin back-office and REST API
 
@@ -26,7 +26,7 @@ Stripe / **BLIK** / PayPal / Google Pay checkout, transactional stock, automated
 ![Playwright](https://img.shields.io/badge/Playwright-E2E-45BA4B?logo=playwright&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 
-<img src="docs/screenshots/01-home-hero.jpg" alt="Harvestly home page — cinematic hero with kinetic typography" width="100%">
+<img src="docs/screenshots/01-home-hero.jpg" alt="Vegefoods home page — cinematic hero with kinetic typography" width="100%">
 
 ![Demo: browse, add to cart, coupon, sign in, checkout, admin](docs/media/demo.gif)
 
@@ -40,7 +40,7 @@ Stripe / **BLIK** / PayPal / Google Pay checkout, transactional stock, automated
 [Overview](#-overview) · [What this project demonstrates](#-what-this-project-demonstrates) · [Quick start](#-quick-start) · [Features](#-features) · [Internationalisation](#-internationalisation) · [Tech stack](#-tech-stack) · [Architecture](#-architecture) · [Security](#-security) · [Testing & quality](#-testing--quality) · [API](#-api) · [Configuration](#-configuration) · [Operations](#-operations) · [Deployment](#-deployment) · [Engineering notes](#-engineering-notes) · [Limitations & roadmap](#-limitations--roadmap) · [Author](#-author)
 
 ## 🌱 Overview
-Harvestly is a complete e-commerce system built end to end: a React/TypeScript single-page storefront, a role-based admin
+Vegefoods is a complete e-commerce system built end to end: a React/TypeScript single-page storefront, a role-based admin
 dashboard and a Node/Express REST API on Firestore. It covers the whole customer journey — browse, search, wishlist,
 cart, coupons, checkout, order tracking — and the operational side: catalogue, orders, invoices, reviews, newsletters,
 a blog/CMS, a calendar and cron-driven e-mails.
